@@ -1,9 +1,8 @@
 // Composition root for the `voice` CLI: reads env, wires adapters into the use-case.
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { readJsonFile } from '@ef/core/node';
 import { createPiperProvider } from './adapters/piperProvider';
-import { runProcess } from './adapters/runProcess';
+import { readJsonFile, runProcess } from '@ef/core/node';
 import { runVoiceCli } from './cli/voiceCli';
 import { loadVoiceEnv } from './config/env';
 import { PronunciationDictionarySchema } from './domain/pronunciation';
