@@ -8,7 +8,7 @@ A chain of small, swappable steps. Each step reads files from `episodes/<id>/`, 
 topic → script.json → voice (voice.wav, timing.json, mouth.json) → storyboard.json → video.mp4 → qa → review → publish
 ```
 
-Phase 1 (built): `core`, `audio`, `voice`, `qa` (sync check). Later phases add `topics`, `script`, `storyboard`, `apps/studio` (Remotion), `render`, `review`, `publish`, `analytics`, `pipelines/daily.ts`.
+Built: `core`, `audio`, `voice`, `qa` (sync check, contact sheet), `apps/studio` (Remotion, Clean Paper theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
 
 ## Layers and dependency rule (inside each package)
 
@@ -31,8 +31,11 @@ packages/audio     AudioClip, WAV codec, RMS windows, speech segments, trim, con
 packages/voice     makeVoice use-case, pronunciation dictionary, TtsProvider port, piper adapter
   python/tts_cli   batch TTS CLI (JSON lines on stdin → <key>.wav), engines/ (piper)
   dictionary/      hi.json — word → chosen spelling, applied only when approved by ear
-packages/qa        sync check (caption vs detected speech, ≤ 50 ms)
-episodes/<id>/     script.json, voice.wav, timing.json, mouth.json, voice/clips/, qa/sync.json
+packages/qa        sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
+packages/render    Renderer port + Remotion adapter; episode → video.mp4 (skips when unchanged)
+apps/studio        Remotion: theme/ (tokens, slots, motion), kit/ (element kit), screen/ (base screen),
+                   scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx
+episodes/<id>/     script.json, storyboard.json, voice.wav, timing.json, mouth.json, video.mp4, render.json, qa/
 models/            downloaded TTS voices (git-ignored)
 ```
 
@@ -47,6 +50,19 @@ models/            downloaded TTS voices (git-ignored)
 ## Data flow: `qa sync`
 
 Detect speech segments in `voice.wav`, assign each to the caption window that holds its midpoint, and fail any phrase whose detected start or end is more than 50 ms from `timing.json`.
+
+## Data flow: `render`
+
+1. Validate script, timing and storyboard (`validateStoryboard`: every phrase in exactly one scene, beats reference real nodes/links).
+2. Hash inputs + studio source; skip if `render.json` matches and `video.mp4` exists.
+3. Bundle `apps/studio` with the episode folder as public dir (so `voice.wav` is a static file), render `Episode` (H.264 + AAC) to a partial file, then rename.
+
+## Studio rules
+
+- Colours, sizes, zones and the slot grid live only in `apps/studio/src/theme/` (lint fails on raw hex elsewhere).
+- Storyboards name slots (`top`, `bottom-left`, …), never pixels.
+- Beats fire at a fraction of a phrase's spoken time, so motion follows the voice.
+- Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the paper slide.
 
 ## Cross-cutting
 
@@ -68,4 +84,5 @@ See `docs/adr/`. Latest: [0001 — Architecture and stack](docs/adr/0001-archite
 ## Target state / known gaps
 
 - Other TTS adapters (kokoro, sarvam bulbul:v3, elevenlabs) plug in behind `TtsProvider` + a new `tts_cli` engine.
+- Rendering from inside `~/Documents` in a sandboxed shell needs `REMOTION_BROWSER_EXECUTABLE` pointing at a Chrome outside it.
 - Silence detection uses a fixed −40 dBFS threshold; revisit if a voice has a noisy floor.
