@@ -1,0 +1,38 @@
+{
+  "episodeId": "2026-12-07-whatsapp-message",
+  "title": "How a WhatsApp message gets sent",
+  "language": "en",
+  "sections": [
+    { "kind": "hook", "phrases": [
+      { "id": "p1", "caption": "You tap Send. Where does your message go?", "tts": "You tap send. Where does your message actually go?", "highlight": "Send" }
+    ]},
+    { "kind": "analogy", "phrases": [
+      { "id": "p2", "caption": "Think of WhatsApp as a post office that never sleeps.", "tts": "Think of WhatsApp as a post office that never sleeps.", "highlight": "never sleeps" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p3", "caption": "Your phone keeps a line open to its servers.", "tts": "Your phone keeps a line open to its servers, all the time.", "highlight": "line open" },
+      { "id": "p4", "caption": "Your message zips down that line to the server.", "tts": "Your message zips down that line, to the server.", "highlight": "to the server" },
+      { "id": "p5", "caption": "It arrived. That's one grey tick.", "tts": "It arrived. That's one grey tick.", "highlight": "one grey tick" },
+      { "id": "p6", "caption": "The server passes it on to your friend's phone.", "tts": "The server passes it on, to your friend's phone.", "highlight": "friend's phone" },
+      { "id": "p7", "caption": "Delivered. Now it's two grey ticks.", "tts": "Delivered. Now it's two grey ticks.", "highlight": "two grey ticks" }
+    ]},
+    { "kind": "effect", "phrases": [
+      { "id": "p8", "caption": "Friend offline? The server holds it for up to 30 days.", "tts": "Is your friend offline? The server holds the message, for up to thirty days.", "highlight": "holds it" },
+      { "id": "p9", "caption": "When they're back online, it's delivered and deleted.", "tts": "When they're back online, it's delivered, and deleted from the server.", "highlight": "delivered and deleted" },
+      { "id": "p10", "caption": "They open the chat. The ticks turn blue.", "tts": "They open the chat, and the ticks turn blue.", "highlight": "turn blue" },
+      { "id": "p11", "caption": "And it's locked end to end. Even WhatsApp can't read it.", "tts": "And it's locked, end to end. Even WhatsApp can't read it.", "highlight": "can't read it" }
+    ]},
+    { "kind": "recap", "phrases": [
+      { "id": "p12", "caption": "Open line. Server. Friend. Ticks. Locked.", "tts": "So: an open line, the server, your friend, the ticks, and a lock.", "highlight": "Locked." }
+    ]},
+    { "kind": "teaser", "phrases": [
+      { "id": "p13", "caption": "Next: how one message reaches a whole group.", "tts": "Next time: how one message reaches a whole group.", "highlight": "a whole group" }
+    ]}
+  ],
+  "sources": [
+    { "claim": "Phones keep open connections to WhatsApp servers (millions per server)", "url": "https://blog.whatsapp.com/1-million-is-so-2011" },
+    { "claim": "Tick meanings: one grey = sent, two grey = delivered, two blue = read", "url": "https://faq.whatsapp.com/665923838265756" },
+    { "claim": "Undelivered messages are kept encrypted for up to 30 days; delivered messages are deleted from servers", "url": "https://www.whatsapp.com/legal/privacy-policy-eea" },
+    { "claim": "End-to-end encryption: WhatsApp can't see message content", "url": "https://faq.whatsapp.com/791574747982248" }
+  ]
+}
