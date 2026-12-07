@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { clipDurationMs, readWavFile, speechSegments } from '@ef/audio';
-import { EPISODE_FILES, readJsonFile, TimingSchema, writeJsonFile } from '@ef/core';
+import { EPISODE_FILES, TimingSchema } from '@ef/core';
+import { readJsonFile, writeJsonFile } from '@ef/core/node';
 import { checkSync, DEFAULT_SYNC_TOLERANCE_MS, type SyncReport } from '../domain/syncCheck';
 
 /** Checks episodes/<id>/voice.wav against timing.json and writes qa/sync.json. */

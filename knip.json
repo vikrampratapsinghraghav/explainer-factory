@@ -2,11 +2,24 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/**"]
+      "entry": [
+        "scripts/**"
+      ]
     },
     "packages/*": {
-      "entry": ["src/main.ts", "src/testing.ts"],
-      "project": ["src/**/*.ts"]
+      "entry": [
+        "src/main.ts",
+        "src/testing.ts",
+        "src/node.ts"
+      ],
+      "project": [
+        "src/**/*.ts"
+      ]
+    },
+    "apps/studio": {
+      "project": [
+        "src/**/*.{ts,tsx}"
+      ]
     }
   }
 }
