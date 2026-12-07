@@ -1,7 +1,8 @@
 import { mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { type AudioClip, concatWithGaps, readWavFile, trimSilence, writeWavFile } from '@ef/audio';
-import { allPhrases, EPISODE_FILES, readJsonFile, ScriptSchema, writeJsonFile } from '@ef/core';
+import { allPhrases, EPISODE_FILES, ScriptSchema } from '@ef/core';
+import { readJsonFile, writeJsonFile } from '@ef/core/node';
 import { clipKey } from '../domain/clipKey';
 import { buildMouth } from '../domain/mouth';
 import { applyPronunciations, type PronunciationDictionary } from '../domain/pronunciation';

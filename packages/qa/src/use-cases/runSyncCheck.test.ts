@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeWavFile } from '@ef/audio';
 import { makeClip } from '@ef/audio/testing';
-import { readJsonFile, writeJsonFile } from '@ef/core';
+import { readJsonFile, writeJsonFile } from '@ef/core/node';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { runSyncCheck } from './runSyncCheck';

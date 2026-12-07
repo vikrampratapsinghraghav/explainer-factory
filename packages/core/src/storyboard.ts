@@ -52,7 +52,14 @@ const BeatSchema = z.discriminatedUnion('do', [
     count: z.union([z.literal(1), z.literal(2)]),
     blue: z.boolean().optional(),
   }),
-  z.object({ ...beatBase, do: z.literal('bubble'), node: id, text: z.string().min(1) }),
+  z.object({
+    ...beatBase,
+    do: z.literal('bubble'),
+    node: id,
+    text: z.string().min(1),
+    /** false = a received message (grey). */
+    mine: z.boolean().optional(),
+  }),
   z.object({ ...beatBase, do: z.literal('highlight'), node: id }),
   z.object({ ...beatBase, do: z.literal('wait'), node: id }),
 ]);
