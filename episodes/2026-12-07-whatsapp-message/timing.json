@@ -1,0 +1,84 @@
+{
+  "sampleRate": 22050,
+  "durationMs": 41454.1,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "You tap Send. Where does your message go?",
+      "startMs": 150,
+      "endMs": 2483.6
+    },
+    {
+      "id": "p2",
+      "caption": "Think of WhatsApp as a post office that never sleeps.",
+      "startMs": 2883.6,
+      "endMs": 5938.6
+    },
+    {
+      "id": "p3",
+      "caption": "Your phone keeps a line open to its servers.",
+      "startMs": 6338.6,
+      "endMs": 9554.6
+    },
+    {
+      "id": "p4",
+      "caption": "Your message zips down that line to the server.",
+      "startMs": 9954.6,
+      "endMs": 12566.8
+    },
+    {
+      "id": "p5",
+      "caption": "It arrived. That's one grey tick.",
+      "startMs": 12966.8,
+      "endMs": 14470.2
+    },
+    {
+      "id": "p6",
+      "caption": "The server passes it on to your friend's phone.",
+      "startMs": 14870.2,
+      "endMs": 17111
+    },
+    {
+      "id": "p7",
+      "caption": "Delivered. Now it's two grey ticks.",
+      "startMs": 17511,
+      "endMs": 19585.7
+    },
+    {
+      "id": "p8",
+      "caption": "Friend offline? The server holds it for up to 30 days.",
+      "startMs": 19985.7,
+      "endMs": 23573.8
+    },
+    {
+      "id": "p9",
+      "caption": "When they're back online, it's delivered and deleted.",
+      "startMs": 23973.8,
+      "endMs": 27301.3
+    },
+    {
+      "id": "p10",
+      "caption": "They open the chat. The ticks turn blue.",
+      "startMs": 27701.3,
+      "endMs": 29802.7
+    },
+    {
+      "id": "p11",
+      "caption": "And it's locked end to end. Even WhatsApp can't read it.",
+      "startMs": 30202.7,
+      "endMs": 33418.7
+    },
+    {
+      "id": "p12",
+      "caption": "Open line. Server. Friend. Ticks. Locked.",
+      "startMs": 33818.7,
+      "endMs": 37867.8
+    },
+    {
+      "id": "p13",
+      "caption": "Next: how one message reaches a whole group.",
+      "startMs": 38267.8,
+      "endMs": 41054.1
+    }
+  ]
+}

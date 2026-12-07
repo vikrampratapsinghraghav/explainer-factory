@@ -1,4 +1,5 @@
 // Sample episode for previewing in Remotion Studio (no audio). Real episodes come in as input props.
+// Data copied from the original theme sample (docs/reference/theme-sample.mp4).
 import { ScriptSchema, StoryboardSchema, TimingSchema } from '@ef/core';
 import type { EpisodeProps } from '../Episode';
 

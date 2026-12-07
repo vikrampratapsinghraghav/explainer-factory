@@ -32,6 +32,12 @@ describe('buildTimeline', () => {
   });
 });
 
+describe('scene transitions', () => {
+  it('cuts (no slide) between two diagram scenes so carried nodes stay put', () => {
+    expect(timeline.scenes.map((s) => s.cutIn)).toEqual([false, false, true, false]);
+  });
+});
+
 describe('beatFrame', () => {
   it('is the given fraction through the phrase', () => {
     expect(beatFrame({ phrase: 'p2', at: 0.5 }, timeline.phrases)).toBe(63);

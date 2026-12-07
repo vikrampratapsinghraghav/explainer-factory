@@ -44,7 +44,7 @@ export function Episode({ script, timing, storyboard, audio }: EpisodeProps) {
           <SceneSlot
             key={scene.scene.id}
             scene={scene}
-            isLast={scene.index === timeline.scenes.length - 1}
+            cutOut={timeline.scenes[scene.index + 1]?.cutIn ?? true}
           >
             <Scene scene={scene} timeline={timeline} />
           </SceneSlot>

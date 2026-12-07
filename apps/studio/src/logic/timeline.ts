@@ -22,6 +22,8 @@ export interface TimelineScene {
   from: number;
   to: number;
   prev?: TimelineScene;
+  /** True when this and the previous scene are diagrams: cut instead of slide, so carried nodes stay put. */
+  cutIn: boolean;
 }
 
 export interface Timeline {
@@ -72,6 +74,7 @@ export function buildTimeline(
       index,
       from: starts[index] ?? 0,
       to: starts[index + 1] ?? durationInFrames,
+      cutIn: scene.type === 'diagram' && prev?.scene.type === 'diagram',
       ...(prev ? { prev } : {}),
     });
   });
