@@ -38,6 +38,8 @@ export interface DiagramFrame {
   nodes: NodeFrame[];
   links: LinkFrame[];
   packets: PacketFrame[];
+  /** On screen in the previous diagram but not listed here: they fade out at scene start. */
+  leaving: { nodes: NodeFrame[]; links: LinkFrame[] };
 }
 
 const PACKET_SHARE = 0.55;
@@ -94,7 +96,11 @@ export function diagramStateAt(
   });
 
   applyBeats(scene, timeline, frame, nodes);
-  return { nodes, links, packets: packetsOf(scene, timeline) };
+  const leaving = {
+    nodes: (carried?.nodes ?? []).filter((c) => !nodes.some((n) => n.id === c.id)),
+    links: (carried?.links ?? []).filter((c) => !links.some((l) => l.id === c.id)),
+  };
+  return { nodes, links, packets: packetsOf(scene, timeline), leaving };
 }
 
 /** A node already on screen: keeps its state; glides if its slot changed. */

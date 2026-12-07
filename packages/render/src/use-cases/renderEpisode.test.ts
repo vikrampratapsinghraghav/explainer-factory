@@ -110,4 +110,15 @@ describe('renderEpisode', () => {
       'voice.wav not found — run pnpm voice make first',
     );
   });
+
+  it('asks for a new voice when timing.json no longer matches the script', async () => {
+    await writeJsonFile(join(dir, 'script.json'), {
+      ...script,
+      sections: [{ kind: 'hook', phrases: [{ id: 'p1', caption: 'Hello!', tts: 'Hello!' }] }],
+    });
+    await expect(renderEpisode(dir, { renderer, studioVersion: 'v1' })).rejects.toThrow(
+      'timing.json is out of date with script.json (phrase "p1") — run pnpm voice make',
+    );
+    expect(renderer.calls).toBe(0);
+  });
 });

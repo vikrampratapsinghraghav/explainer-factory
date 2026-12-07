@@ -2,10 +2,13 @@ import { createHash } from 'node:crypto';
 import { access, readFile, rename } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
+  allPhrases,
   EPISODE_FILES,
+  type Script,
   ScriptSchema,
   StoryboardSchema,
   TimingSchema,
+  type Timing,
   validateStoryboard,
 } from '@ef/core';
 import { readJsonFile, writeJsonFile } from '@ef/core/node';
@@ -43,6 +46,7 @@ export async function renderEpisode(
   const script = await readJsonFile(file(EPISODE_FILES.script), ScriptSchema);
   const timing = await readJsonFile(file(EPISODE_FILES.timing), TimingSchema);
   const storyboard = await readJsonFile(file(EPISODE_FILES.storyboard), StoryboardSchema);
+  assertVoiceMatchesScript(script, timing);
   const problems = validateStoryboard(script, storyboard);
   if (problems.length > 0) {
     throw new Error(
@@ -73,6 +77,21 @@ export async function renderEpisode(
   await rename(partial, outFile);
   await writeJsonFile(file(EPISODE_FILES.render), { hash, renderedAt: new Date().toISOString() });
   return { skipped: false, outFile };
+}
+
+/** The voice (timing.json) must be made from this exact script, or captions and audio drift apart. */
+function assertVoiceMatchesScript(script: Script, timing: Timing): void {
+  const phrases = allPhrases(script);
+  const length = Math.max(phrases.length, timing.phrases.length);
+  for (let i = 0; i < length; i++) {
+    const p = phrases[i];
+    const t = timing.phrases[i];
+    if (p?.id !== t?.id || p?.caption !== t?.caption) {
+      throw new Error(
+        `${EPISODE_FILES.timing} is out of date with ${EPISODE_FILES.script} (phrase "${p?.id ?? t?.id}") — run pnpm voice make`,
+      );
+    }
+  }
 }
 
 async function inputHash(paths: string[], studioVersion: string): Promise<string> {

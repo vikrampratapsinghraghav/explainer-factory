@@ -32,3 +32,24 @@ function linesAt(text: string, size: number, widthPx: number, charWidthEm: numbe
   }
   return lines;
 }
+
+export interface LineTier {
+  lines: number;
+  max: number;
+  min: number;
+}
+
+/** First tier the text fits in (e.g. one big line, else two smaller lines); falls back to the last tier's minimum. */
+export function fitInLines(
+  text: string,
+  widthPx: number,
+  tiers: LineTier[],
+  charWidthEm = CHAR_WIDTH_EM,
+): { size: number; lines: number } {
+  for (const tier of tiers) {
+    const size = fitFontSize(text, tier.max, tier.min - 1, widthPx, tier.lines, charWidthEm);
+    if (size >= tier.min) return { size, lines: tier.lines };
+  }
+  const last = tiers.at(-1) ?? { lines: 1, min: 12 };
+  return { size: last.min, lines: last.lines };
+}
