@@ -2,15 +2,22 @@ import { z } from 'zod';
 import { EpisodeIdSchema } from './episode';
 
 /** One spoken unit. Captions and voice are timed per phrase. */
-export const PhraseSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/, 'lowercase id, digits and dashes only'),
-  /** What viewers read: Roman Hinglish or Hindi. */
-  caption: z.string().min(1),
-  /** What the voice reads: Devanagari. */
-  tts: z.string().min(1),
-});
+export const PhraseSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/, 'lowercase id, digits and dashes only'),
+    /** What viewers read: Roman Hinglish or Hindi. */
+    caption: z.string().min(1),
+    /** What the voice reads (Devanagari for Hindi). */
+    tts: z.string().min(1),
+    /** Words of the caption shown in the highlight colour. */
+    highlight: z.string().min(1).optional(),
+  })
+  .refine((p) => p.highlight === undefined || p.caption.includes(p.highlight), {
+    message: 'highlight must be part of the caption',
+    path: ['highlight'],
+  });
 
-export const SECTION_KINDS = ['hook', 'analogy', 'rule', 'effect', 'teaser'] as const;
+export const SECTION_KINDS = ['hook', 'analogy', 'rule', 'effect', 'recap', 'teaser'] as const;
 
 const SectionSchema = z.object({
   kind: z.enum(SECTION_KINDS),
@@ -26,7 +33,7 @@ export const ScriptSchema = z
   .object({
     episodeId: EpisodeIdSchema,
     title: z.string().min(1),
-    language: z.enum(['hi', 'hinglish']),
+    language: z.enum(['en', 'hi', 'hinglish']),
     sections: z.array(SectionSchema).min(1),
     sources: z.array(SourceSchema).min(1, 'facts must cite at least one source'),
   })

@@ -32,3 +32,19 @@ describe('ScriptSchema', () => {
     expect(ScriptSchema.safeParse({ ...validScript, episodeId: 'bijli' }).success).toBe(false);
   });
 });
+
+describe('Phrase highlight', () => {
+  it('must be part of the caption', () => {
+    const bad = structuredClone(validScript) as Record<string, unknown> & typeof validScript;
+    (bad.sections[0]!.phrases[0] as Record<string, unknown>).highlight = 'nope';
+    expect(ScriptSchema.safeParse(bad).success).toBe(false);
+    (bad.sections[0]!.phrases[0] as Record<string, unknown>).highlight = 'Kyun';
+    expect(ScriptSchema.safeParse(bad).success).toBe(true);
+  });
+
+  it('allows a recap section', () => {
+    const withRecap = structuredClone(validScript);
+    withRecap.sections[1]!.kind = 'recap';
+    expect(ScriptSchema.safeParse(withRecap).success).toBe(true);
+  });
+});

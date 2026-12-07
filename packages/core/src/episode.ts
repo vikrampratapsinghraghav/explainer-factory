@@ -18,6 +18,9 @@ export const EPISODE_FILES = {
   voice: 'voice.wav',
   timing: 'timing.json',
   mouth: 'mouth.json',
+  storyboard: 'storyboard.json',
+  video: 'video.mp4',
+  render: 'render.json',
   voiceClipsDir: 'voice/clips',
   qaDir: 'qa',
 } as const;
