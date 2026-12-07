@@ -12,6 +12,7 @@ const report = (pass: boolean): SyncReport => ({
 
 const deps = (result: SyncReport) => ({
   sync: vi.fn().mockResolvedValue(result),
+  sheet: vi.fn(),
   out: vi.fn(),
   err: vi.fn(),
 });
@@ -33,5 +34,19 @@ describe('runQaCli', () => {
     const d = deps(report(true));
     expect(await runQaCli(['loudness', 'x'], d)).toBe(2);
     expect(d.sync).not.toHaveBeenCalled();
+  });
+});
+
+describe('runQaCli sheet', () => {
+  it('makes a contact sheet and prints its path', async () => {
+    const d = {
+      sync: vi.fn(),
+      sheet: vi.fn().mockResolvedValue('episodes/x/qa/sheet.png'),
+      out: vi.fn(),
+      err: vi.fn(),
+    };
+    expect(await runQaCli(['sheet', 'episodes/x'], d)).toBe(0);
+    expect(d.sheet).toHaveBeenCalledWith('episodes/x');
+    expect(d.out).toHaveBeenCalledWith('contact sheet: episodes/x/qa/sheet.png');
   });
 });

@@ -1,6 +1,6 @@
 import { basename } from 'node:path';
 import type { TtsProvider, TtsRequest } from '../ports/ttsProvider';
-import type { RunProcess } from './runProcess';
+import type { RunProcess } from '@ef/core/node';
 
 export interface PiperOptions {
   pythonBin: string;

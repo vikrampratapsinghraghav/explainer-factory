@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createPiperProvider } from './piperProvider';
-import type { RunProcess } from './runProcess';
+import type { RunProcess } from '@ef/core/node';
 
 const options = (run: RunProcess) => ({
   pythonBin: '/venv/bin/python',
