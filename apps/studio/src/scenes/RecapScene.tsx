@@ -4,11 +4,23 @@ import { PhoneBody } from '../kit/chat';
 import type { Timeline, TimelineScene } from '../logic/timeline';
 import { fontFamily } from '../theme/fonts';
 import { pop, SLIDE_FRAMES } from '../theme/motion';
+import { fitInLines } from '../screen/fitText';
 import { tokens } from '../theme/tokens';
 
 const { color: c, zone: z } = tokens;
 const ROW_HEIGHT = 128;
 const ICON_SCALE = 0.45;
+const CHECK_WIDTH = 76 + 28;
+const ICON_WIDTH = 90 + 28;
+
+/** One line at 54–44 px, else two lines at up to 42 px, so long items never overlap the next row. */
+function itemSize(text: string, hasIcon: boolean): number {
+  const width = z.stage.right - z.stage.left - 20 - CHECK_WIDTH - (hasIcon ? ICON_WIDTH : 0);
+  return fitInLines(text, width, [
+    { lines: 1, max: 54, min: 44 },
+    { lines: 2, max: 42, min: 30 },
+  ]).size;
+}
 
 /** Steps tick in one by one; an optional "Next:" card teases the next episode during the last phrase. */
 export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline: Timeline }) {
@@ -91,7 +103,13 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
               </div>
             )}
             <div
-              style={{ fontFamily, fontWeight: 900, fontSize: 54, color: c.ink, lineHeight: 1.1 }}
+              style={{
+                fontFamily,
+                fontWeight: 900,
+                fontSize: itemSize(item.text, Boolean(item.kind)),
+                color: c.ink,
+                lineHeight: 1.1,
+              }}
             >
               {item.text}
             </div>

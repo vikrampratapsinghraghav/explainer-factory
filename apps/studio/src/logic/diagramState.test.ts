@@ -87,4 +87,16 @@ describe('diagramStateAt', () => {
     expect(node(state, 'you').bubble).toEqual({ text: 'hi', mine: true });
     expect(node(state, 'srv').bubble).toEqual({ text: 'hi', mine: false });
   });
+
+  it('lists nodes and links from the previous diagram that this scene drops, so they can fade out', () => {
+    const sb = structuredClone(storyboard);
+    const next = sb.scenes[2]!;
+    if (next.type !== 'diagram') throw new Error('fixture changed');
+    next.props.nodes = next.props.nodes.filter((n) => n.id !== 'srv');
+    next.props.links = [];
+    const t = buildTimeline(script, timing, sb, 30);
+    const state = diagramStateAt(t.scenes[2]!, t, t.scenes[2]!.from);
+    expect(state.leaving.nodes.map((n) => n.id)).toEqual(['srv']);
+    expect(state.leaving.links.map((l) => l.id)).toEqual(['l1']);
+  });
 });

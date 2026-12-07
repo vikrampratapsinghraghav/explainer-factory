@@ -3,7 +3,7 @@ import type { TimelinePhrase } from '../logic/timeline';
 import { fontFamily } from '../theme/fonts';
 import { pop } from '../theme/motion';
 import { tokens } from '../theme/tokens';
-import { fitFontSize } from './fitText';
+import { fitFontSize, fitInLines } from './fitText';
 
 const { color: c, zone: z, font: f } = tokens;
 const TITLE_CHAR_WIDTH_EM = 0.62;
@@ -163,12 +163,12 @@ export function CaptionCard({ phrases }: { phrases: TimelinePhrase[] }) {
   );
 }
 
-const TWO_LINE_MIN = 48;
-
 /** Two lines at 56–48 px, otherwise three lines at up to 43 px, so the card never grows. */
 function captionSize(text: string, widthPx: number): number {
-  const twoLines = fitFontSize(text, f.caption, TWO_LINE_MIN - 1, widthPx, 2);
-  return twoLines >= TWO_LINE_MIN ? twoLines : fitFontSize(text, 43, 34, widthPx, 3);
+  return fitInLines(text, widthPx, [
+    { lines: 2, max: f.caption, min: 48 },
+    { lines: 3, max: 43, min: 34 },
+  ]).size;
 }
 
 export function Handle() {

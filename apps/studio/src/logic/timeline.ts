@@ -63,7 +63,9 @@ export function buildTimeline(
       throw new Error(
         `scene "${scene.id}" starts with phrase "${scene.phraseIds[0]}" which has no timing`,
       );
-    return Math.max(0, first.from - SLIDE_LEAD);
+    const prevLast = phrases.find((p) => p.id === storyboard.scenes[index - 1]?.phraseIds.at(-1));
+    // Lead in early for the slide, but never cut off the previous scene's last words.
+    return Math.max(prevLast?.to ?? 0, first.from - SLIDE_LEAD);
   });
 
   const scenes: TimelineScene[] = [];

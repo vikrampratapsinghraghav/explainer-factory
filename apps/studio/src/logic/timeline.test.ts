@@ -43,3 +43,23 @@ describe('beatFrame', () => {
     expect(beatFrame({ phrase: 'p2', at: 0.5 }, timeline.phrases)).toBe(63);
   });
 });
+
+describe('short gaps between phrases', () => {
+  it('never starts a scene before the previous scene has finished speaking', () => {
+    const tight = {
+      ...timing,
+      phrases: timing.phrases.map((p, i) => ({
+        ...p,
+        startMs: 100 + i * 1150,
+        endMs: 1100 + i * 1150,
+      })),
+    };
+    const t = buildTimeline(script, tight, storyboard, 30);
+    t.scenes.slice(1).forEach((scene) => {
+      const prevPhrases = scene.prev!.scene.phraseIds.map((id) =>
+        t.phrases.find((p) => p.id === id)!,
+      );
+      expect(scene.from).toBeGreaterThanOrEqual(prevPhrases.at(-1)!.to);
+    });
+  });
+});

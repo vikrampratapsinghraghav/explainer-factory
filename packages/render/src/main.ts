@@ -1,15 +1,24 @@
 // Composition root for the `render` CLI.
 import { existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRemotionRenderer } from './adapters/remotionRenderer';
-import { hashDirectory } from './adapters/studioVersion';
+import { hashSources } from './adapters/studioVersion';
 import { runRenderCli } from './cli/renderCli';
 import { renderEpisode } from './use-cases/renderEpisode';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
 const entryPoint = fileURLToPath(import.meta.resolve('@ef/studio/entry'));
+const studioDir = dirname(dirname(entryPoint));
+// Everything that shapes the video: studio code + config + pinned versions, shared schemas, render options.
+const videoSources = [
+  join(studioDir, 'src'),
+  join(studioDir, 'remotion.config.ts'),
+  join(studioDir, 'package.json'),
+  dirname(fileURLToPath(import.meta.resolve('@ef/core'))),
+  join(import.meta.dirname, 'adapters', 'remotionRenderer.ts'),
+];
 let lastShown = -10;
 const renderer = createRemotionRenderer({
   entryPoint,
@@ -25,7 +34,7 @@ process.exitCode = await runRenderCli(process.argv.slice(2), {
   render: async (episodeDir, force) =>
     renderEpisode(resolve(episodeDir), {
       renderer,
-      studioVersion: await hashDirectory(dirname(entryPoint)),
+      studioVersion: await hashSources(videoSources),
       force,
     }),
   out: (line) => process.stdout.write(`${line}\n`),
