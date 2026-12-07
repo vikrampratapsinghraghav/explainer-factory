@@ -9,13 +9,16 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 - TypeScript (Node 22+), pnpm workspaces; packages run from source with `tsx` (no build step)
 - zod schemas for every file passed between steps (`packages/core`)
 - Python 3.11+ only for TTS engines, called through `packages/voice/python/tts_cli`
-- Remotion for video (Phase 2, `apps/studio`)
+- Remotion for video (`apps/studio`); official Remotion agent skills in `apps/studio/.agents/skills`
 - Tests: vitest (TS), pytest (Python)
 
 ## Commands
 
 - `pnpm voice make episodes/<id>/script.json` — voice.wav + timing.json + mouth.json
 - `pnpm qa sync episodes/<id>` — caption-vs-voice sync check (≤ 50 ms), writes `qa/sync.json`
+- `pnpm render episodes/<id> [--force]` — `video.mp4` from script + storyboard + voice (skips if unchanged)
+- `pnpm qa sheet episodes/<id>` — `qa/sheet.png`, a frame every 2 s: look at it before calling a video done
+- `pnpm --filter @ef/studio studio` — Remotion Studio preview (sample episode)
 - `pnpm verify` — lint + typecheck + vitest + pytest + knip (must pass before every commit; enforced by hook)
 - `pnpm test` / `pnpm test:py` — tests only
 
@@ -27,6 +30,12 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 - New engine or service = new adapter behind the existing port. Never call an engine from a use-case directly.
 - Every step is idempotent and resumable: cache expensive work by content hash; write outputs atomically.
 - Env vars are read only through each package's typed env module (`src/config/env.ts`).
+
+## Video rules
+
+- One fixed theme (Clean Paper). Colours, sizes, zones: `apps/studio/src/theme/` only.
+- New episode = `script.json` + `storyboard.json` only. A new visual idea = a new kit element or scene type, added on purpose and reused.
+- Every fact in a script has a source link; research goes in `docs/research/<topic>.md`.
 
 ## Code rules
 
