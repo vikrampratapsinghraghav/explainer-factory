@@ -13,3 +13,4 @@ coverage/
 episodes/**/*.wav
 episodes/**/*.mp4
 episodes/**/voice/clips/
+.superpowers/
