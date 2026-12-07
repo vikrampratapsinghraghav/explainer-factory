@@ -1,0 +1,16 @@
+{
+  "name": "@ef/voice",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "voice": "./src/main.ts"
+  },
+  "dependencies": {
+    "@ef/audio": "workspace:*",
+    "@ef/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

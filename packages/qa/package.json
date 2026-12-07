@@ -1,0 +1,18 @@
+{
+  "name": "@ef/qa",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "qa": "./src/main.ts"
+  },
+  "dependencies": {
+    "@ef/audio": "workspace:*",
+    "@ef/core": "workspace:*"
+  },
+  "devDependencies": {
+    "zod": "4.6.7"
+  }
+}
