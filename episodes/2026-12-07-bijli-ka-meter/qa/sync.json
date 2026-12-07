@@ -1,0 +1,62 @@
+{
+  "pass": true,
+  "toleranceMs": 50,
+  "maxDriftMs": 7.9,
+  "phrases": [
+    {
+      "id": "hook-1",
+      "expectedStartMs": 150,
+      "actualStartMs": 150.3,
+      "expectedEndMs": 2565.5,
+      "actualEndMs": 2565.8,
+      "driftMs": 0.3,
+      "pass": true
+    },
+    {
+      "id": "analogy-1",
+      "expectedStartMs": 2965.5,
+      "actualStartMs": 2966.7,
+      "expectedEndMs": 5501.2,
+      "actualEndMs": 5502.4,
+      "driftMs": 1.2,
+      "pass": true
+    },
+    {
+      "id": "analogy-2",
+      "expectedStartMs": 5901.2,
+      "actualStartMs": 5893.3,
+      "expectedEndMs": 9018.3,
+      "actualEndMs": 9020.4,
+      "driftMs": 7.9,
+      "pass": true
+    },
+    {
+      "id": "rule-1",
+      "expectedStartMs": 9418.3,
+      "actualStartMs": 9421.3,
+      "expectedEndMs": 12715.7,
+      "actualEndMs": 12708.8,
+      "driftMs": 6.9,
+      "pass": true
+    },
+    {
+      "id": "effect-1",
+      "expectedStartMs": 13115.7,
+      "actualStartMs": 13119.7,
+      "expectedEndMs": 17285.2,
+      "actualEndMs": 17279.1,
+      "driftMs": 6.1,
+      "pass": true
+    },
+    {
+      "id": "teaser-1",
+      "expectedStartMs": 17685.2,
+      "actualStartMs": 17680,
+      "expectedEndMs": 20631.8,
+      "actualEndMs": 20636.7,
+      "driftMs": 5.2,
+      "pass": true
+    }
+  ],
+  "errors": []
+}

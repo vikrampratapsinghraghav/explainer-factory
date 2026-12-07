@@ -1,0 +1,24 @@
+{
+  "verifyCommand": "pnpm verify",
+  "verifyTimeoutSec": 600,
+  "aliases": {},
+  "layers": {
+    "ui": ["packages/voice/src/cli", "packages/qa/src/cli"],
+    "logic": [
+      "packages/core/src",
+      "packages/audio/src",
+      "packages/voice/src/domain",
+      "packages/voice/src/use-cases",
+      "packages/qa/src/domain",
+      "packages/qa/src/use-cases"
+    ],
+    "network": ["packages/voice/src/adapters"],
+    "data": []
+  },
+  "forbidden": {
+    "ui": ["network", "data"],
+    "logic": ["ui", "network"],
+    "network": ["ui", "logic"],
+    "data": ["ui", "logic", "network"]
+  }
+}

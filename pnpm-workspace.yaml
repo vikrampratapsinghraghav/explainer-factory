@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+minimumReleaseAgeExclude:
+  - knip@6.53.0
+allowBuilds:
+  esbuild: true
+  lefthook: true

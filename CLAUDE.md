@@ -1,0 +1,80 @@
+# explainer-factory
+
+Automated pipeline that makes short animated Hindi / Hinglish explainer videos (9:16) and publishes them daily.
+
+> Keep this file under ~150 lines. Details live in ARCHITECTURE.md and docs/adr/. Update it with `/update-rules`.
+
+## Stack
+
+- TypeScript (Node 22+), pnpm workspaces; packages run from source with `tsx` (no build step)
+- zod schemas for every file passed between steps (`packages/core`)
+- Python 3.11+ only for TTS engines, called through `packages/voice/python/tts_cli`
+- Remotion for video (Phase 2, `apps/studio`)
+- Tests: vitest (TS), pytest (Python)
+
+## Commands
+
+- `pnpm voice make episodes/<id>/script.json` — voice.wav + timing.json + mouth.json
+- `pnpm qa sync episodes/<id>` — caption-vs-voice sync check (≤ 50 ms), writes `qa/sync.json`
+- `pnpm verify` — lint + typecheck + vitest + pytest + knip (must pass before every commit; enforced by hook)
+- `pnpm test` / `pnpm test:py` — tests only
+
+## Architecture (see ARCHITECTURE.md)
+
+- One package = one job, runnable alone from its CLI. Packages talk only through files in `episodes/<id>/` validated by `@ef/core` schemas.
+- Inside a package: `cli` (args, output) → `use-cases` → `domain` (pure logic) ; `adapters` implement `ports` (interfaces) for external engines/services.
+- `src/main.ts` is the composition root: the only place that reads env and wires adapters into use-cases.
+- New engine or service = new adapter behind the existing port. Never call an engine from a use-case directly.
+- Every step is idempotent and resumable: cache expensive work by content hash; write outputs atomically.
+- Env vars are read only through each package's typed env module (`src/config/env.ts`).
+
+## Code rules
+
+- TypeScript strict. No `any`; no non-null `!` outside tests.
+- Search before you create: reuse `@ef/core` and `@ef/audio` helpers.
+- Small, single-purpose functions and files. Clear names over comments.
+- Handle errors explicitly; error messages name the file/phrase that failed.
+- No dead code, no commented-out code, no TODO without an issue link.
+
+## Testing rules
+
+- Every package change comes with tests. Bug fix = failing test first.
+- Never delete, skip or weaken a test to make it pass.
+- Tests live next to the code: `name.test.ts`; Python tests in `packages/*/python/tests`.
+- Use fakes for engines (see `FakeProvider` in makeVoice.test.ts); real engines are exercised by running the CLI.
+
+## Security rules (see SECURITY.md)
+
+- No secrets in code or commits. `.env*` is git-ignored; document vars in `.env.example`.
+- Validate every file and env value with zod at the boundary.
+- External processes: `spawn` with an argument list, never a shell; always a timeout.
+- Keys that become file names are hex-only (no path traversal).
+
+## Performance rules
+
+- No client bundle; budgets are pipeline time: re-running `voice make` on an unchanged script must synthesize 0 phrases.
+- Batch engine calls (load a model once per run, not per phrase).
+- Episode media (`*.wav`, `*.mp4`, clip caches) is git-ignored and regenerable.
+
+## Reliability rules
+
+- Every external call has a timeout and a clear failure message (exit codes: 0 ok, 1 failed, 2 bad usage).
+- Retries only for idempotent operations, with backoff.
+- Never log secrets.
+
+## Working style
+
+- Replies: the point first in one line, then at most 5 short bullets. Numbered steps for actions. Commands in copy-paste blocks.
+- One question at a time. Skip background unless asked "why".
+- Work in small phases; after each phase stop and show what changed.
+- Commits, PRs and anything public: the owner is the sole author. No AI co-author lines, no session links.
+- New feature: brainstorm → written plan → TDD. Bug: find the root cause before changing code.
+- Before "done": `pnpm verify` passes and the diff is reviewed.
+
+## Workflow
+
+1. Non-trivial change → short plan first, then implement in small steps.
+2. Keep changes focused; one concern per commit.
+3. Before committing: `pnpm verify` (hook enforces) and, for bigger changes, `/forge-review`. Before a release: `/security-audit`.
+4. Structure or decision changed → update ARCHITECTURE.md or add an ADR in the same change.
+5. New convention or a mistake that must not repeat → `/update-rules`.

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+models/
+coverage/
+.DS_Store
+
+# Episode media is large and regenerable; JSON artifacts are kept.
+episodes/**/*.wav
+episodes/**/*.mp4
+episodes/**/voice/clips/

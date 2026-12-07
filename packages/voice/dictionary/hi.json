@@ -1,0 +1,17 @@
+{
+  "language": "hi",
+  "entries": [
+    {
+      "word": "किलोवाट",
+      "say": "किलो वाट",
+      "approved": true,
+      "note": "short pause between parts sounds clearer"
+    },
+    {
+      "word": "इन्वर्टर",
+      "say": "इनवर्टर",
+      "approved": false,
+      "note": "candidate: listen and approve or drop"
+    }
+  ]
+}

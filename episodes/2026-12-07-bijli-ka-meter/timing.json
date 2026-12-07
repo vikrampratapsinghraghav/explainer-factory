@@ -1,0 +1,42 @@
+{
+  "sampleRate": 22050,
+  "durationMs": 21031.8,
+  "phrases": [
+    {
+      "id": "hook-1",
+      "caption": "Garmi mein bijli ka bill double kyun ho jaata hai?",
+      "startMs": 150,
+      "endMs": 2565.5
+    },
+    {
+      "id": "analogy-1",
+      "caption": "Bijli ka meter ek taxi meter jaisa hai.",
+      "startMs": 2965.5,
+      "endMs": 5501.2
+    },
+    {
+      "id": "analogy-2",
+      "caption": "Jitni der AC chalega, utna meter ghoomega.",
+      "startMs": 5901.2,
+      "endMs": 9018.3
+    },
+    {
+      "id": "rule-1",
+      "caption": "1 kilowatt, 1 ghante tak = 1 unit.",
+      "startMs": 9418.3,
+      "endMs": 12715.7
+    },
+    {
+      "id": "effect-1",
+      "caption": "1.5 ton AC, 8 ghante = lagbhag 12 unit roz.",
+      "startMs": 13115.7,
+      "endMs": 17285.2
+    },
+    {
+      "id": "teaser-1",
+      "caption": "Kal: kya inverter AC sach mein bijli bachata hai?",
+      "startMs": 17685.2,
+      "endMs": 20631.8
+    }
+  ]
+}

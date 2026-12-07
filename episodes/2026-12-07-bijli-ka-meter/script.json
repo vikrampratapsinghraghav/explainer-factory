@@ -1,0 +1,72 @@
+{
+  "episodeId": "2026-12-07-bijli-ka-meter",
+  "title": "Garmi mein bijli ka bill double kyun?",
+  "language": "hinglish",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "hook-1",
+          "caption": "Garmi mein bijli ka bill double kyun ho jaata hai?",
+          "tts": "गर्मी में बिजली का बिल डबल क्यों हो जाता है?"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "analogy-1",
+          "caption": "Bijli ka meter ek taxi meter jaisa hai.",
+          "tts": "बिजली का मीटर एक टैक्सी मीटर जैसा है।"
+        },
+        {
+          "id": "analogy-2",
+          "caption": "Jitni der AC chalega, utna meter ghoomega.",
+          "tts": "जितनी देर ए सी चलेगा, उतना मीटर घूमेगा।"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "rule-1",
+          "caption": "1 kilowatt, 1 ghante tak = 1 unit.",
+          "tts": "एक किलोवाट, एक घंटे तक, यानी एक यूनिट।"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "effect-1",
+          "caption": "1.5 ton AC, 8 ghante = lagbhag 12 unit roz.",
+          "tts": "डेढ़ टन का ए सी, आठ घंटे, यानी लगभग बारह यूनिट रोज़।"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "teaser-1",
+          "caption": "Kal: kya inverter AC sach mein bijli bachata hai?",
+          "tts": "कल देखेंगे: क्या इन्वर्टर ए सी सच में बिजली बचाता है?"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "1 unit of electricity = 1 kilowatt-hour",
+      "url": "https://en.wikipedia.org/wiki/Kilowatt-hour"
+    },
+    {
+      "claim": "Electricity meters measure energy used over time",
+      "url": "https://en.wikipedia.org/wiki/Electricity_meter"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "explainer-factory",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "voice": "tsx packages/voice/src/main.ts",
+    "qa": "tsx packages/qa/src/main.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:py": "sh scripts/pytest.sh",
+    "knip": "knip",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:py && pnpm knip"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "knip": "6.53.0",
+    "lefthook": "2.3.1",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
