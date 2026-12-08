@@ -64,4 +64,17 @@ describe('concatWithGaps', () => {
       'sample rates',
     );
   });
+
+  it('accepts a gap per boundary for a natural rhythm', () => {
+    const a = makeClip([{ toneMs: 100 }], 1000);
+    const { placements } = concatWithGaps([a, a, a], { gapMs: [50, 200], leadMs: 0, tailMs: 0 });
+    expect(placements.map((p) => p.startSample)).toEqual([0, 150, 450]);
+  });
+
+  it('rejects a gap list that does not match the boundaries', () => {
+    const a = makeClip([{ toneMs: 10 }], 1000);
+    expect(() => concatWithGaps([a, a], { gapMs: [1, 2], leadMs: 0, tailMs: 0 })).toThrow(
+      '2 gaps for 1 boundaries',
+    );
+  });
 });

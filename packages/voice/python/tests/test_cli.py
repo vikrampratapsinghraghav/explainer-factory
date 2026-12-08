@@ -34,7 +34,7 @@ def jsonl(*items: dict) -> io.StringIO:
 
 def run(tmp_path: Path, stdin: io.StringIO, engine: FakeEngine) -> int:
     argv = ["--engine", "piper", "--model", "m.onnx", "--out-dir", str(tmp_path)]
-    return main(argv, stdin, engine_factory=lambda name, model: engine)
+    return main(argv, stdin, engine_factory=lambda name, **options: engine)
 
 
 def test_writes_one_wav_per_phrase(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -67,7 +67,7 @@ def test_rejects_bad_input(line: str, message: str) -> None:
 
 
 def test_bad_input_exits_2_before_loading_the_engine(tmp_path: Path) -> None:
-    def factory(name: str, model: str) -> FakeEngine:
+    def factory(name: str, **options: str) -> FakeEngine:
         raise AssertionError("engine must not load")
 
     argv = ["--engine", "piper", "--model", "m", "--out-dir", str(tmp_path)]
@@ -89,3 +89,20 @@ def test_blank_lines_are_ignored() -> None:
 def test_unknown_engine_is_rejected() -> None:
     with pytest.raises(ValueError, match="unknown engine"):
         create_engine("nope", model="m")
+
+
+def test_passes_voice_options_to_the_engine(tmp_path: Path) -> None:
+    seen: dict = {}
+
+    def factory(name: str, **options: str) -> FakeEngine:
+        seen.update(name=name, **options)
+        return FakeEngine()
+
+    argv = ["--engine", "kokoro", "--model", "k.onnx", "--voices", "v.bin", "--voice", "af_heart", "--out-dir", str(tmp_path)]
+    assert main(argv, jsonl({"key": KEY_A, "text": "hi"}), engine_factory=factory) == 0
+    assert seen == {"name": "kokoro", "model": "k.onnx", "voices": "v.bin", "voice": "af_heart"}
+
+
+def test_kokoro_needs_a_voices_file_and_a_voice() -> None:
+    with pytest.raises(ValueError, match="voices"):
+        create_engine("kokoro", model="k.onnx")

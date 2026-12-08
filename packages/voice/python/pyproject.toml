@@ -6,6 +6,7 @@ dependencies = []
 
 [project.optional-dependencies]
 piper = ["piper-tts==1.9.0"]
+kokoro = ["kokoro-onnx==0.6.1", "numpy"]
 dev = ["pytest"]
 
 [tool.pytest.ini_options]

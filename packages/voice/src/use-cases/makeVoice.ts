@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { type AudioClip, concatWithGaps, readWavFile, trimSilence, writeWavFile } from '@ef/audio';
-import { allPhrases, EPISODE_FILES, ScriptSchema } from '@ef/core';
+import { allPhrases, EPISODE_FILES, ScriptSchema, type Script } from '@ef/core';
 import { readJsonFile, writeJsonFile } from '@ef/core/node';
 import { clipKey } from '../domain/clipKey';
 import { buildMouth } from '../domain/mouth';
@@ -10,7 +10,10 @@ import { buildTiming } from '../domain/timing';
 import type { TtsProvider } from '../ports/ttsProvider';
 
 export interface VoiceSettings {
+  /** Pause between lines of one thought. */
   gapMs: number;
+  /** Longer pause where a section ends and the next begins. */
+  sectionGapMs: number;
   leadMs: number;
   tailMs: number;
   fps: number;
@@ -64,7 +67,11 @@ export async function makeVoice(scriptPath: string, deps: MakeVoiceDeps): Promis
     }),
   );
 
-  const { clip: voice, placements } = concatWithGaps(clips, settings);
+  const { clip: voice, placements } = concatWithGaps(clips, {
+    gapMs: boundaryGaps(script, settings),
+    leadMs: settings.leadMs,
+    tailMs: settings.tailMs,
+  });
   const timing = buildTiming(phrases, placements, voice.sampleRate, voice.samples.length);
 
   await writeWavFile(join(episodeDir, EPISODE_FILES.voice), voice);
@@ -87,4 +94,12 @@ async function loadUsableClip(clipsDir: string, key: string): Promise<AudioClip 
   } catch {
     return undefined;
   }
+}
+
+/** Pause after each phrase but the last: longer where the next phrase starts a new section. */
+function boundaryGaps(script: Script, { gapMs, sectionGapMs }: VoiceSettings): number[] {
+  const firsts = new Set(script.sections.map((section) => section.phrases[0]?.id));
+  return allPhrases(script)
+    .slice(1)
+    .map((next) => (firsts.has(next.id) ? sectionGapMs : gapMs));
 }
