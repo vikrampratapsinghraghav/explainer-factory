@@ -9,6 +9,7 @@
     "render": "./src/main.ts"
   },
   "dependencies": {
+    "@ef/audio": "workspace:*",
     "@ef/core": "workspace:*",
     "@ef/studio": "workspace:*",
     "@remotion/bundler": "4.0.548",

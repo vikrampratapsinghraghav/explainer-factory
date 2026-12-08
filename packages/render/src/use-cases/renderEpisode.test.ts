@@ -121,4 +121,26 @@ describe('renderEpisode', () => {
     );
     expect(renderer.calls).toBe(0);
   });
+
+  it('writes the sound kit first and masters loudness last', async () => {
+    const steps: string[] = [];
+    const result = await renderEpisode(dir, {
+      renderer: {
+        render: async ({ outFile }) => {
+          steps.push('render');
+          await writeFile(outFile, 'raw');
+        },
+      },
+      studioVersion: 'v1',
+      prepareSounds: async (d) => {
+        steps.push(`sounds:${d === dir}`);
+      },
+      master: async (input, output) => {
+        steps.push('master');
+        await writeFile(output, `mastered(${await readFile(input, 'utf8')})`);
+      },
+    });
+    expect(steps).toEqual(['sounds:true', 'render', 'master']);
+    expect(await readFile(result.outFile, 'utf8')).toBe('mastered(raw)');
+  });
 });
