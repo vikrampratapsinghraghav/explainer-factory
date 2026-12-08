@@ -1,6 +1,6 @@
 # 0002. Clean Paper theme and data-driven scenes
 
-- **Status:** Accepted
+- **Status:** Accepted; theme superseded by [0003](0003-circuit-theme.md)
 - **Date:** 2026-12-07
 
 ## Context
