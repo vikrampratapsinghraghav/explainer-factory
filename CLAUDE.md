@@ -15,9 +15,10 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 ## Commands
 
 - `pnpm voice make episodes/<id>/script.json` — voice.wav + timing.json + mouth.json
+- `pnpm qa script episodes/<id>` — script vs `docs/ideas/script-formula.md` (pass/warn/fail), writes `qa/script-review.json`; exit 1 on fail. Then the `review-script` skill for judgment checks
 - `pnpm qa sync episodes/<id>` — caption-vs-voice sync check (≤ 50 ms), writes `qa/sync.json`
 - `pnpm render episodes/<id> [--force]` — `video.mp4` from script + storyboard + voice (skips if unchanged)
-- `pnpm qa sheet episodes/<id>` — `qa/sheet.png`, a frame every 2 s: look at it before calling a video done
+- `pnpm qa sheet episodes/<id>` — `qa/sheet.png`, a frame every 2 s: look at it before calling a video done (the `review-video` skill runs sync + sheet + the clarity checklist)
 - `pnpm backup` — mirror `episodes/`, `brand/`, `docs/` to Google Drive (`BACKUP_DIR` in `.env`); run after every new or re-rendered video
 - `pnpm --filter @ef/studio studio` — Remotion Studio preview (sample episode)
 - `pnpm verify` — lint + typecheck + vitest + pytest + knip (must pass before every commit; enforced by hook)
