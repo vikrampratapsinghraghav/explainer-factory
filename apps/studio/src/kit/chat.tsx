@@ -68,6 +68,38 @@ export function Bubble({
   );
 }
 
+/** "typing…" bubble: three dots bouncing one after another. */
+export function TypingBubble({ frame }: { frame: number }) {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: 8,
+          alignItems: 'center',
+          background: c.muted,
+          border: `6px solid ${c.ink}`,
+          borderRadius: 20,
+          padding: '12px 16px',
+        }}
+      >
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: 6,
+              background: c.ink,
+              translate: `0 ${-Math.max(0, Math.sin(((frame - i * 4) / 18) * Math.PI)) * 7}px`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Phone body; children render on its screen. */
 export function PhoneBody({
   children,
@@ -91,6 +123,18 @@ export function PhoneBody({
         padding: '34px 10px',
       }}
     >
+      <div
+        style={{
+          position: 'absolute',
+          top: 12,
+          left: '50%',
+          marginLeft: -22,
+          width: 44,
+          height: 10,
+          borderRadius: 5,
+          background: c.ink,
+        }}
+      />
       {children}
       <div
         style={{

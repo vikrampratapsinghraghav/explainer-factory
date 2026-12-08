@@ -1,4 +1,4 @@
-import type { DiagramScene, LinkStyle, NodeKind, NodeState, Packet, Slot } from '@ef/core';
+import type { Beat, DiagramScene, LinkStyle, NodeKind, NodeState, Packet, Slot } from '@ef/core';
 import { SLIDE_FRAMES, STAGGER_FRAMES } from '../theme/motion';
 import { beatFrame, type Timeline, type TimelineScene } from './timeline';
 
@@ -14,6 +14,12 @@ export interface NodeFrame {
   state: NodeState;
   ticks: { count: 0 | 1 | 2; blue: boolean };
   bubble?: { text: string; mine: boolean };
+  /** Frame the current bubble appeared (it pops in from here). */
+  bubbleAt?: number;
+  /** Frame a received message arrived (the phone buzzes from here). */
+  buzzAt?: number;
+  /** Shows "typing…" dots: the phone is about to send a message. */
+  typing: boolean;
   waiting: boolean;
 }
 
@@ -43,6 +49,8 @@ export interface DiagramFrame {
 }
 
 const PACKET_SHARE = 0.55;
+/** How long the typing dots show before a message is sent. */
+const TYPING_FRAMES = 24;
 const LINK_DRAW_DELAY = 8;
 
 /** Everything a diagram scene shows at `frame`, including what it inherited from the scene before. */
@@ -75,6 +83,7 @@ export function diagramStateAt(
         : popStart + STAGGER_FRAMES * fresh++,
       state: 'normal',
       ticks: { count: 0, blue: false },
+      typing: false,
       waiting: false,
     };
   });
@@ -116,19 +125,34 @@ function applyBeats(
   frame: number,
   nodes: NodeFrame[],
 ): void {
-  const due = scene.props.beats
-    .map((beat) => ({ beat, at: beatFrame(beat, timeline.phrases) }))
-    .filter(({ at }) => at <= frame)
-    .sort((a, b) => a.at - b.at);
-  for (const { beat } of due) {
+  const timed = scene.props.beats.map((beat) => ({ beat, at: beatFrame(beat, timeline.phrases) }));
+  for (const node of nodes) node.typing = isTyping(node.id, timed, frame);
+  const due = timed.filter(({ at }) => at <= frame).sort((a, b) => a.at - b.at);
+  for (const { beat, at } of due) {
     const node = 'node' in beat ? nodes.find((n) => n.id === beat.node) : undefined;
     if (!node) continue;
     if (beat.do === 'state') Object.assign(node, { state: beat.state, waiting: false });
     if (beat.do === 'highlight') Object.assign(node, { state: 'active', waiting: false });
     if (beat.do === 'wait') node.waiting = true;
     if (beat.do === 'ticks') node.ticks = { count: beat.count, blue: beat.blue ?? false };
-    if (beat.do === 'bubble') node.bubble = { text: beat.text, mine: beat.mine ?? true };
+    if (beat.do === 'bubble') {
+      const mine = beat.mine ?? true;
+      Object.assign(node, { bubble: { text: beat.text, mine }, bubbleAt: at });
+      if (!mine) node.buzzAt = at;
+    }
   }
+}
+
+/** True in the frames just before this node sends a message of its own. */
+function isTyping(nodeId: string, timed: { beat: Beat; at: number }[], frame: number): boolean {
+  return timed.some(
+    ({ beat, at }) =>
+      beat.do === 'bubble' &&
+      beat.node === nodeId &&
+      (beat.mine ?? true) &&
+      frame >= at - TYPING_FRAMES &&
+      frame < at,
+  );
 }
 
 function packetsOf(scene: DiagramScene, timeline: Timeline): PacketFrame[] {

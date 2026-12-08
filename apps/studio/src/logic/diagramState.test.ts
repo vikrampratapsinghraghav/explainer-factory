@@ -99,4 +99,31 @@ describe('diagramStateAt', () => {
     expect(state.leaving.nodes.map((n) => n.id)).toEqual(['srv']);
     expect(state.leaving.links.map((l) => l.id)).toEqual(['l1']);
   });
+
+  it('shows a phone typing just before it sends a message, not long before and not after', () => {
+    const sb = structuredClone(storyboard);
+    const scene = sb.scenes[1]!;
+    if (scene.type !== 'diagram') throw new Error('fixture changed');
+    scene.props.beats = [{ phrase: 'p3', at: 0.5, do: 'bubble', node: 'you', text: 'hi' }];
+    const t = buildTimeline(script, timing, sb, 30);
+    const at = 108; // p3 is frames 93..123
+    expect(node(diagramStateAt(t.scenes[1]!, t, at - 30), 'you').typing).toBe(false);
+    expect(node(diagramStateAt(t.scenes[1]!, t, at - 10), 'you').typing).toBe(true);
+    expect(node(diagramStateAt(t.scenes[1]!, t, at), 'you').typing).toBe(false);
+  });
+
+  it('records when a bubble appeared and when a received message buzzed the phone', () => {
+    const sb = structuredClone(storyboard);
+    const scene = sb.scenes[1]!;
+    if (scene.type !== 'diagram') throw new Error('fixture changed');
+    scene.props.beats = [
+      { phrase: 'p3', at: 0.5, do: 'bubble', node: 'you', text: 'hi' },
+      { phrase: 'p3', at: 0.5, do: 'bubble', node: 'srv', text: 'hi', mine: false },
+    ];
+    const t = buildTimeline(script, timing, sb, 30);
+    const state = diagramStateAt(t.scenes[1]!, t, 115);
+    expect(node(state, 'you')).toMatchObject({ bubbleAt: 108 });
+    expect(node(state, 'you').buzzAt).toBeUndefined();
+    expect(node(state, 'srv')).toMatchObject({ bubbleAt: 108, buzzAt: 108 });
+  });
 });
