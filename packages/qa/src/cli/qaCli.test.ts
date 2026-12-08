@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { ScriptReview } from '../domain/scriptReview';
 import type { SyncReport } from '../domain/syncCheck';
 import { runQaCli } from './qaCli';
 
@@ -13,6 +14,7 @@ const report = (pass: boolean): SyncReport => ({
 const deps = (result: SyncReport) => ({
   sync: vi.fn().mockResolvedValue(result),
   sheet: vi.fn(),
+  script: vi.fn(),
   out: vi.fn(),
   err: vi.fn(),
 });
@@ -41,6 +43,7 @@ describe('runQaCli sheet', () => {
   it('makes a contact sheet and prints its path', async () => {
     const d = {
       sync: vi.fn(),
+      script: vi.fn(),
       sheet: vi.fn().mockResolvedValue('episodes/x/qa/sheet.png'),
       out: vi.fn(),
       err: vi.fn(),
@@ -48,5 +51,59 @@ describe('runQaCli sheet', () => {
     expect(await runQaCli(['sheet', 'episodes/x'], d)).toBe(0);
     expect(d.sheet).toHaveBeenCalledWith('episodes/x');
     expect(d.out).toHaveBeenCalledWith('contact sheet: episodes/x/qa/sheet.png');
+  });
+});
+
+describe('runQaCli script', () => {
+  const review = (fail: boolean): ScriptReview => ({
+    episodeId: 'x',
+    pass: !fail,
+    counts: { pass: 1, warn: 1, fail: fail ? 1 : 0, skip: 0 },
+    checks: [
+      { id: 'hook-length', status: 'pass', message: 'hook is 9 words (max 12)', details: [] },
+      { id: 'total-words', status: 'warn', message: '98 spoken words', details: [] },
+      ...(fail
+        ? [
+            {
+              id: 'jargon',
+              status: 'fail' as const,
+              message: 'tech words',
+              details: ['p2: "server"'],
+            },
+          ]
+        : []),
+    ],
+  });
+  const scriptDeps = (r: ScriptReview) => ({
+    sync: vi.fn(),
+    sheet: vi.fn(),
+    script: vi.fn().mockResolvedValue(r),
+    out: vi.fn(),
+    err: vi.fn(),
+  });
+
+  it('prints one line per check and exits 0 when only warnings', async () => {
+    const d = scriptDeps(review(false));
+    expect(await runQaCli(['script', 'episodes/x'], d)).toBe(0);
+    const printed = d.out.mock.calls.map((c) => c[0]).join('\n');
+    expect(printed).toContain('PASS  hook-length');
+    expect(printed).toContain('WARN  total-words');
+    expect(printed).toContain('script review OK');
+  });
+
+  it('exits 1 and shows the offending phrases when a check fails', async () => {
+    const d = scriptDeps(review(true));
+    expect(await runQaCli(['script', 'episodes/x'], d)).toBe(1);
+    const printed = d.out.mock.calls.map((c) => c[0]).join('\n');
+    expect(printed).toContain('FAIL  jargon');
+    expect(printed).toContain('p2: "server"');
+    expect(d.err).toHaveBeenCalledWith(expect.stringContaining('script review FAILED'));
+  });
+
+  it('exits 1 with the error when the script cannot be read', async () => {
+    const d = scriptDeps(review(false));
+    d.script.mockRejectedValue(new Error('episodes/x/script.json is invalid'));
+    expect(await runQaCli(['script', 'episodes/x'], d)).toBe(1);
+    expect(d.err).toHaveBeenCalledWith(expect.stringContaining('script.json is invalid'));
   });
 });

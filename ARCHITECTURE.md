@@ -8,7 +8,7 @@ A chain of small, swappable steps. Each step reads files from `episodes/<id>/`, 
 topic → script.json → voice (voice.wav, timing.json, mouth.json) → storyboard.json → video.mp4 → qa → review → publish
 ```
 
-Built: `core`, `audio`, `voice`, `qa` (sync check, contact sheet), `apps/studio` (Remotion, Circuit theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
+Built: `core`, `audio`, `voice`, `qa` (script review, sync check, contact sheet), `apps/studio` (Remotion, Circuit theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
 
 ## Layers and dependency rule (inside each package)
 
@@ -31,7 +31,7 @@ packages/audio     AudioClip, WAV codec, RMS windows, speech segments, trim, con
 packages/voice     makeVoice use-case, pronunciation dictionary, TtsProvider port, piper adapter
   python/tts_cli   batch TTS CLI (JSON lines on stdin → <key>.wav), engines/ (piper)
   dictionary/      hi.json — word → chosen spelling, applied only when approved by ear
-packages/qa        sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
+packages/qa        script review (script.json vs docs/ideas/script-formula.md), sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
 packages/render    Renderer port + Remotion adapter; episode → video.mp4 (skips when unchanged)
 apps/studio        Remotion: theme/ (tokens, slots, motion), kit/ (element kit), screen/ (base screen),
                    scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx
@@ -46,6 +46,10 @@ models/            downloaded TTS voices (git-ignored)
 3. Send only uncached phrases to the provider in one batch; the Python CLI writes `voice/clips/<key>.wav` atomically.
 4. Trim silence from each clip, join with fixed gaps (lead 150 ms, gap 400 ms, tail 400 ms).
 5. Write `voice.wav`, `timing.json` (exact phrase start/end from sample offsets) and `mouth.json` (loudness per video frame).
+
+## Data flow: `qa script`
+
+Read `script.json` (+ `storyboard.json` if present), run pure checks from the script formula (lengths, section order, numbers vs sources, highlights, banned phrases, jargon, storyboard crowding), write `qa/script-review.json`, exit 1 on any fail. English word lists skip other languages. CI runs it on every episode via `scripts/qa-scripts.sh`; a failure blocks only scripts changed in that PR or push. Judgment checks (surprise, myth↔fact, claim strength) live in the `review-script` skill in `.claude/skills/`.
 
 ## Data flow: `qa sync`
 
