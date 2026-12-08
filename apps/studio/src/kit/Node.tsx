@@ -3,7 +3,7 @@ import type { NodeFrame } from '../logic/diagramState';
 import { fontFamily } from '../theme/fonts';
 import { pop } from '../theme/motion';
 import { nodeBox, tokens } from '../theme/tokens';
-import { Bubble, PhoneBody, Ticks } from './chat';
+import { Bubble, PhoneBody, Ticks, TypingBubble } from './chat';
 import { nodePosition } from './position';
 import { idle, moodFor } from './life';
 import { NodeShape } from './shapes';
@@ -20,6 +20,7 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
   const life = { mood: moodFor(node.state), blinking, pulse };
   // Asleep nodes stay still; everything else breathes a little.
   const bob = node.state === 'offline' ? 0 : bobPx;
+  const buzz = buzzOf(node, frame);
   if (appear <= 0.001) return null;
 
   const box = nodeBox(node.kind);
@@ -68,7 +69,8 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
       <div
         style={{
           position: 'relative',
-          translate: `0 ${bob - (active ? tokens.node.lift : 0)}px`,
+          translate: `${buzz}px ${bob - (active ? tokens.node.lift : 0)}px`,
+          rotate: `${buzz * 0.8}deg`,
           opacity: offline ? 0.45 : 1,
           filter: offline ? 'saturate(0)' : 'none',
         }}
@@ -89,6 +91,7 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
           }}
         />
       )}
+      {buzz !== 0 && <VibrationMarks />}
       <Badges node={node} />
       <div
         style={{
@@ -113,18 +116,64 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
   );
 }
 
+const BUZZ_FRAMES = 14;
+
+/** "(( ))" marks on both sides of a buzzing phone. */
+function VibrationMarks() {
+  const mark = (side: 'left' | 'right') => (
+    <svg
+      width={36}
+      height={90}
+      viewBox="0 0 36 90"
+      style={{
+        position: 'absolute',
+        top: '30%',
+        [side]: -46,
+        scale: side === 'left' ? '-1 1' : '1 1',
+      }}
+    >
+      <path
+        d="M8 20 Q20 45 8 70 M22 10 Q38 45 22 80"
+        fill="none"
+        stroke={c.ink}
+        strokeWidth={6}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+  return (
+    <>
+      {mark('left')}
+      {mark('right')}
+    </>
+  );
+}
+
 function PhoneScreen({ node }: { node: NodeFrame }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const { bubble } = node;
+  const popIn = node.bubbleAt === undefined ? 1 : Math.min(1.08, pop(frame, node.bubbleAt, fps));
   return (
     <PhoneBody>
+      {node.typing && !bubble && <TypingBubble frame={frame} />}
       {bubble && (
-        <Bubble mine={bubble.mine}>
+        <Bubble mine={bubble.mine} scale={popIn}>
           {bubble.text}
           {bubble.mine && <Ticks count={node.ticks.count} blue={node.ticks.blue} />}
         </Bubble>
       )}
+      {node.typing && bubble && <TypingBubble frame={frame} />}
     </PhoneBody>
   );
+}
+
+/** A quick side-to-side shake with vibration marks, as when a message arrives. */
+function buzzOf(node: NodeFrame, frame: number): number {
+  if (node.buzzAt === undefined) return 0;
+  const t = frame - node.buzzAt;
+  if (t < 0 || t > BUZZ_FRAMES) return 0;
+  return Math.sin(t * 1.9) * 5 * (1 - t / BUZZ_FRAMES);
 }
 
 function Badge({ background, children }: { background: string; children: ReactNode }) {

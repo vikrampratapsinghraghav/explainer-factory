@@ -66,6 +66,7 @@ const node = (
   appearAt: null,
   state: 'normal',
   ticks: { count: 0, blue: false },
+  typing: false,
   waiting: false,
   ...extra,
 });
