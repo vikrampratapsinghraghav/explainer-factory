@@ -13,14 +13,24 @@ const line = {
 export function Envelope({ packet }: { packet: Packet }) {
   if (packet === 'data') {
     return (
-      <svg width={56} height={92} viewBox="0 0 56 92" style={{ overflow: 'visible', filter: glowFilter(c.info) }}>
+      <svg
+        width={56}
+        height={92}
+        viewBox="0 0 56 92"
+        style={{ overflow: 'visible', filter: glowFilter(c.info) }}
+      >
         <rect x={4} y={4} width={48} height={84} rx={24} fill={c.info} />
         <path d="M16 38 L28 50 L40 38" {...line} stroke={c.bg} />
       </svg>
     );
   }
   return (
-    <svg width={120} height={84} viewBox="0 0 120 84" style={{ overflow: 'visible', filter: glowFilter(c.live) }}>
+    <svg
+      width={120}
+      height={84}
+      viewBox="0 0 120 84"
+      style={{ overflow: 'visible', filter: glowFilter(c.live) }}
+    >
       <rect x={4} y={4} width={112} height={76} rx={12} {...line} fill={c.panel} stroke={c.live} />
       <path d="M8 12 L60 48 L112 12" {...line} stroke={c.live} />
       {packet === 'encrypted' && (

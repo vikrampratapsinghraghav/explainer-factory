@@ -55,6 +55,12 @@ const NODE_BOXES: Partial<Record<NodeKind, { w: number; h: number }>> = {
   person: { w: 176, h: 198 },
   queue: { w: 320, h: 160 },
   'load-balancer': { w: 280, h: 168 },
+  'undersea-cable': { w: 280, h: 210 },
+  car: { w: 260, h: 169 },
+  card: { w: 260, h: 156 },
+  key: { w: 252, h: 140 },
+  battery: { w: 225, h: 150 },
+  browser: { w: 250, h: 200 },
 };
 
 /** CSS glow around lit edges, in the given colour. */
