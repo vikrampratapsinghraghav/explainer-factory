@@ -8,7 +8,7 @@ A chain of small, swappable steps. Each step reads files from `episodes/<id>/`, 
 topic → script.json → voice (voice.wav, timing.json, mouth.json) → storyboard.json → video.mp4 → qa → review → publish
 ```
 
-Built: `core`, `audio`, `voice`, `qa` (script review, sync check, contact sheet), `apps/studio` (Remotion, Circuit theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
+Built: `core`, `audio`, `voice`, `qa` (script review, sync check, contact sheet), `apps/studio` (Remotion, Circuit theme), `render`, `cover`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
 
 ## Layers and dependency rule (inside each package)
 
@@ -33,8 +33,10 @@ packages/voice     makeVoice use-case, pronunciation dictionary, TtsProvider por
   dictionary/      hi.json — word → chosen spelling, applied only when approved by ear
 packages/qa        script review (script.json vs docs/ideas/script-formula.md), sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
 packages/render    Renderer port + Remotion adapter; episode → video.mp4 (skips when unchanged)
+packages/cover     StillRenderer port + Remotion still adapter; cover.json → cover.png, profile grid, Instagram brand kit
 apps/studio        Remotion: theme/ (tokens, slots, motion), kit/ (element kit), screen/ (base screen),
-                   scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx
+                   scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx,
+                   cover/ (Cover, CoverGrid, cover layout), brand/ (avatar, highlight covers, profile preview)
 episodes/<id>/     script.json, storyboard.json, voice.wav, timing.json, mouth.json, video.mp4, render.json, qa/
 models/            downloaded TTS voices (git-ignored)
 ```
@@ -60,6 +62,13 @@ Detect speech segments in `voice.wav`, assign each to the caption window that ho
 1. Validate script, timing and storyboard (`validateStoryboard`: every phrase in exactly one scene, beats reference real nodes/links).
 2. Hash inputs + studio source; skip if `render.json` matches and `video.mp4` exists.
 3. Bundle `apps/studio` with the episode folder as public dir (so `voice.wav` is a static file), render `Episode` (H.264 + AAC) to a partial file, then rename.
+
+## Data flow: `cover`
+
+1. Validate `cover.json` (`CoverSchema`: 3–6 word title, highlight inside the title, 1–3 kit icons).
+2. Hash `cover.json` + studio source; skip if `cover-render.json` matches and `cover.png` exists.
+3. Bundle `apps/studio` once per run, render frame 0 of `Cover` to a partial PNG, then rename.
+4. `cover grid` / `cover brand` read every `episodes/*/cover.json` (newest first) and render `CoverGrid` / `ProfilePreview`, `BrandAvatar`, `HighlightCover` the same way. Cover layout (title fit, crop-safe zones, icon scale) is pure and tested in `apps/studio/src/cover/coverLayout.ts`.
 
 ## Studio rules
 

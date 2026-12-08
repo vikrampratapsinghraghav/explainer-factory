@@ -63,7 +63,7 @@ export function ProgressDots({ count, active }: { count: number; active: number 
 }
 
 /** Splits text around the first occurrence of `highlight`. */
-function splitHighlight(text: string, highlight?: string): [string, string, string] {
+export function splitHighlight(text: string, highlight?: string): [string, string, string] {
   const at = highlight ? text.indexOf(highlight) : -1;
   if (!highlight || at < 0) return [text, '', ''];
   return [text.slice(0, at), highlight, text.slice(at + highlight.length)];

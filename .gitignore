@@ -15,3 +15,5 @@ episodes/**/*.mp4
 episodes/**/voice/clips/
 .superpowers/
 episodes/**/qa/*.png
+episodes/**/cover.png
+episodes/covers-grid.png

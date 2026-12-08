@@ -11,6 +11,7 @@
     "qa": "tsx packages/qa/src/main.ts",
     "render": "tsx packages/render/src/main.ts",
     "render:queued": "sh scripts/render-queued.sh",
+    "cover": "tsx packages/cover/src/main.ts",
     "backup": "sh scripts/backup.sh",
     "lint": "eslint .",
     "format": "prettier --write .",
