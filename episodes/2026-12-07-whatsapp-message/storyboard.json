@@ -350,7 +350,7 @@
           },
           {
             "phrase": "p9",
-            "at": 0.6,
+            "at": 0.72,
             "do": "bubble",
             "node": "friend",
             "text": "you up?",
@@ -358,14 +358,14 @@
           },
           {
             "phrase": "p9",
-            "at": 0.6,
+            "at": 0.72,
             "do": "ticks",
             "node": "you",
             "count": 2
           },
           {
             "phrase": "p9",
-            "at": 0.7,
+            "at": 0.76,
             "do": "state",
             "node": "srv",
             "state": "normal"
