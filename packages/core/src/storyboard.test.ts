@@ -73,6 +73,28 @@ describe('StoryboardSchema', () => {
     expect(StoryboardSchema.safeParse(raw).success).toBe(false);
   });
 
+  it.each([
+    'satellite',
+    'undersea-cable',
+    'tag',
+    'card',
+    'payment-terminal',
+    'car',
+    'map-pin',
+    'cloud-storage',
+    'key',
+    'browser',
+    'camera',
+    'battery',
+    'cell-tower',
+    'wifi-router',
+    'ai-chip',
+  ])('accepts the %s node kind for upcoming topics', (kind) => {
+    const raw = JSON.parse(JSON.stringify(storyboard()));
+    raw.scenes[1].props.nodes[1].kind = kind;
+    expect(StoryboardSchema.safeParse(raw).success).toBe(true);
+  });
+
   it('limits recap items to 3-5', () => {
     const raw = JSON.parse(JSON.stringify(storyboard()));
     raw.scenes[2].props.items = [{ text: 'one' }];

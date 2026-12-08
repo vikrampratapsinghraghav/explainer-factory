@@ -1,17 +1,17 @@
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import type { NodeFrame } from '../logic/diagramState';
-import { fontFamily } from '../theme/fonts';
+import { monoFont } from '../theme/fonts';
 import { pop } from '../theme/motion';
 import { nodeBox, tokens } from '../theme/tokens';
 import { Bubble, PhoneBody, Ticks, TypingBubble } from './chat';
 import { nodePosition } from './position';
 import { idle, moodFor } from './life';
-import { NodeShape } from './shapes';
+import { NodeShape, type Tone } from './shapes';
 import type { ReactNode } from 'react';
 
-const { color: c, stroke: s } = tokens;
+const { color: c } = tokens;
 
-/** One diagram node: artwork + label + state (halo, offline, error, done, waiting). */
+/** One diagram node: artwork + label + state (glow, offline, error, done, waiting). */
 export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -42,29 +42,15 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
       }}
     >
       {active && (
-        <>
-          <div
-            style={{
-              position: 'absolute',
-              inset: -pad,
-              borderRadius: tokens.radius.node + pad,
-              background: c.yellow,
-              opacity: 0.4,
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              left: '15%',
-              right: '15%',
-              bottom: -pad,
-              height: 18,
-              borderRadius: 99,
-              background: c.ink,
-              opacity: 0.12,
-            }}
-          />
-        </>
+        <div
+          style={{
+            position: 'absolute',
+            inset: -pad,
+            borderRadius: tokens.radius.pill,
+            background: `radial-gradient(closest-side, ${c.live}, transparent)`,
+            opacity: 0.22 + 0.08 * pulse,
+          }}
+        />
       )}
       <div
         style={{
@@ -72,25 +58,14 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
           translate: `${buzz}px ${bob - (active ? tokens.node.lift : 0)}px`,
           rotate: `${buzz * 0.8}deg`,
           opacity: offline ? 0.45 : 1,
-          filter: offline ? 'saturate(0)' : 'none',
         }}
       >
         {node.kind === 'phone' ? (
           <PhoneScreen node={node} />
         ) : (
-          <NodeShape kind={node.kind} life={life} />
+          <NodeShape kind={node.kind} life={life} tone={toneOf(node)} />
         )}
       </div>
-      {node.state === 'error' && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: -10,
-            borderRadius: tokens.radius.node + 10,
-            border: `${s}px solid ${c.coral}`,
-          }}
-        />
-      )}
       {buzz !== 0 && <VibrationMarks />}
       <Badges node={node} />
       <div
@@ -100,14 +75,15 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
           left: '50%',
           translate: '-50% 0',
           whiteSpace: 'nowrap',
-          padding: '2px 14px',
-          borderRadius: tokens.radius.pill,
-          background: c.paper,
-          fontFamily,
-          fontWeight: 900,
+          padding: '4px 16px',
+          borderRadius: tokens.radius.chip,
+          background: c.panel,
+          border: `2px solid ${c.edge}`,
+          fontFamily: monoFont,
+          fontWeight: 600,
           fontSize: tokens.font.label,
-          lineHeight: 1.15,
-          color: offline ? c.soft : c.ink,
+          lineHeight: 1.2,
+          color: offline ? c.subtle : c.text,
         }}
       >
         {node.label}
@@ -135,8 +111,8 @@ function VibrationMarks() {
       <path
         d="M8 20 Q20 45 8 70 M22 10 Q38 45 22 80"
         fill="none"
-        stroke={c.ink}
-        strokeWidth={6}
+        stroke={c.info}
+        strokeWidth={5}
         strokeLinecap="round"
       />
     </svg>
@@ -155,7 +131,7 @@ function PhoneScreen({ node }: { node: NodeFrame }) {
   const { bubble } = node;
   const popIn = node.bubbleAt === undefined ? 1 : Math.min(1.08, pop(frame, node.bubbleAt, fps));
   return (
-    <PhoneBody>
+    <PhoneBody tone={toneOf(node)}>
       {node.typing && !bubble && <TypingBubble frame={frame} />}
       {bubble && (
         <Bubble mine={bubble.mine} scale={popIn}>
@@ -176,6 +152,11 @@ function buzzOf(node: NodeFrame, frame: number): number {
   return Math.sin(t * 1.9) * 5 * (1 - t / BUZZ_FRAMES);
 }
 
+function toneOf(node: NodeFrame): Tone {
+  if (node.state === 'error') return 'error';
+  return node.state === 'offline' ? 'offline' : 'normal';
+}
+
 function Badge({ background, children }: { background: string; children: ReactNode }) {
   return (
     <div
@@ -183,18 +164,18 @@ function Badge({ background, children }: { background: string; children: ReactNo
         position: 'absolute',
         top: -22,
         right: -22,
-        width: 64,
-        height: 64,
-        borderRadius: 32,
+        width: 60,
+        height: 60,
+        borderRadius: 30,
         background,
-        border: `6px solid ${c.ink}`,
+        border: `4px solid ${c.bg}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily,
-        fontWeight: 900,
-        fontSize: 40,
-        color: c.white,
+        fontFamily: monoFont,
+        fontWeight: 700,
+        fontSize: 38,
+        color: c.bg,
       }}
     >
       {children}
@@ -204,17 +185,31 @@ function Badge({ background, children }: { background: string; children: ReactNo
 
 function Badges({ node }: { node: NodeFrame }) {
   if (node.state === 'offline') {
-    return <div style={{ position: 'absolute', top: -46, right: -20, fontSize: 56 }}>💤</div>;
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          top: -40,
+          right: -16,
+          fontFamily: monoFont,
+          fontWeight: 700,
+          fontSize: 40,
+          color: c.subtle,
+        }}
+      >
+        zz
+      </div>
+    );
   }
-  if (node.state === 'error') return <Badge background={c.coral}>!</Badge>;
+  if (node.state === 'error') return <Badge background={c.danger}>!</Badge>;
   if (node.state === 'done') {
     return (
-      <Badge background={c.mint}>
+      <Badge background={c.live}>
         <svg width={34} height={26} viewBox="0 0 34 26">
           <path
             d="M3 13 L12 22 L31 4"
             fill="none"
-            stroke={c.ink}
+            stroke={c.bg}
             strokeWidth={6}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -225,12 +220,12 @@ function Badges({ node }: { node: NodeFrame }) {
   }
   if (node.waiting) {
     return (
-      <Badge background={c.white}>
+      <Badge background={c.warn}>
         <svg width={40} height={40} viewBox="0 0 40 40">
           <path
             d="M20 8 V20 L28 25"
             fill="none"
-            stroke={c.ink}
+            stroke={c.bg}
             strokeWidth={5}
             strokeLinecap="round"
           />

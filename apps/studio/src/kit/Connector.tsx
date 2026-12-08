@@ -1,8 +1,8 @@
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import type { LinkFrame, NodeFrame } from '../logic/diagramState';
-import { fontFamily } from '../theme/fonts';
+import { monoFont } from '../theme/fonts';
 import { ease, pop } from '../theme/motion';
-import { nodeBox, tokens } from '../theme/tokens';
+import { glowFilter, nodeBox, tokens } from '../theme/tokens';
 import { Envelope } from './Envelope';
 import { angleOnCurve, curveBetween, curvePath, pointOnCurve, type Curve } from './geometry';
 import { nodePosition } from './position';
@@ -10,6 +10,13 @@ import type { PacketFrame } from '../logic/diagramState';
 
 const { color: c, stroke: s } = tokens;
 const DRAW_FRAMES = 14;
+const STROKE_COLOR: Record<LinkFrame['style'], string> = {
+  live: c.live,
+  request: c.text,
+  reply: c.subtle,
+  inactive: c.edge,
+  broken: c.danger,
+};
 const FLOW_FRAMES = 45;
 /** Height of the label under a node; lines attach around node + label so they never cross it. */
 const LABEL_HEIGHT = 64;
@@ -79,7 +86,7 @@ function Link({
   const d = curvePath(curve);
   const maskId = `reveal-${link.id}`;
   const dashed = link.style === 'reply' || link.style === 'inactive';
-  const strokeColor = link.style === 'broken' ? c.coral : c.ink;
+  const strokeColor = STROKE_COLOR[link.style];
   const mid = pointOnCurve(curve, 0.5);
   const flowOrigin = link.drawAt === null ? 0 : link.drawAt + DRAW_FRAMES;
   return (
@@ -105,8 +112,15 @@ function Link({
       <g mask={`url(#${maskId})`}>
         {link.style === 'live' ? (
           <>
-            <path d={d} stroke={c.ink} strokeWidth={26} fill="none" strokeLinecap="round" />
-            <path d={d} stroke={c.paper} strokeWidth={10} fill="none" strokeLinecap="round" />
+            <path d={d} stroke={c.trace} strokeWidth={18} fill="none" strokeLinecap="round" />
+            <path
+              d={d}
+              stroke={c.live}
+              strokeWidth={s + 1}
+              fill="none"
+              strokeLinecap="round"
+              style={{ filter: glowFilter(c.live) }}
+            />
           </>
         ) : (
           <path
@@ -126,15 +140,17 @@ function Link({
             curve,
             ((((frame - flowOrigin) / FLOW_FRAMES + offset) % 1) + 1) % 1,
           );
-          return <circle key={offset} cx={p.x} cy={p.y} r={7} fill={c.mint} />;
+          return <circle key={offset} cx={p.x} cy={p.y} r={8} fill={c.text} />;
         })}
+      {draw > 0 && <Pad at={curve.start} color={strokeColor} />}
+      {draw >= 1 && <Pad at={curve.end} color={strokeColor} />}
       {(link.style === 'request' || link.style === 'reply') && draw > 0.95 && (
-        <Arrowhead curve={curve} />
+        <Arrowhead curve={curve} color={strokeColor} />
       )}
       {link.style === 'broken' && draw > 0.5 && (
         <path
           d={`M${mid.x - 22} ${mid.y - 22} L${mid.x + 22} ${mid.y + 22} M${mid.x + 22} ${mid.y - 22} L${mid.x - 22} ${mid.y + 22}`}
-          stroke={c.coral}
+          stroke={c.danger}
           strokeWidth={10}
           strokeLinecap="round"
         />
@@ -144,12 +160,17 @@ function Link({
   );
 }
 
-function Arrowhead({ curve }: { curve: Curve }) {
+/** Round solder pad where a trace meets a node. */
+function Pad({ at, color }: { at: { x: number; y: number }; color: string }) {
+  return <circle cx={at.x} cy={at.y} r={9} fill={color} />;
+}
+
+function Arrowhead({ curve, color }: { curve: Curve; color: string }) {
   const tip = curve.end;
   return (
     <path
-      d="M0 0 L-34 -18 L-34 18 Z"
-      fill={c.ink}
+      d="M0 0 L-30 -16 L-30 16 Z"
+      fill={color}
       transform={`translate(${tip.x} ${tip.y}) rotate(${angleOnCurve(curve, 1)})`}
       strokeLinejoin="round"
     />
@@ -157,18 +178,25 @@ function Arrowhead({ curve }: { curve: Curve }) {
 }
 
 function LinkLabel({ at, text }: { at: { x: number; y: number }; text: string }) {
-  const width = text.length * 22 + 48;
+  const width = text.length * 18 + 40;
   return (
-    <g transform={`translate(${at.x - width / 2} ${at.y - 28})`}>
-      <rect width={width} height={56} rx={28} fill={c.yellow} stroke={c.ink} strokeWidth={6} />
+    <g transform={`translate(${at.x - width / 2} ${at.y - 26})`}>
+      <rect
+        width={width}
+        height={52}
+        rx={tokens.radius.chip}
+        fill={c.panel}
+        stroke={c.warn}
+        strokeWidth={3}
+      />
       <text
         x={width / 2}
-        y={38}
+        y={35}
         textAnchor="middle"
-        fontFamily={fontFamily}
-        fontWeight={900}
-        fontSize={30}
-        fill={c.ink}
+        fontFamily={monoFont}
+        fontWeight={600}
+        fontSize={28}
+        fill={c.warn}
       >
         {text}
       </text>

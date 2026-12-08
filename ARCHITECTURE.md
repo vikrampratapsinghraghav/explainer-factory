@@ -8,7 +8,7 @@ A chain of small, swappable steps. Each step reads files from `episodes/<id>/`, 
 topic → script.json → voice (voice.wav, timing.json, mouth.json) → storyboard.json → video.mp4 → qa → review → publish
 ```
 
-Built: `core`, `audio`, `voice`, `qa` (sync check, contact sheet), `apps/studio` (Remotion, Clean Paper theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
+Built: `core`, `audio`, `voice`, `qa` (sync check, contact sheet), `apps/studio` (Remotion, Circuit theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
 
 ## Layers and dependency rule (inside each package)
 
@@ -62,7 +62,7 @@ Detect speech segments in `voice.wav`, assign each to the caption window that ho
 - Colours, sizes, zones and the slot grid live only in `apps/studio/src/theme/` (lint fails on raw hex elsewhere).
 - Storyboards name slots (`top`, `bottom-left`, …), never pixels.
 - Beats fire at a fraction of a phrase's spoken time, so motion follows the voice.
-- Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the paper slide.
+- Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the slide.
 - Icons are characters: faces follow the node's state (happy, excited, asleep, worried, proud), with idle life — a gentle bob (≤ 4 px), blinking, flashing lights — computed from the frame in `kit/life.ts` so renders stay deterministic.
 
 ## Cross-cutting

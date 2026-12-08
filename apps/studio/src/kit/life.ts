@@ -46,3 +46,19 @@ function hash(seed: string): number {
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) % 997;
   return h;
 }
+
+/** The LED eyes drawn on a screen face. */
+export type EyeShape = 'open' | 'wide' | 'dash' | 'worried' | 'arc';
+
+const EYES: Record<Mood, EyeShape> = {
+  happy: 'open',
+  excited: 'wide',
+  asleep: 'dash',
+  worried: 'worried',
+  proud: 'arc',
+};
+
+/** Which eyes to draw for a mood; a blink shuts them for a few frames. */
+export function eyesFor(mood: Mood, blinking: boolean): EyeShape {
+  return blinking ? 'dash' : EYES[mood];
+}

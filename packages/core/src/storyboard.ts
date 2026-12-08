@@ -15,6 +15,21 @@ export const NODE_KINDS = [
   'api-gateway',
   'push-service',
   'lock',
+  'satellite',
+  'undersea-cable',
+  'tag',
+  'card',
+  'payment-terminal',
+  'car',
+  'map-pin',
+  'cloud-storage',
+  'key',
+  'browser',
+  'camera',
+  'battery',
+  'cell-tower',
+  'wifi-router',
+  'ai-chip',
 ] as const;
 
 /** Named places on a 3×3 grid over the stage; the theme turns them into pixels. */
