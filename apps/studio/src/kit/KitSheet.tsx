@@ -65,7 +65,9 @@ function Cell({ label, children }: { label: string; children: ReactNode }) {
           justifyContent: 'center',
         }}
       >
-        <div style={{ scale: String(label === 'phone' ? PHONE_SCALE : ICON_SCALE) }}>{children}</div>
+        <div style={{ scale: String(label === 'phone' ? PHONE_SCALE : ICON_SCALE) }}>
+          {children}
+        </div>
       </div>
       <div
         style={{
