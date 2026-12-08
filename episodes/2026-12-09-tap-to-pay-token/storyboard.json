@@ -1,0 +1,595 @@
+{
+  "episodeId": "2026-12-09-tap-to-pay-token",
+  "tag": "HOW TAP-TO-PAY WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Your card number? Never sent",
+        "highlight": "Never sent"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "card",
+        "label": "Apple Pay"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Card number to the shop?",
+        "highlight": "Card number"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Shop's card machine",
+            "at": "bottom-right"
+          },
+          {
+            "id": "card",
+            "kind": "card",
+            "label": "Your card number?",
+            "at": "top-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "request",
+            "label": "tap"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fact",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Stand-in + 1 fresh code",
+        "highlight": "1 fresh code"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Shop's card machine",
+            "at": "bottom-right"
+          },
+          {
+            "id": "card",
+            "kind": "card",
+            "label": "Real number",
+            "at": "top-left"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "live",
+            "label": "tap"
+          },
+          {
+            "id": "l2",
+            "from": "bank",
+            "to": "you",
+            "style": "reply",
+            "label": "stand-in"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.0,
+            "do": "state",
+            "node": "card",
+            "state": "offline"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.25,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "shop"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.0,
+            "do": "show",
+            "node": "bank"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hotel",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A hotel key card",
+        "highlight": "hotel key card"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You \u00b7 this phone only",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Shop's card machine",
+            "at": "bottom-right"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Opens one door",
+            "at": "top-left"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "live",
+            "label": "tap"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.05,
+            "do": "show",
+            "node": "key"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Locked in a chip",
+        "highlight": "Locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You \u00b7 secure chip",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Shop's card machine",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lock",
+            "kind": "lock",
+            "label": "Apple can't read it",
+            "at": "top-left"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "live",
+            "label": "tap"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.05,
+            "do": "show",
+            "node": "lock"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.15,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.55,
+            "do": "highlight",
+            "node": "lock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Your bank checks it",
+        "highlight": "checks it"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Shop's card machine",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "live",
+            "label": "tap"
+          },
+          {
+            "id": "l3",
+            "from": "shop",
+            "to": "bank",
+            "style": "request",
+            "label": "stand-in + code"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.0,
+            "do": "state",
+            "node": "you",
+            "state": "normal"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.05,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.35,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l3",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.85,
+            "do": "state",
+            "node": "bank",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thief",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Already used = useless",
+        "highlight": "useless"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Shop's card machine",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top-right"
+          },
+          {
+            "id": "thief",
+            "kind": "person",
+            "label": "Thief \u00b7 copied code",
+            "at": "top-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "live",
+            "label": "tap"
+          },
+          {
+            "id": "l4",
+            "from": "thief",
+            "to": "bank",
+            "style": "broken",
+            "label": "rejected"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "show",
+            "node": "thief"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l4"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l4",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "thief",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hacked",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Nothing real to leak",
+        "highlight": "Nothing real"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "shop",
+            "kind": "payment-terminal",
+            "label": "Hacked shop",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top-right"
+          },
+          {
+            "id": "card",
+            "kind": "card",
+            "label": "Real number",
+            "at": "top-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "shop",
+            "style": "live",
+            "label": "tap"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.05,
+            "do": "state",
+            "node": "shop",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "show",
+            "node": "card"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "state",
+            "node": "card",
+            "state": "offline"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "No card number sent",
+        "highlight": "No card number"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "A stand-in number",
+            "kind": "card"
+          },
+          {
+            "text": "A fresh 1-time code",
+            "kind": "key"
+          },
+          {
+            "text": "Your bank checks it",
+            "kind": "server"
+          },
+          {
+            "text": "Real number never sent",
+            "kind": "payment-terminal"
+          }
+        ]
+      }
+    }
+  ]
+}

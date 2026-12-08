@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 45090,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "99 phones in a handcart. Google Maps saw a traffic jam.",
+      "startMs": 150,
+      "endMs": 3910
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think Maps watches the roads with cameras and sensors.",
+      "startMs": 4510,
+      "endMs": 8300
+    },
+    {
+      "id": "p3",
+      "caption": "In 2020, an artist pulled 99 phones down an empty Berlin street.",
+      "startMs": 8580,
+      "endMs": 13520
+    },
+    {
+      "id": "p4",
+      "caption": "On Google Maps, the street turned red. No cars at all.",
+      "startMs": 13800,
+      "endMs": 16940
+    },
+    {
+      "id": "p5",
+      "caption": "Because every phone is a tiny traffic reporter in your pocket.",
+      "startMs": 17540,
+      "endMs": 20910
+    },
+    {
+      "id": "p6",
+      "caption": "Phones navigating with Google Maps share their location, pooled together.",
+      "startMs": 21510,
+      "endMs": 25610
+    },
+    {
+      "id": "p7",
+      "caption": "Google's computers see lots of phones crawling slowly on one road.",
+      "startMs": 25890,
+      "endMs": 29660
+    },
+    {
+      "id": "p8",
+      "caption": "Slow phones mean slow cars. So the road turns red.",
+      "startMs": 29940,
+      "endMs": 33090
+    },
+    {
+      "id": "p9",
+      "caption": "That's why your phone, stuck in a jam, helps others avoid it.",
+      "startMs": 33690,
+      "endMs": 36920
+    },
+    {
+      "id": "p10",
+      "caption": "99 phones fooled it. Yours feeds it every day.",
+      "startMs": 37520,
+      "endMs": 40800
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks Maps uses traffic cameras.",
+      "startMs": 41400,
+      "endMs": 44690
+    }
+  ]
+}

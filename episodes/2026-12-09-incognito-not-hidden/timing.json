@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 44820,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Incognito hides you from one person: whoever uses your laptop next.",
+      "startMs": 150,
+      "endMs": 5030
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think incognito makes them invisible online.",
+      "startMs": 5630,
+      "endMs": 9040
+    },
+    {
+      "id": "p3",
+      "caption": "In 2024, Google agreed to delete billions of incognito browsing records. Why?",
+      "startMs": 9320,
+      "endMs": 15300
+    },
+    {
+      "id": "p4",
+      "caption": "Because incognito only stops your own browser keeping a record.",
+      "startMs": 15580,
+      "endMs": 19380
+    },
+    {
+      "id": "p5",
+      "caption": "It's a diary you burn, not an invisibility cloak.",
+      "startMs": 19980,
+      "endMs": 22730
+    },
+    {
+      "id": "p6",
+      "caption": "At work or school, the Wi-Fi owner can see where you go.",
+      "startMs": 23330,
+      "endMs": 26430
+    },
+    {
+      "id": "p7",
+      "caption": "Your internet provider carries every page, so it can see too.",
+      "startMs": 26710,
+      "endMs": 30090
+    },
+    {
+      "id": "p8",
+      "caption": "And the website itself still sees you arrive.",
+      "startMs": 30370,
+      "endMs": 32440
+    },
+    {
+      "id": "p9",
+      "caption": "That's why incognito is great for gift shopping, not for hiding.",
+      "startMs": 33040,
+      "endMs": 36920
+    },
+    {
+      "id": "p10",
+      "caption": "Hidden from your laptop. Visible to everyone else.",
+      "startMs": 37520,
+      "endMs": 40170
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks incognito makes them invisible.",
+      "startMs": 40770,
+      "endMs": 44420
+    }
+  ]
+}

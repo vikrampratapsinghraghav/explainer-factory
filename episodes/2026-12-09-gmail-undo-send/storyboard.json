@@ -1,0 +1,546 @@
+{
+  "episodeId": "2026-12-09-gmail-undo-send",
+  "tag": "HOW GMAIL WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It just waits",
+        "highlight": "just waits"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "queue",
+        "label": "Gmail's Undo Send"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Grabs it back?",
+        "highlight": "back?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Gmail",
+            "at": "top"
+          },
+          {
+            "id": "them",
+            "kind": "person",
+            "label": "Their inbox",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "them",
+            "style": "request"
+          },
+          {
+            "id": "lback",
+            "from": "them",
+            "to": "you",
+            "style": "reply",
+            "label": "grab it back?"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.0,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.25,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "them"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.55,
+            "do": "draw",
+            "link": "lback"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.65,
+            "do": "send",
+            "link": "lback",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "held",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Held 5 to 30 seconds",
+        "highlight": "5 to 30 seconds"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Gmail's waiting line",
+            "at": "top"
+          },
+          {
+            "id": "them",
+            "kind": "person",
+            "label": "Their inbox",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "them",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "Send"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.25,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "q"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.65,
+            "do": "wait",
+            "node": "q"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "state",
+            "node": "them",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Still in your hand",
+        "highlight": "in your hand"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Letter still in your hand",
+            "at": "top"
+          },
+          {
+            "id": "them",
+            "kind": "person",
+            "label": "Their inbox",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "them",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "q"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "wait",
+            "node": "q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "undo",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Undo = never sent",
+        "highlight": "never sent"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Gmail's waiting line",
+            "at": "top"
+          },
+          {
+            "id": "them",
+            "kind": "person",
+            "label": "Their inbox",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "them",
+            "style": "inactive"
+          },
+          {
+            "id": "lundo",
+            "from": "q",
+            "to": "you",
+            "style": "reply",
+            "label": "Undo"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "Undo"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "draw",
+            "link": "lundo"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "lundo",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "state",
+            "node": "q",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "bubble",
+            "node": "you",
+            "text": "Draft saved",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gone",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Timer ends: gone",
+        "highlight": "gone"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Timer ran out",
+            "at": "top"
+          },
+          {
+            "id": "them",
+            "kind": "person",
+            "label": "Their inbox",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "them",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "q",
+            "state": "normal"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "them",
+            "state": "normal"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "you",
+            "text": "Send"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "them"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "q",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tip",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Set it to 30 seconds",
+        "highlight": "30 seconds"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Undo Send \u00b7 30 seconds",
+            "at": "top"
+          },
+          {
+            "id": "them",
+            "kind": "person",
+            "label": "Their inbox",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "them",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "state",
+            "node": "them",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "q",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "q"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "wait",
+            "node": "q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "It just waits",
+        "highlight": "just waits"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Send doesn't send yet",
+            "kind": "queue"
+          },
+          {
+            "text": "Held 5 to 30 seconds"
+          },
+          {
+            "text": "Undo = never sent",
+            "kind": "phone"
+          },
+          {
+            "text": "After that: gone for good",
+            "kind": "person"
+          },
+          {
+            "text": "Set it to 30 seconds"
+          }
+        ]
+      }
+    }
+  ]
+}

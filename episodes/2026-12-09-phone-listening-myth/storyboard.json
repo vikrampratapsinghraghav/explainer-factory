@@ -1,0 +1,639 @@
+{
+  "episodeId": "2026-12-09-phone-listening-myth",
+  "tag": "IS YOUR PHONE LISTENING?",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Not one turned on the mic",
+        "highlight": "Not one"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "17,000 apps tested"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Your phone hears you?",
+        "highlight": "hears you?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone \u00b7 listening?",
+            "at": "top"
+          },
+          {
+            "id": "ad",
+            "kind": "server",
+            "label": "Ad company",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "ph",
+            "style": "request",
+            "label": "talk"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "ad",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "you",
+            "text": "need new shoes"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.25,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.55,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "ad"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fact",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Zero audio leaks",
+        "highlight": "Zero"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "top"
+          },
+          {
+            "id": "mic",
+            "kind": "lock",
+            "label": "Mic \u00b7 stayed off",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "ph",
+            "style": "broken",
+            "label": "talk"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "ph",
+            "state": "done"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.45,
+            "do": "show",
+            "node": "mic"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "mic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footprints",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Ads follow footprints",
+        "highlight": "footprints"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ad company",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "srv",
+            "style": "request",
+            "label": "footprints"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Search \u00b7 site \u00b7 video",
+        "highlight": "video"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ad company",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "srv",
+            "style": "request",
+            "label": "footprints"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "me",
+            "text": "running shoes"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.75,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "profile",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "A profile of you",
+        "highlight": "profile"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ad company",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Profile of you",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "srv",
+            "style": "request",
+            "label": "footprints"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.0,
+            "do": "show",
+            "node": "db"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.65,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guess",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "It just guessed",
+        "highlight": "guessed"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ad company",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Profile of you",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "srv",
+            "style": "request",
+            "label": "footprints"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "srv",
+            "to": "me",
+            "style": "reply",
+            "label": "ad"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.15,
+            "do": "send",
+            "link": "l3",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "me",
+            "text": "Running shoes 30% off",
+            "mine": false
+          },
+          {
+            "phrase": "p7",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pitch",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Just a sales pitch",
+        "highlight": "sales pitch"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "mic",
+            "kind": "phone",
+            "label": "Your mic",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cmg",
+            "kind": "server",
+            "label": "Ad company \u00b7 claimed",
+            "at": "top"
+          },
+          {
+            "id": "goo",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l5",
+            "from": "mic",
+            "to": "cmg",
+            "style": "broken",
+            "label": "claimed"
+          },
+          {
+            "id": "l6",
+            "from": "goo",
+            "to": "cmg",
+            "style": "broken",
+            "label": "partner"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "state",
+            "node": "mic",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "cmg"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "show",
+            "node": "goo"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l6"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "state",
+            "node": "cmg",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "screen",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "The real leak: screen videos",
+        "highlight": "screen videos"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "app",
+            "kind": "phone",
+            "label": "One app",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Video of the screen",
+            "at": "top"
+          },
+          {
+            "id": "firm",
+            "kind": "server",
+            "label": "Analytics company",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "app",
+            "to": "cam",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "cam",
+            "to": "firm",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "cam"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.8,
+            "do": "state",
+            "node": "firm",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Not your mic. Your footprints.",
+        "highlight": "footprints"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "17,000 apps: mic stayed off",
+            "kind": "lock"
+          },
+          {
+            "text": "Ads follow your footprints",
+            "kind": "browser"
+          },
+          {
+            "text": "Footprints build a profile",
+            "kind": "database"
+          },
+          {
+            "text": "'Listening' ads: a sales pitch",
+            "kind": "server"
+          },
+          {
+            "text": "Real leak: screen videos",
+            "kind": "camera"
+          }
+        ]
+      }
+    }
+  ]
+}
