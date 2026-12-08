@@ -5,6 +5,7 @@ import { pop } from '../theme/motion';
 import { nodeBox, tokens } from '../theme/tokens';
 import { Bubble, PhoneBody, Ticks } from './chat';
 import { nodePosition } from './position';
+import { idle, moodFor } from './life';
 import { NodeShape } from './shapes';
 import type { ReactNode } from 'react';
 
@@ -15,6 +16,10 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = node.appearAt === null ? 1 : pop(frame, node.appearAt, fps);
+  const { bobPx, blinking, pulse } = idle(frame, node.id);
+  const life = { mood: moodFor(node.state), blinking, pulse };
+  // Asleep nodes stay still; everything else breathes a little.
+  const bob = node.state === 'offline' ? 0 : bobPx;
   if (appear <= 0.001) return null;
 
   const box = nodeBox(node.kind);
@@ -63,12 +68,16 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
       <div
         style={{
           position: 'relative',
-          translate: active ? `0 -${tokens.node.lift}px` : '0 0',
+          translate: `0 ${bob - (active ? tokens.node.lift : 0)}px`,
           opacity: offline ? 0.45 : 1,
           filter: offline ? 'saturate(0)' : 'none',
         }}
       >
-        {node.kind === 'phone' ? <PhoneScreen node={node} /> : <NodeShape kind={node.kind} />}
+        {node.kind === 'phone' ? (
+          <PhoneScreen node={node} />
+        ) : (
+          <NodeShape kind={node.kind} life={life} />
+        )}
       </div>
       {node.state === 'error' && (
         <div
