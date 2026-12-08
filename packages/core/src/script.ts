@@ -33,7 +33,7 @@ export const ScriptSchema = z
   .object({
     episodeId: EpisodeIdSchema,
     title: z.string().min(1),
-    language: z.enum(['en', 'hi', 'hinglish']),
+    language: z.enum(['en', 'hi', 'hinglish', 'uz']),
     sections: z.array(SectionSchema).min(1),
     sources: z.array(SourceSchema).min(1, 'facts must cite at least one source'),
   })
