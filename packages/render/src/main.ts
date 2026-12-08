@@ -3,10 +3,9 @@ import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeSoundKit } from '@ef/audio';
-import { runProcess } from '@ef/core/node';
+import { hashSources, runProcess } from '@ef/core/node';
 import { createFfmpegMaster } from './adapters/ffmpegMaster';
 import { createRemotionRenderer } from './adapters/remotionRenderer';
-import { hashSources } from './adapters/studioVersion';
 import { runRenderCli } from './cli/renderCli';
 import { renderEpisode } from './use-cases/renderEpisode';
 
