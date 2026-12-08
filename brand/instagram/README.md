@@ -4,13 +4,13 @@ Everything the page needs. Images are 1080 px and made from the studio theme (`p
 
 ## Profile
 
-| Field                                | Value                                                     |
-| ------------------------------------ | --------------------------------------------------------- |
-| Handle (pick the first that is free) | `@techsimplified` · `@howitworks.simple` · `@tech.simply` |
-| Name (searchable, shown in bold)     | Tech, Simply · How tech works                             |
-| Category                             | Education (Creator account)                               |
-| Profile picture                      | `profile-picture.png`                                     |
-| Link                                 | leave empty for now                                       |
+| Field                            | Value                         |
+| -------------------------------- | ----------------------------- |
+| Handle                           | `@techsimply.explained`       |
+| Name (searchable, shown in bold) | Tech, Simply · How tech works |
+| Category                         | Education (Creator account)   |
+| Profile picture                  | `profile-picture.png`         |
+| Link                             | leave empty for now           |
 
 **Bio** (150 characters max — this is 118):
 

@@ -47,4 +47,8 @@ describe('Phrase highlight', () => {
     withRecap.sections[1]!.kind = 'recap';
     expect(ScriptSchema.safeParse(withRecap).success).toBe(true);
   });
+
+  it('accepts Uzbek scripts', () => {
+    expect(ScriptSchema.safeParse({ ...validScript, language: 'uz' }).success).toBe(true);
+  });
 });

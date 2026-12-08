@@ -37,7 +37,7 @@ export const tokens = {
     handleY: 1510,
   },
   video: { width: 1080, height: 1920, fps: 30 },
-  brand: { handle: '@yourpage' },
+  brand: { handle: '@techsimply.explained' },
 } as const;
 
 const NODE_BOXES: Partial<Record<NodeKind, { w: number; h: number }>> = {
