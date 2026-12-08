@@ -63,6 +63,7 @@ Detect speech segments in `voice.wav`, assign each to the caption window that ho
 - Storyboards name slots (`top`, `bottom-left`, …), never pixels.
 - Beats fire at a fraction of a phrase's spoken time, so motion follows the voice.
 - Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the paper slide.
+- Icons are characters: faces follow the node's state (happy, excited, asleep, worried, proud), with idle life — a gentle bob (≤ 4 px), blinking, flashing lights — computed from the frame in `kit/life.ts` so renders stay deterministic.
 
 ## Cross-cutting
 
