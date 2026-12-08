@@ -300,6 +300,24 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
 
+  packages/cover:
+    dependencies:
+      '@ef/core':
+        specifier: workspace:*
+        version: link:../core
+      '@ef/studio':
+        specifier: workspace:*
+        version: link:../../apps/studio
+      '@remotion/bundler':
+        specifier: 4.0.548
+        version: 4.0.548(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@remotion/renderer':
+        specifier: 4.0.548
+        version: 4.0.548(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
   packages/qa:
     dependencies:
       '@ef/audio':

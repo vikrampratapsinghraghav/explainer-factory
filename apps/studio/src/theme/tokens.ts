@@ -46,7 +46,29 @@ export const tokens = {
     handleY: 1510,
   },
   video: { width: 1080, height: 1920, fps: 30 },
-  brand: { handle: '@techsimply.explained' },
+  /** Reel cover (1080×1920). Title and icons stay inside Instagram's grid (4:5) and profile (1:1) crops. */
+  cover: {
+    crop4x5: { top: 285, bottom: 1635 },
+    crop1x1: { top: 420, bottom: 1500 },
+    side: 72,
+    brandY: 150,
+    tagY: 452,
+    titleTop: 520,
+    titleBottom: 900,
+    title: { max: 168, min: 92 },
+    subtitle: 46,
+    tag: 34,
+    stageY: 1205,
+    stageHeight: 420,
+    nodeGap: 48,
+    /** Ring behind a lone icon: diameter and the clear space inside it. */
+    ring: 560,
+    ringPad: 24,
+    /** Largest icon scale for 1, 2 and 3 icons. */
+    nodeScale: [1.9, 1.5, 1.15],
+    handleY: 1548,
+  },
+  brand: { handle: '@techsimply.explained', name: 'Tech, Simply' },
 } as const;
 
 const NODE_BOXES: Partial<Record<NodeKind, { w: number; h: number }>> = {

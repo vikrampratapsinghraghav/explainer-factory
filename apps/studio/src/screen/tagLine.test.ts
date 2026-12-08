@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tagLine } from './tagLine';
+import { tagLine, tagPrompt } from './tagLine';
 
 describe('tagLine', () => {
   it('reads like a terminal prompt with a zero-padded step', () => {
@@ -12,5 +12,11 @@ describe('tagLine', () => {
 
   it('collapses runs of spaces into one underscore', () => {
     expect(tagLine('  cloud   storage ', 1, 3)).toBe('> cloud_storage 01/03');
+  });
+});
+
+describe('tagPrompt', () => {
+  it('is the prompt without the step counter', () => {
+    expect(tagPrompt('HOW AIRTAGS WORK')).toBe('> how_airtags_work');
   });
 });

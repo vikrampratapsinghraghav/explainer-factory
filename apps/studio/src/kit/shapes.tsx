@@ -34,7 +34,7 @@ const line = (color: string, width: number = s) =>
   }) as const;
 
 /** Two LED eyes on a screen that act out the node's mood. */
-function Eyes({
+export function Eyes({
   cx,
   cy,
   life,

@@ -1,7 +1,7 @@
 import type { NodeKind } from '@ef/core';
 import { AbsoluteFill } from 'remotion';
-import { PhoneBody } from '../kit/chat';
 import { Envelope } from '../kit/Envelope';
+import { KitIcon } from '../kit/KitIcon';
 import { NodeShape } from '../kit/shapes';
 import { Background } from '../screen/BaseScreen';
 import { glowFilter, tokens } from '../theme/tokens';
@@ -14,15 +14,17 @@ export function BrandAvatar() {
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
       <Background />
-      <div style={{ position: 'relative', scale: '2.5', translate: '-50px 60px' }}>
+      <div style={{ position: 'relative', scale: '3.1', translate: '-116px 50px' }}>
         <NodeShape kind="server" life={{ mood: 'happy', blinking: false, pulse: 1 }} />
-        <div style={{ position: 'absolute', top: -40, right: -64, rotate: '12deg', scale: '0.8' }}>
+        <div style={{ position: 'absolute', top: -34, right: -50, rotate: '12deg', scale: '0.72' }}>
           <Envelope packet="message" />
         </div>
       </div>
     </AbsoluteFill>
   );
 }
+
+const HIGHLIGHT_LIFE = { mood: 'happy', blinking: false, pulse: 1 } as const;
 
 /** Each icon has its own size; this makes them look equally big inside the circle. */
 const ICON_SCALE: Partial<Record<HighlightCoverProps['kind'], number>> = {
@@ -56,10 +58,8 @@ export function HighlightCover({ kind }: HighlightCoverProps) {
         <div style={{ scale: String(ICON_SCALE[kind] ?? 2.4) }}>
           {kind === 'message' ? (
             <Envelope packet="message" />
-          ) : kind === 'phone' ? (
-            <PhoneBody />
           ) : (
-            <NodeShape kind={kind} />
+            <KitIcon kind={kind} life={HIGHLIGHT_LIFE} />
           )}
         </div>
       </div>
