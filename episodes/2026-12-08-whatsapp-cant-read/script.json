@@ -1,0 +1,39 @@
+{
+  "episodeId": "2026-12-08-whatsapp-cant-read",
+  "title": "WhatsApp delivers it, but can't read it",
+  "language": "en",
+  "sections": [
+    { "kind": "hook", "phrases": [
+      { "id": "p1", "caption": "WhatsApp delivers 100 billion messages a day. It can't read one.", "tts": "WhatsApp delivers about a hundred billion messages a day. It can't read one.", "highlight": "can't read one" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p2", "caption": "Most people think every chat sits on WhatsApp's computers, forever.", "tts": "Most people think every chat sits on WhatsApp's computers, forever.", "highlight": "forever" },
+      { "id": "p3", "caption": "Actually, your phone locks each message before it even leaves.", "tts": "Actually, your phone locks each message before it even leaves.", "highlight": "locks" },
+      { "id": "p4", "caption": "Only your friend's phone holds the key.", "tts": "Only your friend's phone holds the key.", "highlight": "the key" }
+    ]},
+    { "kind": "analogy", "phrases": [
+      { "id": "p5", "caption": "So WhatsApp's computer is a post office for locked boxes.", "tts": "So WhatsApp's computer is a post office for locked boxes.", "highlight": "locked boxes" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p6", "caption": "Your phone keeps a line open, so the box arrives instantly.", "tts": "Your phone keeps a line open, so the box arrives instantly.", "highlight": "line open" },
+      { "id": "p7", "caption": "Friend offline? WhatsApp's computer holds it, unopened, up to 30 days.", "tts": "Friend offline? WhatsApp's computer holds it, unopened, for up to thirty days.", "highlight": "unopened" },
+      { "id": "p8", "caption": "The moment it's delivered, it's deleted.", "tts": "The moment it's delivered, it's deleted.", "highlight": "it's deleted" }
+    ]},
+    { "kind": "effect", "phrases": [
+      { "id": "p9", "caption": "That's why backups go to Google Drive or iCloud, not WhatsApp.", "tts": "That's why your backups go to Google Drive or iCloud, not to WhatsApp.", "highlight": "not WhatsApp" }
+    ]},
+    { "kind": "recap", "phrases": [
+      { "id": "p10", "caption": "100 billion a day. Read by no one in the middle.", "tts": "A hundred billion a day. Read by no one in the middle.", "highlight": "no one" }
+    ]},
+    { "kind": "teaser", "phrases": [
+      { "id": "p11", "caption": "Send this to someone who thinks WhatsApp reads their chats.", "tts": "Send this to someone who thinks WhatsApp reads their chats.", "highlight": "Send this" }
+    ]}
+  ],
+  "sources": [
+    { "claim": "WhatsApp delivers about 100 billion messages a day (October 2020)", "url": "https://techcrunch.com/2020/10/29/whatsapp-is-now-delivering-roughly-100-billion-messages-a-day/" },
+    { "claim": "Messages are end-to-end encrypted: only sender and recipient can read them, not WhatsApp", "url": "https://faq.whatsapp.com/791574747982248" },
+    { "claim": "Phones keep open connections to WhatsApp's servers (2 million+ on one server)", "url": "https://blog.whatsapp.com/1-million-is-so-2011" },
+    { "claim": "Undelivered messages are kept encrypted for up to 30 days; delivered messages are deleted from WhatsApp's servers", "url": "https://www.whatsapp.com/legal/privacy-policy-eea" },
+    { "claim": "Chat backups go to the user's Google Drive (Android) or iCloud (iPhone)", "url": "https://whatsapp.com/faq/en/android/28000019" }
+  ]
+}
