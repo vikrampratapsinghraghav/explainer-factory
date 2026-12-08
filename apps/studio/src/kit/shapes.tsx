@@ -306,7 +306,7 @@ const ART: Record<IconKind, Art> = {
     <>
       <circle cx={100} cy={112} r={56} {...body(a)} />
       <circle cx={100} cy={112} r={36} {...line(c.edge, 3)} fill={c.bg} />
-      <Eyes cx={100} cy={112} life={life} color={c.live} size={0.75} />
+      <Eyes cx={100} cy={112} life={life} color={a} size={0.75} />
       <g opacity={0.4 + 0.6 * life.pulse}>
         <path d="M70 44 a44 44 0 0 1 60 0 M56 28 a64 64 0 0 1 88 0" {...line(c.live)} />
       </g>
@@ -412,7 +412,7 @@ const ART: Record<IconKind, Art> = {
     <>
       <rect x={26} y={58} width={136} height={84} rx={14} {...body(a)} />
       <rect x={162} y={84} width={14} height={32} rx={4} fill={a} />
-      <rect x={40} y={72} width={60 + 50 * life.pulse} height={56} rx={6} fill={a} />
+      <rect x={40} y={72} width={92 + 16 * life.pulse} height={56} rx={6} fill={a} />
       <rect x={40} y={72} width={108} height={56} rx={6} fill={a} opacity={0.35} />
       <Eyes cx={94} cy={100} life={life} color={c.bg} size={0.9} />
     </>

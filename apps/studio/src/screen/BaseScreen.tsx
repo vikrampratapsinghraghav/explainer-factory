@@ -42,7 +42,7 @@ export function Background() {
   );
 }
 
-/** One bar per scene: done = ink, current = coral, later = muted. */
+/** One bar per scene: done = text, current = live, later = edge. */
 export function ProgressDots({ count, active }: { count: number; active: number }) {
   const width = (z.titleRight - z.side - (count - 1) * 18) / count;
   return (
@@ -134,7 +134,7 @@ export function Header({
   );
 }
 
-/** Black card with the phrase being spoken; its highlight words in yellow. */
+/** Panel card with the phrase being spoken; its highlight words in the live colour. */
 export function CaptionCard({ phrases }: { phrases: TimelinePhrase[] }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
