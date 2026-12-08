@@ -1,16 +1,22 @@
 # Instagram page kit — "Tech, Simply"
 
-Everything the page needs. Images are 1080 px and made from the studio theme (`pnpm --filter @ef/studio exec remotion still BrandAvatar …` to remake).
+Everything the page needs, in the Circuit theme. Images are 1080 px wide and made from the studio. Remake them all with:
+
+```bash
+pnpm cover brand brand/instagram episodes
+```
+
+`preview.png` shows the whole profile: round avatar, highlight circles and the 4:5 cover grid (every `episodes/*/cover.json`, newest first). Reel covers: `pnpm cover episodes/<id>` → `episodes/<id>/cover.png`; upload it as the Reel's cover (Edit cover → Add from camera roll).
 
 ## Profile
 
-| Field                            | Value                         |
-| -------------------------------- | ----------------------------- |
-| Handle                           | `@techsimply.explained`       |
-| Name (searchable, shown in bold) | Tech, Simply · How tech works |
-| Category                         | Education (Creator account)   |
-| Profile picture                  | `profile-picture.png`         |
-| Link                             | leave empty for now           |
+| Field                            | Value                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------- |
+| Handle                           | `@techsimply.explained`                                                                  |
+| Name (searchable, shown in bold) | Tech, Simply · How tech works                                                            |
+| Category                         | Education (Creator account)                                                              |
+| Profile picture                  | `profile-picture.png` (server mascot carrying a message; readable at 110 px, round crop) |
+| Link                             | leave empty for now                                                                      |
 
 **Bio** (150 characters max — this is 118):
 
@@ -22,12 +28,14 @@ New video every day · sources in captions
 
 ## Story highlights
 
-| Highlight name | Cover                             |
-| -------------- | --------------------------------- |
-| Episodes       | `highlight-episodes.png`          |
-| Messaging      | `highlight-how-messages-work.png` |
-| Sources        | `highlight-sources.png`           |
-| Next up        | `highlight-next-episode.png`      |
+Each cover is 1080×1920 with the icon in the centre circle, where Instagram crops highlights.
+
+| Highlight name | Icon              | Cover                        |
+| -------------- | ----------------- | ---------------------------- |
+| Episodes       | phone             | `highlight-episodes.png`     |
+| How it works   | chip              | `highlight-how-it-works.png` |
+| Sources        | browser           | `highlight-sources.png`      |
+| Next           | notification bell | `highlight-next.png`         |
 
 ## First post — "How a WhatsApp message gets sent"
 
