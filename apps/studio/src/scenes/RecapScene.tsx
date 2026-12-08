@@ -2,7 +2,7 @@ import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { NodeShape } from '../kit/shapes';
 import { PhoneBody } from '../kit/chat';
 import type { Timeline, TimelineScene } from '../logic/timeline';
-import { fontFamily } from '../theme/fonts';
+import { headFont } from '../theme/fonts';
 import { pop, SLIDE_FRAMES } from '../theme/motion';
 import { fitInLines } from '../screen/fitText';
 import { tokens } from '../theme/tokens';
@@ -66,8 +66,8 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
                 height: 76,
                 borderRadius: 38,
                 flexShrink: 0,
-                border: `6px solid ${c.ink}`,
-                background: ticked ? c.mint : c.white,
+                border: `3px solid ${ticked ? c.live : c.edge}`,
+                background: ticked ? c.live : c.panel,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -78,7 +78,7 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
                   <path
                     d="M3 13 L12 22 L31 4"
                     fill="none"
-                    stroke={c.ink}
+                    stroke={c.bg}
                     strokeWidth={6}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -104,10 +104,10 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
             )}
             <div
               style={{
-                fontFamily,
-                fontWeight: 900,
+                fontFamily: headFont,
+                fontWeight: 700,
                 fontSize: itemSize(item.text, Boolean(item.kind)),
-                color: c.ink,
+                color: c.text,
                 lineHeight: 1.1,
               }}
             >
@@ -123,18 +123,18 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
             left: z.stage.left + 20,
             right: tokens.video.width - z.stage.right,
             top: top + items.length * ROW_HEIGHT + 20,
-            background: c.yellow,
-            border: `6px solid ${c.ink}`,
+            background: c.panel,
+            border: `3px solid ${c.warn}`,
             borderRadius: tokens.radius.card,
             padding: '26px 36px',
-            fontFamily,
-            fontWeight: 900,
+            fontFamily: headFont,
+            fontWeight: 700,
             fontSize: 50,
-            color: c.ink,
+            color: c.text,
             scale: String(pop(frame, lastPhrase.from - 4, fps)),
           }}
         >
-          <span style={{ color: c.coral }}>Next: </span>
+          <span style={{ color: c.warn }}>Next: </span>
           {next}
         </div>
       )}

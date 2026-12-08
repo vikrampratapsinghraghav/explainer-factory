@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { idle, moodFor } from './life';
+import { eyesFor, idle, moodFor } from './life';
 
 describe('idle', () => {
   it('is the same for the same frame and seed (renders are deterministic)', () => {
@@ -40,5 +40,20 @@ describe('moodFor', () => {
     expect(moodFor('offline')).toBe('asleep');
     expect(moodFor('error')).toBe('worried');
     expect(moodFor('done')).toBe('proud');
+  });
+});
+
+describe('eyesFor', () => {
+  it('draws the LED eyes that act out each mood', () => {
+    expect(eyesFor('happy', false)).toBe('open');
+    expect(eyesFor('excited', false)).toBe('wide');
+    expect(eyesFor('asleep', false)).toBe('dash');
+    expect(eyesFor('worried', false)).toBe('worried');
+    expect(eyesFor('proud', false)).toBe('arc');
+  });
+
+  it('shuts the eyes while blinking, whatever the mood', () => {
+    expect(eyesFor('happy', true)).toBe('dash');
+    expect(eyesFor('worried', true)).toBe('dash');
   });
 });
