@@ -32,8 +32,9 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
     .map((id) => timeline.phrases.find((p) => p.id === id))
     .filter((p) => p !== undefined);
   const lastPhrase = phrases.at(-1);
+  // Every item is ticked before the last line (the teaser or share line) starts.
   const listEnd =
-    next && phrases.length > 1 ? (phrases.at(-2)?.to ?? scene.to) : (lastPhrase?.to ?? scene.to);
+    phrases.length > 1 ? (phrases.at(-2)?.to ?? scene.to) : (lastPhrase?.to ?? scene.to);
   const listStart = scene.from + SLIDE_FRAMES;
   const step = (listEnd - listStart) / items.length;
   const top = z.stage.top + 20;
