@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { access, readFile, rename } from 'node:fs/promises';
+import { access, readFile, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   allPhrases,
@@ -19,6 +19,10 @@ export interface RenderEpisodeDeps {
   renderer: Renderer;
   /** Changes whenever the studio code changes, so videos are re-rendered with the new look. */
   studioVersion: string;
+  /** Writes the sound kit (effects, music) into the episode folder before rendering. */
+  prepareSounds?: (episodeDir: string) => Promise<void>;
+  /** Final audio pass (loudness); without it the raw render is kept. */
+  master?: (inFile: string, outFile: string) => Promise<void>;
   force?: boolean;
 }
 
@@ -69,12 +73,20 @@ export async function renderEpisode(
   }
 
   const partial = file('video.partial.mp4');
+  await deps.prepareSounds?.(episodeDir);
   await deps.renderer.render({
     episodeDir,
     props: { script, timing, storyboard, audio: EPISODE_FILES.voice },
     outFile: partial,
   });
-  await rename(partial, outFile);
+  if (deps.master) {
+    const mastered = file('video.mastered.partial.mp4');
+    await deps.master(partial, mastered);
+    await rm(partial, { force: true });
+    await rename(mastered, outFile);
+  } else {
+    await rename(partial, outFile);
+  }
   await writeJsonFile(file(EPISODE_FILES.render), { hash, renderedAt: new Date().toISOString() });
   return { skipped: false, outFile };
 }

@@ -7,6 +7,7 @@ import { HookScene } from './scenes/HookScene';
 import { RecapScene } from './scenes/RecapScene';
 import { SceneSlot } from './scenes/SceneSlot';
 import { Background, CaptionCard, Handle, Header, ProgressDots } from './screen/BaseScreen';
+import { SoundLayer } from './screen/SoundLayer';
 import { headFont } from './theme/fonts';
 import { tokens } from './theme/tokens';
 
@@ -38,6 +39,7 @@ export function Episode({ script, timing, storyboard, audio }: EpisodeProps) {
     <AbsoluteFill style={{ fontFamily: headFont }}>
       <Background />
       {audio && <Audio src={staticFile(audio)} />}
+      {audio && <SoundLayer timeline={timeline} />}
       {timeline.scenes.map((scene) => {
         const Scene = SCENES[scene.scene.type];
         return (

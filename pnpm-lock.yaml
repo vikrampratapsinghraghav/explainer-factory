@@ -266,6 +266,9 @@ importers:
 
   apps/studio:
     dependencies:
+      '@ef/audio':
+        specifier: workspace:*
+        version: link:../../packages/audio
       '@ef/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -312,6 +315,9 @@ importers:
 
   packages/render:
     dependencies:
+      '@ef/audio':
+        specifier: workspace:*
+        version: link:../audio
       '@ef/core':
         specifier: workspace:*
         version: link:../core

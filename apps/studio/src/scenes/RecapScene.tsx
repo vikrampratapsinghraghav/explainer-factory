@@ -2,9 +2,10 @@ import type { NodeKind } from '@ef/core';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { NodeShape } from '../kit/shapes';
 import { PhoneBody } from '../kit/chat';
+import { RECAP_TICK_DELAY, recapItemFrames } from '../logic/sound';
 import type { Timeline, TimelineScene } from '../logic/timeline';
 import { headFont } from '../theme/fonts';
-import { pop, SLIDE_FRAMES } from '../theme/motion';
+import { pop } from '../theme/motion';
 import { fitInLines } from '../screen/fitText';
 import { nodeBox, tokens } from '../theme/tokens';
 
@@ -34,19 +35,15 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
     .map((id) => timeline.phrases.find((p) => p.id === id))
     .filter((p) => p !== undefined);
   const lastPhrase = phrases.at(-1);
-  // Every item is ticked before the last line (the teaser or share line) starts.
-  const listEnd =
-    phrases.length > 1 ? (phrases.at(-2)?.to ?? scene.to) : (lastPhrase?.to ?? scene.to);
-  const listStart = scene.from + SLIDE_FRAMES;
-  const step = (listEnd - listStart) / items.length;
+  const itemFrames = recapItemFrames(scene, timeline);
   const top = z.stage.top + 20;
 
   return (
     <>
       {items.map((item, i) => {
-        const at = Math.round(listStart + step * i);
+        const at = itemFrames[i] ?? scene.from;
         const shown = pop(frame, at, fps);
-        const ticked = frame >= at + 8;
+        const ticked = frame >= at + RECAP_TICK_DELAY;
         return (
           <div
             key={i}
