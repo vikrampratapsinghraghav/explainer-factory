@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-09-gmail-undo-send",
+  "title": "Gmail's Undo Send never unsends anything",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Gmail's Undo Send never unsends anything. It just waits.",
+          "tts": "Gmail's Undo Send never unsends anything. It just waits.",
+          "highlight": "just waits"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think Undo reaches into their inbox and grabs it back.",
+          "tts": "Most people think Undo reaches into the other person's inbox and grabs it back.",
+          "highlight": "grabs it back"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, your email doesn't leave. Gmail holds it 5 to 30 seconds.",
+          "tts": "Actually, your email doesn't leave. Gmail holds it for five to thirty seconds.",
+          "highlight": "5 to 30 seconds"
+        },
+        {
+          "id": "p4",
+          "caption": "You pick the wait. Until it ends, nothing has left.",
+          "tts": "You pick how long it waits. Until it ends, nothing has left.",
+          "highlight": "nothing has left"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a letter still in your hand at the postbox.",
+          "tts": "Think of a letter still in your hand, right at the postbox.",
+          "highlight": "still in your hand"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Tap Undo while it waits, and Gmail simply never sends it.",
+          "tts": "Tap Undo while it waits, and Gmail simply never sends it.",
+          "highlight": "never sends"
+        },
+        {
+          "id": "p7",
+          "caption": "Your email comes back as a draft, like nothing happened.",
+          "tts": "Your email comes back as a draft, like nothing happened.",
+          "highlight": "a draft"
+        },
+        {
+          "id": "p8",
+          "caption": "But once the timer runs out, it's gone for good.",
+          "tts": "But once the timer runs out, it's gone for good.",
+          "highlight": "gone for good"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why you should set Undo Send to 30 seconds.",
+          "tts": "That's why you should set Undo Send to thirty seconds, in Gmail settings.",
+          "highlight": "30 seconds"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Undo never unsends. It just waits.",
+          "tts": "Undo never unsends. It just waits.",
+          "highlight": "just waits"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks Undo pulls emails back.",
+          "tts": "Send this to someone who thinks Undo pulls emails back.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Gmail's Undo Send lets you pick a cancellation period of 5, 10, 20 or 30 seconds in settings",
+      "url": "https://support.google.com/mail/answer/2819488"
+    },
+    {
+      "claim": "During the Undo Send window Gmail does not send the email; if cancelled it comes back as a draft as though nothing happened",
+      "url": "https://www.computerworld.com/article/1635536/why-the-gmail-undo-send-feature-spent-six-years-in-beta-hell.html"
+    },
+    {
+      "claim": "Undo is only available shortly after sending; a sent email goes from sender to recipient with no way back",
+      "url": "https://support.google.com/mail/answer/2819488"
+    }
+  ]
+}

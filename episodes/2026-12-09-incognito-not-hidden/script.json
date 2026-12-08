@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-09-incognito-not-hidden",
+  "title": "Incognito doesn't hide you",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Incognito hides you from one person: whoever uses your laptop next.",
+          "tts": "Incognito hides you from exactly one person: whoever uses your laptop next.",
+          "highlight": "one person"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think incognito makes them invisible online.",
+          "tts": "Most people think incognito makes them invisible online.",
+          "highlight": "invisible"
+        },
+        {
+          "id": "p3",
+          "caption": "In 2024, Google agreed to delete billions of incognito browsing records. Why?",
+          "tts": "Yet in twenty twenty-four, Google agreed to delete billions of incognito browsing records. Why?",
+          "highlight": "billions"
+        },
+        {
+          "id": "p4",
+          "caption": "Because incognito only stops your own browser keeping a record.",
+          "tts": "Because incognito only stops your own browser from keeping a record.",
+          "highlight": "your own browser"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "It's a diary you burn, not an invisibility cloak.",
+          "tts": "It's a diary you burn, not an invisibility cloak.",
+          "highlight": "not an invisibility cloak"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "At work or school, the Wi-Fi owner can see where you go.",
+          "tts": "At work or school, the Wi-Fi owner can see where you go.",
+          "highlight": "Wi-Fi owner"
+        },
+        {
+          "id": "p7",
+          "caption": "Your internet provider carries every page, so it can see too.",
+          "tts": "Your internet provider carries every page, so it can see too.",
+          "highlight": "internet provider"
+        },
+        {
+          "id": "p8",
+          "caption": "And the website itself still sees you arrive.",
+          "tts": "And the website itself still sees you arrive.",
+          "highlight": "website itself"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why incognito is great for gift shopping, not for hiding.",
+          "tts": "That's why incognito is great for gift shopping, but not for hiding.",
+          "highlight": "not for hiding"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Hidden from your laptop. Visible to everyone else.",
+          "tts": "Hidden from your laptop. Visible to everyone else.",
+          "highlight": "everyone else"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks incognito makes them invisible.",
+          "tts": "Send this to someone who thinks incognito makes them invisible.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "In Incognito, Chrome doesn't keep a record of the sites you visit; cookies and site data are removed when the Incognito session ends",
+      "url": "https://support.google.com/chrome/answer/95464"
+    },
+    {
+      "claim": "Organizations that manage your network (school, employer) and your internet service provider may observe your activity in Incognito",
+      "url": "https://support.google.com/chrome/answer/95464"
+    },
+    {
+      "claim": "Websites you visit, including Google sites, may observe your activity in Incognito",
+      "url": "https://support.google.com/chrome/answer/95464"
+    },
+    {
+      "claim": "In a settlement whose terms were filed in 2024 (Brown v. Google), Google agreed it must delete billions of data records of private (incognito) browsing activity",
+      "url": "https://abc7.com/post/google-lawsuit-incognito-searching-browsing-history-third-party-cookies/14606586/"
+    }
+  ]
+}

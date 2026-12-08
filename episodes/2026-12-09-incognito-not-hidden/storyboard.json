@@ -1,0 +1,132 @@
+{
+  "episodeId": "2026-12-09-incognito-not-hidden",
+  "tag": "HOW INCOGNITO WORKS",
+  "scenes": [
+    {
+      "id": "hook", "type": "hook", "phraseIds": ["p1"],
+      "title": { "text": "Hidden from one person", "highlight": "one person" },
+      "props": { "visual": "node", "kind": "laptop", "label": "Incognito mode" }
+    },
+    {
+      "id": "myth", "type": "diagram", "phraseIds": ["p2"],
+      "title": { "text": "Invisible online?", "highlight": "Invisible" },
+      "props": {
+        "nodes": [
+          { "id": "you", "kind": "laptop", "label": "You · incognito", "at": "bottom-left" },
+          { "id": "site", "kind": "server", "label": "Websites", "at": "top-right" }
+        ],
+        "links": [ { "id": "l0", "from": "you", "to": "site", "style": "inactive", "label": "unseen?" } ],
+        "beats": [
+          { "phrase": "p2", "at": 0.1, "do": "draw", "link": "l0" },
+          { "phrase": "p2", "at": 0.55, "do": "highlight", "node": "you" }
+        ]
+      }
+    },
+    {
+      "id": "crack", "type": "diagram", "phraseIds": ["p3"],
+      "title": { "text": "Billions of records", "highlight": "Billions" },
+      "props": {
+        "nodes": [
+          { "id": "you", "kind": "laptop", "label": "You · incognito", "at": "bottom-left" },
+          { "id": "site", "kind": "server", "label": "Google", "at": "top-right" },
+          { "id": "db", "kind": "database", "label": "Billions of records", "at": "bottom-right" }
+        ],
+        "links": [
+          { "id": "l0", "from": "you", "to": "site", "style": "request" },
+          { "id": "ldb", "from": "site", "to": "db", "style": "request" }
+        ],
+        "beats": [
+          { "phrase": "p3", "at": 0.1, "do": "send", "link": "l0", "packet": "data" },
+          { "phrase": "p3", "at": 0.35, "do": "show", "node": "db" },
+          { "phrase": "p3", "at": 0.45, "do": "draw", "link": "ldb" },
+          { "phrase": "p3", "at": 0.55, "do": "send", "link": "ldb", "packet": "data" },
+          { "phrase": "p3", "at": 0.8, "do": "highlight", "node": "db" }
+        ]
+      }
+    },
+    {
+      "id": "diary", "type": "diagram", "phraseIds": ["p4", "p5"],
+      "title": { "text": "A diary you burn", "highlight": "you burn" },
+      "props": {
+        "nodes": [
+          { "id": "you", "kind": "laptop", "label": "You · incognito", "at": "bottom-left" },
+          { "id": "hist", "kind": "browser", "label": "Browser history", "at": "top" }
+        ],
+        "links": [ { "id": "lh", "from": "you", "to": "hist", "style": "broken", "label": "not saved" } ],
+        "beats": [
+          { "phrase": "p4", "at": 0.1, "do": "show", "node": "hist" },
+          { "phrase": "p4", "at": 0.3, "do": "draw", "link": "lh" },
+          { "phrase": "p4", "at": 0.6, "do": "state", "node": "hist", "state": "offline" },
+          { "phrase": "p5", "at": 0.15, "do": "highlight", "node": "hist" }
+        ]
+      }
+    },
+    {
+      "id": "path", "type": "diagram", "phraseIds": ["p6", "p7", "p8"],
+      "title": { "text": "Everyone else still sees", "highlight": "still sees" },
+      "props": {
+        "nodes": [
+          { "id": "you", "kind": "laptop", "label": "You · incognito", "at": "bottom-left" },
+          { "id": "wifi", "kind": "wifi-router", "label": "Work / school Wi-Fi", "at": "top-left" },
+          { "id": "isp", "kind": "internet", "label": "Internet provider", "at": "top-right" },
+          { "id": "web", "kind": "server", "label": "The website", "at": "bottom-right" }
+        ],
+        "links": [
+          { "id": "l1", "from": "you", "to": "wifi", "style": "request" },
+          { "id": "l2", "from": "wifi", "to": "isp", "style": "request" },
+          { "id": "l3", "from": "isp", "to": "web", "style": "request" }
+        ],
+        "beats": [
+          { "phrase": "p6", "at": 0.05, "do": "show", "node": "wifi" },
+          { "phrase": "p6", "at": 0.15, "do": "draw", "link": "l1" },
+          { "phrase": "p6", "at": 0.3, "do": "send", "link": "l1", "packet": "data" },
+          { "phrase": "p6", "at": 0.6, "do": "highlight", "node": "wifi" },
+          { "phrase": "p7", "at": 0.05, "do": "show", "node": "isp" },
+          { "phrase": "p7", "at": 0.15, "do": "draw", "link": "l2" },
+          { "phrase": "p7", "at": 0.3, "do": "send", "link": "l2", "packet": "data" },
+          { "phrase": "p7", "at": 0.6, "do": "highlight", "node": "isp" },
+          { "phrase": "p8", "at": 0.05, "do": "show", "node": "web" },
+          { "phrase": "p8", "at": 0.15, "do": "draw", "link": "l3" },
+          { "phrase": "p8", "at": 0.3, "do": "send", "link": "l3", "packet": "data" },
+          { "phrase": "p8", "at": 0.6, "do": "highlight", "node": "web" }
+        ]
+      }
+    },
+    {
+      "id": "gifts", "type": "diagram", "phraseIds": ["p9"],
+      "title": { "text": "For gifts, not for hiding", "highlight": "not for hiding" },
+      "props": {
+        "nodes": [
+          { "id": "you", "kind": "laptop", "label": "You · incognito", "at": "bottom-left" },
+          { "id": "fam", "kind": "person", "label": "Next person · sees nothing", "at": "top" },
+          { "id": "web", "kind": "server", "label": "Websites · still see", "at": "bottom-right" }
+        ],
+        "links": [
+          { "id": "lf", "from": "you", "to": "fam", "style": "broken", "label": "no history" },
+          { "id": "l6", "from": "you", "to": "web", "style": "live" }
+        ],
+        "beats": [
+          { "phrase": "p9", "at": 0.05, "do": "show", "node": "fam" },
+          { "phrase": "p9", "at": 0.15, "do": "draw", "link": "lf" },
+          { "phrase": "p9", "at": 0.3, "do": "highlight", "node": "fam" },
+          { "phrase": "p9", "at": 0.55, "do": "draw", "link": "l6" },
+          { "phrase": "p9", "at": 0.65, "do": "send", "link": "l6", "packet": "data" },
+          { "phrase": "p9", "at": 0.8, "do": "highlight", "node": "web" }
+        ]
+      }
+    },
+    {
+      "id": "recap", "type": "recap", "phraseIds": ["p10", "p11"],
+      "title": { "text": "Visible to everyone else", "highlight": "everyone else" },
+      "props": {
+        "items": [
+          { "text": "Your browser forgets", "kind": "browser" },
+          { "text": "Wi-Fi owner still sees", "kind": "wifi-router" },
+          { "text": "Internet provider still sees", "kind": "internet" },
+          { "text": "Websites still see you", "kind": "server" },
+          { "text": "Google agreed to delete billions", "kind": "database" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 40800,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Pay with Apple Pay, and the shop never gets your card number.",
+      "startMs": 150,
+      "endMs": 3270
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think tapping beams your card number to the shop.",
+      "startMs": 3870,
+      "endMs": 7380
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, it sends a stand-in number and a 1-time code.",
+      "startMs": 7660,
+      "endMs": 10790
+    },
+    {
+      "id": "p4",
+      "caption": "Your bank made that stand-in just for your phone.",
+      "startMs": 11070,
+      "endMs": 13740
+    },
+    {
+      "id": "p5",
+      "caption": "Like a hotel key card: it opens one door, not your house.",
+      "startMs": 14340,
+      "endMs": 18190
+    },
+    {
+      "id": "p6",
+      "caption": "It's locked in a special chip. Even Apple can't read it.",
+      "startMs": 18790,
+      "endMs": 22110
+    },
+    {
+      "id": "p7",
+      "caption": "At the till, the shop passes both to your bank to check.",
+      "startMs": 22390,
+      "endMs": 25370
+    },
+    {
+      "id": "p8",
+      "caption": "Copy that code? It's already used. Useless to a thief.",
+      "startMs": 25650,
+      "endMs": 28660
+    },
+    {
+      "id": "p9",
+      "caption": "That's why a hacked shop never has your real card number.",
+      "startMs": 29260,
+      "endMs": 32460
+    },
+    {
+      "id": "p10",
+      "caption": "One tap. A stand-in number, a fresh code, no card number.",
+      "startMs": 33060,
+      "endMs": 36710
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks paying by phone is risky.",
+      "startMs": 37310,
+      "endMs": 40400
+    }
+  ]
+}

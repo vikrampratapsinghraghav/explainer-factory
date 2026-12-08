@@ -1,0 +1,14 @@
+$ sh scripts/render-queued.sh episodes/2026-12-09-netflix-box-nearby
+$ tsx packages/render/src/main.ts episodes/2026-12-09-netflix-box-nearby
+rendering… 0%
+rendering… 10%
+rendering… 20%
+rendering… 30%
+rendering… 40%
+rendering… 50%
+rendering… 60%
+rendering… 70%
+rendering… 80%
+rendering… 90%
+rendering… 100%
+video ready: /Users/adcbusername/Documents/Code/explainer-factory/episodes/2026-12-09-netflix-box-nearby/video.mp4

@@ -1,0 +1,78 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 42960,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "17,000 apps tested for secret listening. Not one turned on the mic.",
+      "startMs": 150,
+      "endMs": 5500
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think your phone hears you, then shows you ads.",
+      "startMs": 6100,
+      "endMs": 9410
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, the study found zero audio leaks. The mic stayed off.",
+      "startMs": 9690,
+      "endMs": 13300
+    },
+    {
+      "id": "p4",
+      "caption": "Ads don't need ears. They follow the footprints you leave.",
+      "startMs": 13900,
+      "endMs": 16820
+    },
+    {
+      "id": "p5",
+      "caption": "Every search, site and video you watch is a footprint.",
+      "startMs": 17420,
+      "endMs": 21040
+    },
+    {
+      "id": "p6",
+      "caption": "Ad companies collect them into a profile of you.",
+      "startMs": 21320,
+      "endMs": 23850
+    },
+    {
+      "id": "p7",
+      "caption": "So the ad feels like it heard you. It just guessed.",
+      "startMs": 24130,
+      "endMs": 26720
+    },
+    {
+      "id": "p8",
+      "caption": "One ad company claimed it could listen. It was a sales pitch.",
+      "startMs": 27000,
+      "endMs": 31180
+    },
+    {
+      "id": "p9",
+      "caption": "Google dropped them as a partner.",
+      "startMs": 31460,
+      "endMs": 33090
+    },
+    {
+      "id": "p10",
+      "caption": "The study's real surprise: one app sent videos of the screen.",
+      "startMs": 33690,
+      "endMs": 37150
+    },
+    {
+      "id": "p11",
+      "caption": "Not your mic. Your footprints.",
+      "startMs": 37750,
+      "endMs": 39170
+    },
+    {
+      "id": "p12",
+      "caption": "Send this to someone who thinks their phone is listening.",
+      "startMs": 39770,
+      "endMs": 42560
+    }
+  ]
+}

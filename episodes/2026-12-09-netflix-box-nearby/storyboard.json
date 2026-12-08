@@ -1,0 +1,547 @@
+{
+  "episodeId": "2026-12-09-netflix-box-nearby",
+  "tag": "WHERE NETFLIX COMES FROM",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Not America",
+        "highlight": "Not America"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "Your movie · from where?"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One giant computer?",
+        "highlight": "giant computer?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Netflix HQ · overseas",
+            "at": "top"
+          },
+          {
+            "id": "sea",
+            "kind": "undersea-cable",
+            "label": "Across the ocean",
+            "at": "center"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "sea",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "sea",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fact",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Over 1,000 providers",
+        "highlight": "1,000"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Netflix HQ · overseas",
+            "at": "top"
+          },
+          {
+            "id": "sea",
+            "kind": "undersea-cable",
+            "label": "Across the ocean",
+            "at": "center"
+          },
+          {
+            "id": "box",
+            "kind": "cache",
+            "label": "Box · your provider",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "sea",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "sea",
+            "to": "you",
+            "style": "inactive"
+          },
+          {
+            "id": "l3",
+            "from": "box",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "sea",
+            "state": "offline"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.35,
+            "do": "show",
+            "node": "box"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "box"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "box",
+            "text": "free"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A corner shop for shows",
+        "highlight": "corner shop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Warehouse · Netflix HQ",
+            "at": "top"
+          },
+          {
+            "id": "box",
+            "kind": "cache",
+            "label": "Corner shop · the box",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l4",
+            "from": "srv",
+            "to": "box",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "box",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "box"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.55,
+            "do": "draw",
+            "link": "l4"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "night",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Filled at night",
+        "highlight": "at night"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Netflix HQ",
+            "at": "top"
+          },
+          {
+            "id": "box",
+            "kind": "cache",
+            "label": "Netflix box",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l4",
+            "from": "srv",
+            "to": "box",
+            "style": "request",
+            "label": "at night"
+          },
+          {
+            "id": "l3",
+            "from": "box",
+            "to": "you",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.35,
+            "do": "send",
+            "link": "l4",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "send",
+            "link": "l4",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "wait",
+            "node": "box"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "bubble",
+            "node": "box",
+            "text": "top picks near you"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "state",
+            "node": "box",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "A short trip",
+        "highlight": "short trip"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Netflix HQ",
+            "at": "top"
+          },
+          {
+            "id": "box",
+            "kind": "cache",
+            "label": "Netflix box",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l4",
+            "from": "srv",
+            "to": "box",
+            "style": "inactive"
+          },
+          {
+            "id": "l3",
+            "from": "box",
+            "to": "you",
+            "style": "live",
+            "label": "short way"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "you",
+            "state": "normal"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "▶ play"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.35,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "traffic",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "The internet barely notices",
+        "highlight": "barely notices"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The wider internet",
+            "at": "top"
+          },
+          {
+            "id": "box",
+            "kind": "cache",
+            "label": "Netflix box",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l5",
+            "from": "net",
+            "to": "box",
+            "style": "inactive"
+          },
+          {
+            "id": "l3",
+            "from": "box",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "you",
+            "text": "new season!"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.25,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "net"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "state",
+            "node": "net",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "From a box near you",
+        "highlight": "box near you"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not one giant computer overseas",
+            "kind": "server"
+          },
+          {
+            "text": "A free Netflix box near you",
+            "kind": "cache"
+          },
+          {
+            "text": "Filled at night with local picks"
+          },
+          {
+            "text": "Press play: a short trip",
+            "kind": "phone"
+          }
+        ]
+      }
+    }
+  ]
+}
