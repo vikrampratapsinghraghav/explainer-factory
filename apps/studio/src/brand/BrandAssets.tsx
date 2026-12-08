@@ -14,9 +14,9 @@ export function BrandAvatar() {
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
       <Background />
-      <div style={{ position: 'relative', scale: '3.2', translate: '-30px 40px' }}>
+      <div style={{ position: 'relative', scale: '2.5', translate: '-50px 60px' }}>
         <NodeShape kind="server" life={{ mood: 'happy', blinking: false, pulse: 1 }} />
-        <div style={{ position: 'absolute', top: -46, right: -78, rotate: '12deg', scale: '0.9' }}>
+        <div style={{ position: 'absolute', top: -40, right: -64, rotate: '12deg', scale: '0.8' }}>
           <Envelope packet="message" />
         </div>
       </div>

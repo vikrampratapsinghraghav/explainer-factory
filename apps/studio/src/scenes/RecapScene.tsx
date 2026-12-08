@@ -1,3 +1,4 @@
+import type { NodeKind } from '@ef/core';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { NodeShape } from '../kit/shapes';
 import { PhoneBody } from '../kit/chat';
@@ -5,11 +6,12 @@ import type { Timeline, TimelineScene } from '../logic/timeline';
 import { headFont } from '../theme/fonts';
 import { pop, SLIDE_FRAMES } from '../theme/motion';
 import { fitInLines } from '../screen/fitText';
-import { tokens } from '../theme/tokens';
+import { nodeBox, tokens } from '../theme/tokens';
 
 const { color: c, zone: z } = tokens;
 const ROW_HEIGHT = 128;
-const ICON_SCALE = 0.45;
+/** Icons are fitted into a square slot this wide, whatever their own box. */
+const ICON_SLOT = 90;
 const CHECK_WIDTH = 76 + 28;
 const ICON_WIDTH = 90 + 28;
 
@@ -97,7 +99,7 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
                   justifyContent: 'center',
                 }}
               >
-                <div style={{ scale: String(ICON_SCALE) }}>
+                <div style={{ scale: String(iconScale(item.kind)) }}>
                   {item.kind === 'phone' ? <PhoneBody /> : <NodeShape kind={item.kind} />}
                 </div>
               </div>
@@ -140,4 +142,9 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
       )}
     </>
   );
+}
+
+function iconScale(kind: NodeKind): number {
+  const { w, h } = nodeBox(kind);
+  return ICON_SLOT / Math.max(w, h);
 }
