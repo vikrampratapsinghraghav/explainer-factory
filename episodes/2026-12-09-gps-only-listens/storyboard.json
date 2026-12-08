@@ -1,0 +1,727 @@
+{
+  "episodeId": "2026-12-09-gps-only-listens",
+  "tag": "HOW GPS WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It only listens",
+        "highlight": "only listens"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "satellite",
+        "label": "Never hears from your phone"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Beaming up to space?",
+        "highlight": "space?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "GPS satellite",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "lup",
+            "from": "you",
+            "to": "sat",
+            "style": "request",
+            "label": "my location?"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "lup"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.35,
+            "do": "send",
+            "link": "lup",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "sat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "time",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "It just shouts the time",
+        "highlight": "the time"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "GPS satellite",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "lup",
+            "from": "you",
+            "to": "sat",
+            "style": "broken"
+          },
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply",
+            "label": "one-way"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "you",
+            "state": "normal"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "draw",
+            "link": "ldown"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.25,
+            "do": "bubble",
+            "node": "sat",
+            "text": "It's 12:00:00.000000",
+            "mine": false
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "send",
+            "link": "ldown",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.75,
+            "do": "send",
+            "link": "ldown",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thunder",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Thunder after lightning",
+        "highlight": "Thunder"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "GPS satellite",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply",
+            "label": "delay = distance"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "send",
+            "link": "ldown",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "you",
+            "text": "arrived late → far away"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.55,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "four",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "Four delays, one spot",
+        "highlight": "one spot"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "s1",
+            "kind": "satellite",
+            "label": "Sat 1",
+            "at": "top-left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Sat 2",
+            "at": "top"
+          },
+          {
+            "id": "s3",
+            "kind": "satellite",
+            "label": "Sats 3 + 4",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "s1",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l3",
+            "from": "s3",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.05,
+            "do": "show",
+            "node": "s1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.12,
+            "do": "show",
+            "node": "s3"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.25,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.35,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.45,
+            "do": "send",
+            "link": "ldown",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.55,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.15,
+            "do": "bubble",
+            "node": "you",
+            "text": "You are here"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.35,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "einstein",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Clocks up there run fast",
+        "highlight": "fast"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "s1",
+            "kind": "satellite",
+            "label": "Sat 1",
+            "at": "top-left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Sat 2",
+            "at": "top"
+          },
+          {
+            "id": "s3",
+            "kind": "satellite",
+            "label": "Sats 3 + 4",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "s1",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l3",
+            "from": "s3",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "sat",
+            "text": "+38 µs a day",
+            "mine": false
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "highlight",
+            "node": "sat"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "state",
+            "node": "sat",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drift",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "10 km off, every day",
+        "highlight": "10 km"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "s1",
+            "kind": "satellite",
+            "label": "Sat 1",
+            "at": "top-left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Sat 2",
+            "at": "top"
+          },
+          {
+            "id": "s3",
+            "kind": "satellite",
+            "label": "Sats 3 + 4",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "s1",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l3",
+            "from": "s3",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.15,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.25,
+            "do": "bubble",
+            "node": "you",
+            "text": "10 km off!"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Set slow before launch",
+        "highlight": "slow"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "s1",
+            "kind": "satellite",
+            "label": "Sat 1",
+            "at": "top-left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Sat 2 · set slow",
+            "at": "top"
+          },
+          {
+            "id": "s3",
+            "kind": "satellite",
+            "label": "Sats 3 + 4",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "s1",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l3",
+            "from": "s3",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "sat",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "bubble",
+            "node": "sat",
+            "text": "tick… slower",
+            "mine": false
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "sat"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.55,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "bubble",
+            "node": "you",
+            "text": "You are here"
+          }
+        ]
+      }
+    },
+    {
+      "id": "apps",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "Your apps know. Not GPS.",
+        "highlight": "Your apps"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Never knows you",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "app",
+            "kind": "server",
+            "label": "Apps you allow",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "ldown",
+            "from": "sat",
+            "to": "you",
+            "style": "reply",
+            "label": "one-way"
+          },
+          {
+            "id": "lapp",
+            "from": "you",
+            "to": "app",
+            "style": "request",
+            "label": "location"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.05,
+            "do": "state",
+            "node": "you",
+            "state": "normal"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.08,
+            "do": "bubble",
+            "node": "sat",
+            "text": "It's 12:00:47.000000",
+            "mine": false
+          },
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "sat"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.55,
+            "do": "draw",
+            "link": "lapp"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.65,
+            "do": "send",
+            "link": "lapp",
+            "packet": "data"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "It only listens",
+        "highlight": "only listens"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Your phone only listens",
+            "kind": "phone"
+          },
+          {
+            "text": "Satellites shout the time",
+            "kind": "satellite"
+          },
+          {
+            "text": "Delay → distance → you",
+            "kind": "map-pin"
+          },
+          {
+            "text": "Einstein: +38 µs a day, fixed"
+          },
+          {
+            "text": "Satellites never know where you are"
+          }
+        ]
+      }
+    }
+  ]
+}
