@@ -1,22 +1,44 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { TimelinePhrase } from '../logic/timeline';
-import { fontFamily } from '../theme/fonts';
+import { headFont, monoFont } from '../theme/fonts';
 import { pop } from '../theme/motion';
 import { tokens } from '../theme/tokens';
 import { fitFontSize, fitInLines } from './fitText';
+import { tagLine } from './tagLine';
 
 const { color: c, zone: z, font: f } = tokens;
 const TITLE_CHAR_WIDTH_EM = 0.62;
+
+/** Faint circuit traces in the margins (top-right corner, below the handle); never behind the stage. */
+const TRACES =
+  'M1080 150 H1010 L975 185 V330 M1080 260 H1030 V420 M0 1640 H180 L220 1680 H520 M1080 1600 H860 L820 1640 V1760 M300 1920 V1800 L340 1760 H640';
+const PADS = [
+  [975, 330],
+  [1030, 420],
+  [520, 1680],
+  [820, 1760],
+  [640, 1760],
+] as const;
 
 export function Background() {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: c.paper,
-        backgroundImage: `radial-gradient(${c.dotGrid} 3px, transparent 3px)`,
-        backgroundSize: '48px 48px',
+        backgroundColor: c.bg,
+        backgroundImage: `radial-gradient(${c.dot} 2px, transparent 2px)`,
+        backgroundSize: '40px 40px',
       }}
-    />
+    >
+      <svg width={tokens.video.width} height={tokens.video.height} style={{ position: 'absolute' }}>
+        <path d={TRACES} fill="none" stroke={c.trace} strokeWidth={4} strokeLinejoin="round" />
+        {PADS.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={8} fill={c.trace} />
+        ))}
+      </svg>
+      <AbsoluteFill
+        style={{ background: `radial-gradient(ellipse at 50% 45%, transparent 55%, ${c.shade})` }}
+      />
+    </AbsoluteFill>
   );
 }
 
@@ -30,9 +52,9 @@ export function ProgressDots({ count, active }: { count: number; active: number 
           key={i}
           style={{
             width,
-            height: 20,
-            borderRadius: 10,
-            background: i < active ? c.ink : i === active ? c.coral : c.muted,
+            height: 12,
+            borderRadius: 6,
+            background: i < active ? c.text : i === active ? c.live : c.edge,
           }}
         />
       ))}
@@ -76,14 +98,13 @@ export function Header({
           position: 'absolute',
           top: z.tagY,
           left: z.side,
-          fontFamily,
-          fontWeight: 900,
+          fontFamily: monoFont,
+          fontWeight: 600,
           fontSize: f.tag,
-          letterSpacing: 5,
-          color: c.coral,
+          color: c.live,
         }}
       >
-        {tag} · {step}/{total}
+        {tagLine(tag, step, total)}
       </div>
       <div
         style={{
@@ -91,25 +112,19 @@ export function Header({
           top: z.titleTop,
           left: z.side,
           width: z.titleRight - z.side,
-          fontFamily,
-          fontWeight: 900,
+          fontFamily: headFont,
+          fontWeight: 700,
           fontSize: size,
-          lineHeight: 1.1,
-          color: c.ink,
+          lineHeight: 1.08,
+          letterSpacing: -1,
+          color: c.text,
           opacity: shown,
           translate: `0 ${(1 - shown) * 20}px`,
         }}
       >
         {before}
         {hl && (
-          <span
-            style={{
-              background: c.yellow,
-              padding: '0 12px',
-              boxDecorationBreak: 'clone',
-              WebkitBoxDecorationBreak: 'clone',
-            }}
-          >
+          <span style={{ color: c.live, textShadow: `0 0 ${tokens.glow * 3}px ${c.live}` }}>
             {hl}
           </span>
         )}
@@ -139,10 +154,12 @@ export function CaptionCard({ phrases }: { phrases: TimelinePhrase[] }) {
         height: z.captionBottom - z.captionTop,
         boxSizing: 'border-box',
         borderRadius: tokens.radius.card,
-        background: c.ink,
-        color: c.white,
-        fontFamily,
-        fontWeight: 800,
+        background: c.panel,
+        border: `2px solid ${c.edge}`,
+        borderLeft: `14px solid ${c.live}`,
+        color: c.text,
+        fontFamily: headFont,
+        fontWeight: 600,
         fontSize: size,
         lineHeight: 1.18,
         display: 'flex',
@@ -156,18 +173,18 @@ export function CaptionCard({ phrases }: { phrases: TimelinePhrase[] }) {
     >
       <span>
         {before}
-        <span style={{ color: c.yellow }}>{hl}</span>
+        <span style={{ color: c.live }}>{hl}</span>
         {after}
       </span>
     </div>
   );
 }
 
-/** Two lines at 56–48 px, otherwise three lines at up to 43 px, so the card never grows. */
+/** Two lines at 50–44 px, otherwise three lines at up to 42 px, so the card never grows. */
 function captionSize(text: string, widthPx: number): number {
   return fitInLines(text, widthPx, [
-    { lines: 2, max: f.caption, min: 48 },
-    { lines: 3, max: 43, min: 34 },
+    { lines: 2, max: f.caption, min: 44 },
+    { lines: 3, max: 42, min: 32 },
   ]).size;
 }
 
@@ -178,11 +195,10 @@ export function Handle() {
         position: 'absolute',
         top: z.handleY,
         left: z.side,
-        fontFamily,
-        fontWeight: 900,
+        fontFamily: monoFont,
+        fontWeight: 500,
         fontSize: f.handle,
-        color: c.soft,
-        opacity: 0.7,
+        color: c.subtle,
       }}
     >
       {tokens.brand.handle}

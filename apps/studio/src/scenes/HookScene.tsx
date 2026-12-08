@@ -4,7 +4,7 @@ import { Bubble, PhoneBody } from '../kit/chat';
 import { NodeShape } from '../kit/shapes';
 import type { Timeline, TimelineScene } from '../logic/timeline';
 import { ease, pop, SLIDE_FRAMES } from '../theme/motion';
-import { fontFamily } from '../theme/fonts';
+import { headFont } from '../theme/fonts';
 import { slotCenter, tokens } from '../theme/tokens';
 
 const { color: c, stroke: s } = tokens;
@@ -75,8 +75,8 @@ function ChatSend({
             bottom: 70,
             height: 96,
             borderRadius: 48,
-            border: `6px solid ${c.ink}`,
-            background: c.paper,
+            border: `3px solid ${c.edge}`,
+            background: c.panel,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-end',
@@ -89,8 +89,7 @@ function ChatSend({
               width: 78,
               height: 78,
               borderRadius: 39,
-              background: c.mint,
-              border: `6px solid ${c.ink}`,
+              background: c.live,
               scale: String(tap),
               display: 'flex',
               alignItems: 'center',
@@ -98,7 +97,7 @@ function ChatSend({
             }}
           >
             <svg width={36} height={36} viewBox="0 0 36 36">
-              <path d="M6 18 L30 6 L22 30 L18 20 Z" fill={c.ink} strokeLinejoin="round" />
+              <path d="M6 18 L30 6 L22 30 L18 20 Z" fill={c.bg} strokeLinejoin="round" />
             </svg>
             {ring > 0 && ring < 1 && (
               <div
@@ -106,7 +105,7 @@ function ChatSend({
                   position: 'absolute',
                   inset: -10 - ring * 50,
                   borderRadius: 999,
-                  border: `${s - 2}px solid ${c.coral}`,
+                  border: `${s}px solid ${c.live}`,
                   opacity: 1 - ring,
                 }}
               />
@@ -147,7 +146,7 @@ function BigNode({
           position: 'absolute',
           inset: -60 - pulse * 80,
           borderRadius: 999,
-          border: `${s}px solid ${c.yellow}`,
+          border: `${s}px solid ${c.live}`,
           opacity: frame > start ? 1 - pulse : 0,
         }}
       />
@@ -161,10 +160,10 @@ function BigNode({
           left: '50%',
           translate: '-50% 140px',
           whiteSpace: 'nowrap',
-          fontFamily,
-          fontWeight: 900,
+          fontFamily: headFont,
+          fontWeight: 700,
           fontSize: 48,
-          color: c.ink,
+          color: c.text,
         }}
       >
         {label}
