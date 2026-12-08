@@ -1,0 +1,78 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 46240,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Your phone never talks to GPS satellites. It only listens.",
+      "startMs": 150,
+      "endMs": 3860
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think your phone beams its location up to space.",
+      "startMs": 4460,
+      "endMs": 7860
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, each satellite just shouts the time, nonstop, to everyone.",
+      "startMs": 8140,
+      "endMs": 12100
+    },
+    {
+      "id": "p4",
+      "caption": "Like thunder after lightning: the delay tells you how far.",
+      "startMs": 12700,
+      "endMs": 15780
+    },
+    {
+      "id": "p5",
+      "caption": "Your phone hears four satellites and times each signal's delay.",
+      "startMs": 16380,
+      "endMs": 19970
+    },
+    {
+      "id": "p6",
+      "caption": "Four distances pin down exactly where you are.",
+      "startMs": 20250,
+      "endMs": 22820
+    },
+    {
+      "id": "p7",
+      "caption": "Einstein: clocks up there run fast, 38 millionths of a second daily.",
+      "startMs": 23100,
+      "endMs": 27580
+    },
+    {
+      "id": "p8",
+      "caption": "Left unfixed, your map would drift over 10 km every day.",
+      "startMs": 27860,
+      "endMs": 31570
+    },
+    {
+      "id": "p9",
+      "caption": "So engineers set satellite clocks to tick slower before launch.",
+      "startMs": 31850,
+      "endMs": 35460
+    },
+    {
+      "id": "p10",
+      "caption": "That's why satellites never know where you are. Your apps do.",
+      "startMs": 36060,
+      "endMs": 39200
+    },
+    {
+      "id": "p11",
+      "caption": "It only listens, and Einstein keeps it honest.",
+      "startMs": 39800,
+      "endMs": 42480
+    },
+    {
+      "id": "p12",
+      "caption": "Send this to someone who thinks GPS tracks them.",
+      "startMs": 43080,
+      "endMs": 45840
+    }
+  ]
+}
