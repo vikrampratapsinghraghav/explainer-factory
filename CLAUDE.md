@@ -34,7 +34,7 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 
 ## Video rules
 
-- One fixed theme (Clean Paper). Colours, sizes, zones: `apps/studio/src/theme/` only.
+- One fixed theme (Circuit, ADR 0003). Colours, sizes, zones: `apps/studio/src/theme/` only.
 - New episode = `script.json` + `storyboard.json` only. A new visual idea = a new kit element or scene type, added on purpose and reused.
 - Every fact in a script has a source link; research goes in `docs/research/<topic>.md`.
 
