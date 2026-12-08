@@ -3,6 +3,7 @@ import type { NodeFrame } from '../logic/diagramState';
 import { monoFont } from '../theme/fonts';
 import { pop } from '../theme/motion';
 import { nodeBox, tokens } from '../theme/tokens';
+import { bubbleSpot } from './bubbleSpot';
 import { Bubble, PhoneBody, Ticks, TypingBubble } from './chat';
 import { nodePosition } from './position';
 import { idle, moodFor } from './life';
@@ -68,6 +69,7 @@ export function Node({ node, sceneFrom }: { node: NodeFrame; sceneFrom: number }
       </div>
       {buzz !== 0 && <VibrationMarks />}
       <Badges node={node} />
+      {bubbleSpot(node.kind) === 'above' && <Callout node={node} />}
       <div
         style={{
           position: 'absolute',
@@ -141,6 +143,22 @@ function PhoneScreen({ node }: { node: NodeFrame }) {
       )}
       {node.typing && bubble && <TypingBubble frame={frame} />}
     </PhoneBody>
+  );
+}
+
+/** A speech bubble floating above a non-phone icon (a satellite shouting the time, say). */
+function Callout({ node }: { node: NodeFrame }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { bubble } = node;
+  if (!bubble) return null;
+  const popIn = node.bubbleAt === undefined ? 1 : Math.min(1.08, pop(frame, node.bubbleAt, fps));
+  return (
+    <div style={{ position: 'absolute', bottom: '100%', left: '50%', translate: '-50% 0' }}>
+      <Bubble mine={bubble.mine} scale={popIn}>
+        {bubble.text}
+      </Bubble>
+    </div>
   );
 }
 
