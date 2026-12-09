@@ -40,9 +40,15 @@ export PUBLISHER_CONFIG_DIR="$tmp/publisher-config" PUBLISHER_KEYCHAIN=file
 publisher() { node publisher/src/cli/main.ts "$@"; }
 publisher accounts add techsimply --username techsimply.explained --ig-user-id "$IG_USER_ID" --token-env IG_ACCESS_TOKEN
 set -- publish "$dir/video.mp4" --to techsimply --caption-file "$dir/caption.md" --cover 0.5
-plan=$(publisher "$@")
+status=0
+plan=$(publisher "$@" 2>&1) || status=$?
 echo "$plan"
 printf '```\n%s\n```\n' "$plan" >> "$summary"
+if [ "$status" -ne 0 ]; then
+  reasons=$(echo "$plan" | sed -n '/Errors:/,/^$/p' | sed -n 's/^ *- //p' | tr '\n' ' ')
+  echo "::error::publisher dry run refused $id: ${reasons:-see the plan above}"
+  exit 1
+fi
 code=$(echo "$plan" | sed -n 's/.*--yes --confirm \([0-9a-f]*\).*/\1/p' | tail -1)
 [ -n "$code" ] || { echo "::error::publisher dry run did not approve $id"; exit 1; }
 if [ "$mode" != live ]; then
