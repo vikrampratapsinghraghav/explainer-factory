@@ -14,15 +14,17 @@ export const PostRowSchema = z.object({
 });
 export type PostRow = z.infer<typeof PostRowSchema>;
 
-export interface PublishedEntry {
-  episodeId: string;
-  platform: string;
-  account: string;
-  username?: string;
-  mediaId: string;
-  permalink?: string;
-  publishedAt: string;
-}
+/** One post in `published.json`. */
+export const PublishedEntrySchema = z.object({
+  episodeId: z.string(),
+  platform: z.string(),
+  account: z.string(),
+  username: z.string().optional(),
+  mediaId: z.string(),
+  permalink: z.string().optional(),
+  publishedAt: z.string(),
+});
+export type PublishedEntry = z.infer<typeof PublishedEntrySchema>;
 
 const EPISODE_ID = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 
@@ -49,5 +51,15 @@ export function buildPublishedRecord(rows: PostRow[]): PublishedEntry[] {
       publishedAt: row.time,
     });
   }
+  return [...byMedia.values()].sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+}
+
+/** Union by media id (the log's version wins), oldest first. */
+export function mergePublished(
+  existing: PublishedEntry[],
+  fromLog: PublishedEntry[],
+): PublishedEntry[] {
+  const byMedia = new Map(existing.map((e) => [e.mediaId, e]));
+  for (const entry of fromLog) byMedia.set(entry.mediaId, entry);
   return [...byMedia.values()].sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
 }
