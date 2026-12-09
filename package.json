@@ -21,7 +21,7 @@
     "test:py": "sh scripts/pytest.sh",
     "knip": "knip",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:py && pnpm knip",
-    "pipeline": "tsx packages/pipeline/src/main.ts"
+    "daily": "tsx packages/pipeline/src/main.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

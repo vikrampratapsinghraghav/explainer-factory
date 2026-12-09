@@ -1,4 +1,4 @@
-// Composition root for the `pipeline` CLI used by the make and post workflows.
+// Composition root for the `daily` CLI (`pnpm daily`) used by the make and post workflows.
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { runPipelineCli } from './cli/pipelineCli';

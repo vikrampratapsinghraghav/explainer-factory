@@ -1,0 +1,105 @@
+name: post
+
+# 5 slots a day (≈ 9 am, 12 pm, 3 pm, 6 pm, 9 pm IST): the oldest released episode not yet in
+# published.json goes to Instagram. Scheduled runs post for real only when the repo variable
+# POSTING_ENABLED is 'true'; until then they are dry runs.
+on:
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '30 6 * * *'
+    - cron: '30 9 * * *'
+    - cron: '30 12 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: pick, download and check, but post nothing'
+        type: boolean
+        default: true
+      ignore_slot:
+        description: 'Ignore the 5-a-day and 90-minute spacing rules'
+        type: boolean
+        default: false
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ ((github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'schedule' && vars.POSTING_ENABLED == 'true')) && 'live' || 'dry' }}
+      HAS_PUBLISHER: ${{ secrets.PUBLISHER_REPO_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out publisher
+        if: env.HAS_PUBLISHER == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: vikrampratapsinghraghav/publisher
+          token: ${{ secrets.PUBLISHER_REPO_TOKEN }}
+          path: publisher
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pnpm install --frozen-lockfile
+          if [ -d publisher ]; then (cd publisher && pnpm install --frozen-lockfile --ignore-scripts); fi
+
+      - name: Refresh the Instagram token when within 10 days of expiry
+        if: vars.IG_TOKEN_EXPIRES_AT != '' && env.MODE == 'live'
+        env:
+          EXPIRES: ${{ vars.IG_TOKEN_EXPIRES_AT }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ secrets.PUBLISHER_REPO_TOKEN }}
+        run: |
+          days=$(( ($(date -d "$EXPIRES" +%s) - $(date +%s)) / 86400 ))
+          echo "Instagram token expires in $days days"
+          [ "$days" -le 10 ] || exit 0
+          export PUBLISHER_CONFIG_DIR="$RUNNER_TEMP/refresh" PUBLISHER_KEYCHAIN=file
+          node publisher/src/cli/main.ts accounts add techsimply --username techsimply.explained --ig-user-id "$IG_USER_ID" --token-env IG_ACCESS_TOKEN
+          node publisher/src/cli/main.ts accounts refresh-token techsimply
+          jq -r .techsimply "$PUBLISHER_CONFIG_DIR/secrets.json" | gh secret set IG_ACCESS_TOKEN
+          gh variable set IG_TOKEN_EXPIRES_AT --body "$(jq -r .accounts.techsimply.tokenExpiresAt "$PUBLISHER_CONFIG_DIR/accounts.json")"
+          echo "::notice::Instagram token refreshed; the next run uses it."
+
+      - name: Post next episode
+        id: post
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: sh scripts/ci/post-next.sh "$MODE" ${{ inputs.ignore_slot && '--ignore-slot' || '' }}
+
+      - name: Save published.json
+        if: always() && steps.post.outputs.posted == 'true'
+        run: |
+          git config user.name 'Vikram Pratap Singh'
+          git config user.email '60508187+vikrampratapsinghraghav@users.noreply.github.com'
+          sh scripts/ci/push-published.sh '${{ steps.post.outputs.episode_id }}'
+
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPISODE: ${{ steps.post.outputs.episode_id }}
+          POSTED: ${{ steps.post.outputs.posted }}
+        run: |
+          note="Nothing was posted."
+          [ "$POSTED" = true ] && note="The Reel WAS posted, but published.json was not saved: add it by hand before the next slot or it may post twice."
+          gh issue create --title "post failed${EPISODE:+: $EPISODE}" \
+            --body "$note Logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
