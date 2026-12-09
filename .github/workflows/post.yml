@@ -1,7 +1,7 @@
 name: post
 
 # 5 slots a day (≈ 9 am, 12 pm, 3 pm, 6 pm, 9 pm IST): the oldest released episode not yet in
-# published.json goes to Instagram. Scheduled runs post for real only when the repo variable
+# published.json goes to Instagram (and YouTube / Facebook once connected). Scheduled runs post for real only when the repo variable
 # POSTING_ENABLED is 'true'; until then they are dry runs.
 on:
   schedule:
@@ -83,6 +83,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CREDENTIAL: ${{ secrets.YT_CREDENTIAL }}
+          YT_HANDLE: ${{ vars.YT_HANDLE }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE: ${{ vars.FB_PAGE }}
         run: sh scripts/ci/post-next.sh "$MODE" ${{ inputs.ignore_slot && '--ignore-slot' || '' }}
 
       - name: Save published.json
@@ -100,6 +104,6 @@ jobs:
           POSTED: ${{ steps.post.outputs.posted }}
         run: |
           note="Nothing was posted."
-          [ "$POSTED" = true ] && note="The Reel WAS posted, but published.json was not saved: add it by hand before the next slot or it may post twice."
+          [ "$POSTED" = true ] && note="The Reel WAS posted to at least one platform. Check the run's results for the target that failed; if published.json was not saved, add it by hand before the next slot or it may post twice."
           gh issue create --title "post failed${EPISODE:+: $EPISODE}" \
             --body "$note Logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

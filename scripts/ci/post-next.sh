@@ -1,7 +1,9 @@
 #!/bin/sh
-# CI: posts the next ready episode to Instagram through the publisher repo checked out at ./publisher.
+# CI: posts the next ready episode to Instagram, plus YouTube and Facebook when their credentials
+# are set, through the publisher repo checked out at ./publisher.
 # Usage: scripts/ci/post-next.sh dry|live [--ignore-slot]
 # Needs GH_TOKEN (releases), and for the publisher step IG_ACCESS_TOKEN + IG_USER_ID.
+# Optional: YT_CREDENTIAL + YT_HANDLE (YouTube Shorts), FB_PAGE_TOKEN + FB_PAGE (Facebook Page Reels).
 # Writes episode_id and posted=true|false to $GITHUB_OUTPUT.
 set -eu
 cd "$(dirname "$0")/../.."
@@ -39,7 +41,17 @@ fi
 export PUBLISHER_CONFIG_DIR="$tmp/publisher-config" PUBLISHER_KEYCHAIN=file
 publisher() { node publisher/src/cli/main.ts "$@"; }
 publisher accounts add techsimply --username techsimply.explained --ig-user-id "$IG_USER_ID" --token-env IG_ACCESS_TOKEN
-set -- publish "$dir/video.mp4" --to techsimply --caption-file "$dir/caption.md" --cover 0.5
+targets=techsimply
+if [ -n "${YT_CREDENTIAL:-}" ] && [ -n "${YT_HANDLE:-}" ]; then
+  publisher accounts add techsimply-yt --platform youtube --username "$YT_HANDLE" --privacy public --secret-env YT_CREDENTIAL
+  targets="$targets,techsimply-yt"
+fi
+if [ -n "${FB_PAGE_TOKEN:-}" ] && [ -n "${FB_PAGE:-}" ]; then
+  publisher accounts add techsimply-fb --platform facebook --username "$FB_PAGE" --token-env FB_PAGE_TOKEN
+  targets="$targets,techsimply-fb"
+fi
+echo "Targets: $targets" >> "$summary"
+set -- publish "$dir/video.mp4" --to "$targets" --caption-file "$dir/caption.md" --cover 0.5
 status=0
 plan=$(publisher "$@" 2>&1) || status=$?
 echo "$plan"
@@ -56,6 +68,13 @@ if [ "$mode" != live ]; then
   exit 0
 fi
 
-publisher "$@" --yes --confirm "$code"
-echo "posted=true" >> "$out"
-PUBLISHER_LOG="$PUBLISHER_CONFIG_DIR/posts.jsonl" pnpm -s published sync
+# Targets post one by one; record whatever went out even when another target failed, so the
+# next slot never posts the same Reel twice.
+status=0
+publisher "$@" --yes --confirm "$code" || status=$?
+log="$PUBLISHER_CONFIG_DIR/posts.jsonl"
+if grep -q '"status":"published"' "$log" 2>/dev/null; then
+  echo "posted=true" >> "$out"
+  PUBLISHER_LOG="$log" pnpm -s published sync
+fi
+[ "$status" -eq 0 ] || { echo "::error::$id: at least one target failed (see the results above)"; exit 1; }
