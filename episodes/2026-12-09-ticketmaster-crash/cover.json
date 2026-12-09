@@ -1,0 +1,10 @@
+{
+  "title": "3.5 billion requests, one sale",
+  "highlight": "3.5 billion",
+  "tag": "HOW BIG SITES WORK",
+  "nodes": [
+    "queue",
+    "load-balancer",
+    "server"
+  ]
+}

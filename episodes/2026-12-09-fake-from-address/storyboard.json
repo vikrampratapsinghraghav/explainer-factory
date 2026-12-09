@@ -1,0 +1,397 @@
+{
+  "episodeId": "2026-12-09-fake-from-address",
+  "tag": "HOW EMAIL WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Anyone can fake From",
+        "highlight": "fake"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "person",
+        "label": "Types any From address"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "From = proof?",
+        "highlight": "proof?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "sender",
+            "kind": "person",
+            "label": "Sender",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Mail system",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "sender",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "sender",
+            "text": "From: your bank"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Just text, like a return address",
+        "highlight": "Just text"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "sender",
+            "kind": "person",
+            "label": "Anyone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Mail system",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "sender",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "sender",
+            "text": "From: your bank"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "state",
+            "node": "sender",
+            "state": "error"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "sender"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checks",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "The bank's list, signature, rule",
+        "highlight": "signature"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "gmail",
+            "kind": "server",
+            "label": "Gmail",
+            "at": "top"
+          },
+          {
+            "id": "list",
+            "kind": "database",
+            "label": "Bank's public list",
+            "at": "bottom-right"
+          },
+          {
+            "id": "sig",
+            "kind": "key",
+            "label": "Bank's signature",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "gmail",
+            "to": "list",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "sig",
+            "to": "gmail",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "list"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "show",
+            "node": "sig"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.15,
+            "do": "state",
+            "node": "gmail",
+            "state": "error"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "gmail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rule",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "5,000+ a day must prove it",
+        "highlight": "5,000+"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "sender",
+            "kind": "person",
+            "label": "Bulk sender",
+            "at": "bottom-left"
+          },
+          {
+            "id": "gmail",
+            "kind": "server",
+            "label": "Gmail",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "sender",
+            "to": "gmail",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "gmail",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "gmail"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "sender",
+            "text": "From: your-bank-support"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "state",
+            "node": "sender",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "The checks are the proof",
+        "highlight": "proof"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "From line = just text",
+            "kind": "person"
+          },
+          {
+            "text": "Bank's public list",
+            "kind": "database"
+          },
+          {
+            "text": "Bank's signature",
+            "kind": "key"
+          },
+          {
+            "text": "Lookalike names still fool"
+          }
+        ]
+      }
+    }
+  ]
+}

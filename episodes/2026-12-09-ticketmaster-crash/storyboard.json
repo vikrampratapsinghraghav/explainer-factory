@@ -1,0 +1,429 @@
+{
+  "episodeId": "2026-12-09-ticketmaster-crash",
+  "tag": "HOW BIG SITES WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "3.5 billion requests",
+        "highlight": "3.5 billion"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "queue",
+        "label": "3.5 billion requests"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Just bigger computers?",
+        "highlight": "bigger"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "fans",
+            "kind": "person",
+            "label": "Fans",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ticketmaster",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fans",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "peak",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "4× its previous peak",
+        "highlight": "4×"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "fans",
+            "kind": "person",
+            "label": "Fans",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bots",
+            "kind": "laptop",
+            "label": "Bots",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ticketmaster",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fans",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "bots",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "show",
+            "node": "bots"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A door everyone shoves through",
+        "highlight": "shoves"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "fans",
+            "kind": "person",
+            "label": "Fans",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bots",
+            "kind": "laptop",
+            "label": "Bots",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "One small door",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fans",
+            "to": "srv",
+            "style": "broken"
+          },
+          {
+            "id": "l2",
+            "from": "bots",
+            "to": "srv",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Traffic cop and waiting room",
+        "highlight": "waiting room"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "fans",
+            "kind": "person",
+            "label": "Fans",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Waiting room",
+            "at": "left"
+          },
+          {
+            "id": "lb",
+            "kind": "load-balancer",
+            "label": "Traffic cop",
+            "at": "top"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Free server",
+            "at": "right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fans",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "lb",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "lb",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "show",
+            "node": "lb"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "show",
+            "node": "q"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "wait",
+            "node": "q"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "A line before the tickets",
+        "highlight": "line"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "fans",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "You are #1,204",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fans",
+            "to": "q",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "wait",
+            "node": "q"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "state",
+            "node": "fans",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Everyone, all at once",
+        "highlight": "all at once"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "3.5 billion requests",
+            "kind": "queue"
+          },
+          {
+            "text": "4× the previous peak"
+          },
+          {
+            "text": "A traffic cop",
+            "kind": "load-balancer"
+          },
+          {
+            "text": "A waiting room"
+          }
+        ]
+      }
+    }
+  ]
+}
