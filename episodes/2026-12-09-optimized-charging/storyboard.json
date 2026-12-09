@@ -1,0 +1,398 @@
+{
+  "episodeId": "2026-12-09-optimized-charging",
+  "tag": "HOW IPHONE WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It stops at 80%, on purpose",
+        "highlight": "80%"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "battery",
+        "label": "Paused at 80%"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A bug?",
+        "highlight": "bug?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bat",
+            "kind": "battery",
+            "label": "Stuck at 80%?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "phone",
+            "to": "bat",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "state",
+            "node": "bat",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "learn",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "It learns your routine",
+        "highlight": "learns"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You · unplug at 7am",
+            "at": "bottom-right"
+          },
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bat",
+            "kind": "battery",
+            "label": "Waits near 80%",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "phone",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "phone",
+            "to": "bat",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "you"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "phone"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.8,
+            "do": "wait",
+            "node": "bat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chef",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Done as you sit down",
+        "highlight": "sit down"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You · unplug at 7am",
+            "at": "bottom-right"
+          },
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bat",
+            "kind": "battery",
+            "label": "Waits near 80%",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "phone",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "phone",
+            "to": "bat",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "bat"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Last 20% before you wake",
+        "highlight": "Last 20%"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bat",
+            "kind": "battery",
+            "label": "80% → 100%",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "phone",
+            "to": "bat",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "phone",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "state",
+            "node": "bat",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "charge to 100% now"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "state",
+            "node": "bat",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wear",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Less time full, less wear",
+        "highlight": "less wear"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bat",
+            "kind": "battery",
+            "label": "Battery",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "phone",
+            "to": "bat",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "bat"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "bat",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "It waits at 80%",
+        "highlight": "80%"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Learns when you unplug",
+            "kind": "phone"
+          },
+          {
+            "text": "Waits near 80% overnight",
+            "kind": "battery"
+          },
+          {
+            "text": "Finishes before you wake"
+          },
+          {
+            "text": "Less time full, less wear"
+          }
+        ]
+      }
+    }
+  ]
+}
