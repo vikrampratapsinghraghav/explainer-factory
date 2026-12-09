@@ -23,6 +23,7 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 - `pnpm cover episodes/<id> [--force]` — `cover.png` (1080×1920 Reel cover) from `cover.json` (3–6 word `title`, `highlight`, `tag`, 1–3 kit `nodes`); skips if unchanged. Title and icons stay inside the 4:5 grid and 1:1 crops
 - `pnpm cover grid episodes` — `episodes/covers-grid.png`, every cover as the profile grid shows it (3 across, 4:5)
 - `pnpm cover brand brand/instagram episodes` — profile picture, highlight covers and `preview.png` (whole profile)
+- `pnpm published sync` — rebuild `published.json` (every post: episode, platform, link, date) from the publisher log; run after posting
 - `pnpm backup` — mirror `episodes/`, `brand/`, `docs/` to Google Drive (`BACKUP_DIR` in `.env`); run after every new or re-rendered video
 - `pnpm --filter @ef/studio studio` — Remotion Studio preview (sample episode)
 - `pnpm verify` — lint + typecheck + vitest + pytest + knip (must pass before every commit; enforced by hook)
