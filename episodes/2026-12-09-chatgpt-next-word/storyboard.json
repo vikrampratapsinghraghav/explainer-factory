@@ -1,0 +1,394 @@
+{
+  "episodeId": "2026-12-09-chatgpt-next-word",
+  "tag": "HOW AI WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It predicts the next word",
+        "highlight": "predicts"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "ai-chip",
+        "label": "Next word?"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A giant library?",
+        "highlight": "library?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lib",
+            "kind": "database",
+            "label": "Library of answers?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "lib",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "you",
+            "text": "why is the sky blue?"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "lib"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pieces",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "One small piece at a time",
+        "highlight": "piece"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ai",
+            "kind": "ai-chip",
+            "label": "The model",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "ai",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "ai",
+            "state": "error"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "ai",
+            "text": "The",
+            "mine": false
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "bubble",
+            "node": "ai",
+            "text": "The sky",
+            "mine": false
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "ai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "auto",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Autocomplete, but huge",
+        "highlight": "huge"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ai",
+            "kind": "ai-chip",
+            "label": "The model",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "ai",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "state",
+            "node": "ai",
+            "state": "normal"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "ai"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.7,
+            "do": "bubble",
+            "node": "you",
+            "text": "see you to…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Pick, add, repeat",
+        "highlight": "repeat"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ai",
+            "kind": "ai-chip",
+            "label": "The model",
+            "at": "top"
+          },
+          {
+            "id": "pat",
+            "kind": "database",
+            "label": "Patterns, not copies",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ai",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l2",
+            "from": "ai",
+            "to": "pat",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "show",
+            "node": "pat"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "pat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Replies build piece by piece",
+        "highlight": "piece by piece"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ai",
+            "kind": "ai-chip",
+            "label": "The model",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ai",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "bubble",
+            "node": "you",
+            "text": "Because",
+            "mine": false
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "bubble",
+            "node": "you",
+            "text": "Because air scatters blue light",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "It predicts it",
+        "highlight": "predicts"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not a library of answers",
+            "kind": "database"
+          },
+          {
+            "text": "One token at a time",
+            "kind": "ai-chip"
+          },
+          {
+            "text": "About 4 letters each"
+          },
+          {
+            "text": "Patterns, not copies"
+          }
+        ]
+      }
+    }
+  ]
+}
