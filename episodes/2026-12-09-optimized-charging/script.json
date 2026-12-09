@@ -1,0 +1,116 @@
+{
+  "episodeId": "2026-12-09-optimized-charging",
+  "title": "Your iPhone pauses at 80% on purpose",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your iPhone often pauses at 80% on purpose.",
+          "tts": "Your iPhone often pauses at 80% on purpose.",
+          "highlight": "on purpose"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think it's a bug, or a faulty charger.",
+          "tts": "Most people think it's a bug, or a faulty charger.",
+          "highlight": "faulty charger"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, your phone learns when you usually unplug it.",
+          "tts": "Actually, your phone learns when you usually unplug it.",
+          "highlight": "learns"
+        },
+        {
+          "id": "p4",
+          "caption": "Expecting a long charge, like overnight, it waits near 80%.",
+          "tts": "If it expects a long charge, like overnight, it waits near 80%.",
+          "highlight": "80%"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a chef who finishes your dish as you sit down.",
+          "tts": "Think of a chef who finishes your dish just as you sit down.",
+          "highlight": "as you sit down"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "It finishes the last 20% just before you usually wake up.",
+          "tts": "It finishes the last 20% just before you usually wake up.",
+          "highlight": "last 20%"
+        },
+        {
+          "id": "p7",
+          "caption": "Want 100% now? Tell it to ignore the schedule.",
+          "tts": "Want a full charge now? Just tell it to ignore the schedule.",
+          "highlight": "ignore"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Less time sitting full means less wear on the battery.",
+          "tts": "Apple says less time sitting at a full charge means less wear on the battery.",
+          "highlight": "less wear"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "A phone that waits at 80% wears its battery less.",
+          "tts": "A phone that waits at 80% wears its battery a little less.",
+          "highlight": "80%"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who charges their phone overnight.",
+          "tts": "Send this to someone who charges their phone overnight.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Optimized Battery Charging uses on-device machine learning to learn your daily charging routine and activates only when it predicts a long charging session",
+      "url": "https://support.apple.com/108055"
+    },
+    {
+      "claim": "It holds the battery near 80% and finishes the remaining 20% closer to when you usually unplug; you can tell it to ignore the schedule and charge to 100%",
+      "url": "https://support.apple.com/108055"
+    },
+    {
+      "claim": "Apple: Optimized Battery Charging is meant to reduce wear on the battery and improve its lifespan",
+      "url": "https://support.apple.com/en-us/108055"
+    }
+  ]
+}
