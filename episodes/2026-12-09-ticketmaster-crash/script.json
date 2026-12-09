@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-09-ticketmaster-crash",
+  "title": "3.5 billion requests hit one ticket sale",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "3.5 billion requests hit Ticketmaster during one presale.",
+          "tts": "3.5 billion requests hit Ticketmaster during one presale.",
+          "highlight": "3.5 billion"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think it just needed bigger computers.",
+          "tts": "Most people think Ticketmaster just needed much bigger computers.",
+          "highlight": "bigger computers"
+        },
+        {
+          "id": "p3",
+          "caption": "Ticketmaster said that was four times its previous peak.",
+          "tts": "Ticketmaster said that was four times its previous peak traffic.",
+          "highlight": "four times"
+        },
+        {
+          "id": "p4",
+          "caption": "It blamed bots and fans without invite codes piling on.",
+          "tts": "It blamed bots and fans without invite codes piling on.",
+          "highlight": "bots"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Like a shop door everyone shoves through at once.",
+          "tts": "Think of a shop door that everyone shoves through at the very same moment.",
+          "highlight": "at once"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "A load balancer, a traffic cop, sends you to a free computer.",
+          "tts": "A load balancer, a kind of traffic cop, sends each visitor to a free computer.",
+          "highlight": "traffic cop"
+        },
+        {
+          "id": "p7",
+          "caption": "A waiting room lets people in a few at a time.",
+          "tts": "A waiting room lets people in a few at a time, in arrival order.",
+          "highlight": "waiting room"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why big sales often show you a queue first.",
+          "tts": "That's why big sales often show you a queue before the tickets.",
+          "highlight": "queue"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Not one crash. Everyone, all at once.",
+          "tts": "Not one crash. Everyone, all at once, at the same second.",
+          "highlight": "all at once"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who always loses the ticket race.",
+          "tts": "Send this to someone who always loses the ticket race.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Ticketmaster: 3.5 billion total system requests during the Eras Tour presale, 4x its previous peak; it blamed bot attacks and fans without invite codes",
+      "url": "https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/"
+    },
+    {
+      "claim": "Waiting rooms queue visitors in order when traffic exceeds what a site can handle",
+      "url": "https://developers.cloudflare.com/waiting-room/about"
+    }
+  ]
+}
