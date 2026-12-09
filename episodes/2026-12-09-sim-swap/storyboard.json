@@ -1,0 +1,473 @@
+{
+  "episodeId": "2026-12-09-sim-swap",
+  "tag": "HOW PHONE SECURITY WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "One call steals your codes",
+        "highlight": "steals"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "cell-tower",
+        "label": "Your carrier"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "The code goes to your phone?",
+        "highlight": "your phone?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bank",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "you",
+            "text": "Code: 482913",
+            "mine": false
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "number",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "It follows your number",
+        "highlight": "number"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Carrier · owns your number",
+            "at": "bottom-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bank",
+            "to": "tower",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tower",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "tower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap",
+      "type": "diagram",
+      "phraseIds": [
+        "p4",
+        "p5"
+      ],
+      "title": {
+        "text": "Mail sent to a stranger's address",
+        "highlight": "stranger"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "thief",
+            "kind": "person",
+            "label": "Thief · \"I'm the owner\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Carrier",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "thief",
+            "to": "tower",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "tower",
+            "to": "you",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "thief",
+            "text": "I lost my SIM"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.8,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "thief"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "tower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stolen",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Codes ring on their phone",
+        "highlight": "their phone"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top"
+          },
+          {
+            "id": "thief",
+            "kind": "phone",
+            "label": "Thief's phone",
+            "at": "bottom-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bank",
+            "to": "thief",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "bank",
+            "to": "you",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "bubble",
+            "node": "thief",
+            "text": "Code: 482913",
+            "mine": false
+          },
+          {
+            "phrase": "p6",
+            "at": 0.85,
+            "do": "state",
+            "node": "thief",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cost",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "$68M+ in 2021",
+        "highlight": "$68M+"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "thief",
+            "kind": "person",
+            "label": "Thieves",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Bank accounts",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "thief",
+            "to": "bank",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "state",
+            "node": "bank",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "passkey",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Passkeys skip the text",
+        "highlight": "skip"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone · passkey",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Your bank",
+            "at": "top"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Passkey",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "bank",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "show",
+            "node": "key"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.85,
+            "do": "state",
+            "node": "bank",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Your number, not your phone",
+        "highlight": "number"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Codes follow your number",
+            "kind": "phone"
+          },
+          {
+            "text": "Carrier can be tricked",
+            "kind": "cell-tower"
+          },
+          {
+            "text": "$68M+ lost in 2021"
+          },
+          {
+            "text": "Passkeys skip texts",
+            "kind": "key"
+          }
+        ]
+      }
+    }
+  ]
+}

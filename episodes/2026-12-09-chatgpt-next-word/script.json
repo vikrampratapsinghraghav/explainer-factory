@@ -1,0 +1,116 @@
+{
+  "episodeId": "2026-12-09-chatgpt-next-word",
+  "title": "ChatGPT's model predicts the next word",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "ChatGPT's model doesn't look up answers. It predicts the next word.",
+          "tts": "ChatGPT's model doesn't look up answers. It predicts the next word.",
+          "highlight": "predicts the next word"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think it searches a giant library for your answer.",
+          "tts": "Most people think it searches a giant library, then copies out your answer.",
+          "highlight": "giant library"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it writes one small piece of text at a time.",
+          "tts": "Actually, it writes one small piece of text at a time.",
+          "highlight": "one small piece"
+        },
+        {
+          "id": "p4",
+          "caption": "A piece, a token, is about 4 letters, ¾ of a word.",
+          "tts": "A piece, called a token, is about four letters, or three-quarters of a word.",
+          "highlight": "token"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of autocomplete, trained on a huge amount of text.",
+          "tts": "Think of autocomplete on your phone, but trained on a huge amount of text.",
+          "highlight": "autocomplete"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "It picks a likely next piece, adds it, then repeats.",
+          "tts": "It picks a likely next piece, adds it, then repeats.",
+          "highlight": "repeats"
+        },
+        {
+          "id": "p7",
+          "caption": "OpenAI says it keeps patterns, not copies of its training text.",
+          "tts": "OpenAI says it keeps patterns, not copies of its training text.",
+          "highlight": "patterns, not copies"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why replies build up a piece at a time.",
+          "tts": "That's why replies build up a piece at a time.",
+          "highlight": "a piece at a time"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "It doesn't look it up. It predicts it.",
+          "tts": "It doesn't look the answer up. It predicts it, piece by piece.",
+          "highlight": "predicts"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks AI looks up answers.",
+          "tts": "Send this to someone who thinks AI looks up answers.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "OpenAI: the model learns relationships in its training data and predicts the next most likely word, one word at a time",
+      "url": "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed"
+    },
+    {
+      "claim": "OpenAI: the model does not store or retain copies of its training data; its parameters are adjusted to reflect patterns",
+      "url": "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed"
+    },
+    {
+      "claim": "OpenAI: for English, 1 token is about 4 characters, about ¾ of a word",
+      "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+    }
+  ]
+}
