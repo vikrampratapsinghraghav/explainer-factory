@@ -45,6 +45,13 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 - New episode = `script.json` + `storyboard.json` only. A new visual idea = a new kit element or scene type, added on purpose and reused.
 - Every fact in a script has a source link; research goes in `docs/research/<topic>.md`.
 
+## Skills (`.claude/skills/`, vendored ones pinned in their `SOURCE.md`)
+
+- `viral-hooks` — 3 hook variants from 100 formulas; the daily writer runs it before each script.
+- `instagram-viral-reels-research` — turns owner-supplied viral reels into hook/script cards in `docs/research/viral-outliers/`; never logs into Instagram.
+- `instagram-growth` — diagnoses the stuck stage of growth (reach, follows, sends, retention); used in the weekly report.
+- `ig-reply` — drafts replies to our comments, sorted by value; drafts only, the owner posts them.
+
 ## Code rules
 
 - TypeScript strict. No `any`; no non-null `!` outside tests.
