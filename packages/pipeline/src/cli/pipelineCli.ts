@@ -13,10 +13,10 @@ export interface PipelineCliDeps {
 }
 
 const USAGE = [
-  'usage: pipeline next --releases <json> --published <json> [--ignore-slot]',
-  '       pipeline gate episodes/<id>',
-  '       pipeline ideas docs/ideas/queue.md [--count 5]',
-  '       pipeline budget <render minutes per episode>',
+  'usage: daily next --releases <json> --published <json> [--ignore-slot]',
+  '       daily gate episodes/<id>',
+  '       daily ideas docs/ideas/queue.md [--count 5]',
+  '       daily budget <render minutes per episode>',
 ].join('\n');
 
 class UsageError extends Error {}
@@ -90,9 +90,7 @@ export async function runPipelineCli(argv: string[], deps: PipelineCliDeps): Pro
       deps.err(USAGE);
       return 2;
     }
-    deps.err(
-      `pipeline ${argv[0]} failed: ${error instanceof Error ? error.message : String(error)}`,
-    );
+    deps.err(`daily ${argv[0]} failed: ${error instanceof Error ? error.message : String(error)}`);
     return 1;
   }
 }

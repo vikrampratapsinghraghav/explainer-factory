@@ -70,6 +70,6 @@ describe('runPipelineCli', () => {
       next: async () => Promise.reject(new Error('p.json not found')),
     });
     expect(await runPipelineCli(['next', '--releases', 'r', '--published', 'p'], deps)).toBe(1);
-    expect(errors[0]).toBe('pipeline next failed: p.json not found');
+    expect(errors[0]).toBe('daily next failed: p.json not found');
   });
 });
