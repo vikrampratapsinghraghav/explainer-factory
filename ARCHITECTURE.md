@@ -33,6 +33,7 @@ packages/voice     makeVoice use-case, pronunciation dictionary, TtsProvider por
   dictionary/      hi.json — word → chosen spelling, applied only when approved by ear
 packages/qa        script review (script.json vs docs/ideas/script-formula.md), sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
 packages/render    Renderer port + Remotion adapter; episode → video.mp4 (skips when unchanged)
+packages/pipeline  `pnpm daily`: next episode to post, posting slot (5 per IST day, 90 min apart), QA gate, idea queue, minutes budget
 packages/cover     StillRenderer port + Remotion still adapter; cover.json → cover.png, profile grid, Instagram brand kit
 apps/studio        Remotion: theme/ (tokens, slots, motion), kit/ (element kit), screen/ (base screen),
                    scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx,
@@ -77,6 +78,14 @@ Detect speech segments in `voice.wav`, assign each to the caption window that ho
 - Beats fire at a fraction of a phrase's spoken time, so motion follows the voice.
 - Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the slide.
 - Icons are characters: faces follow the node's state (happy, excited, asleep, worried, proud), with idle life — a gentle bob (≤ 4 px), blinking, flashing lights — computed from the frame in `kit/life.ts` so renders stay deterministic.
+
+## Data flow: cloud daily pipeline
+
+Design: `docs/superpowers/specs/2026-12-09-cloud-daily-pipeline-design.md`; owner setup: `docs/automation/setup.md`.
+
+1. A Claude routine (`docs/automation/daily-writer.md`) takes 5 ideas from `docs/ideas/queue.md`, writes the episode JSON + caption files, passes `qa script`, and merges to `main`.
+2. `make.yml` (push of `episodes/*/script.json`): qa script → voice → qa sync → render → cover, then a draft release `ep-<id>` with `video.mp4`, `cover.png`, `sync.json`, `script-review.json`, published only when all are uploaded.
+3. `post.yml` (5 crons): `daily next` picks the oldest non-draft release not in `published.json`, `daily gate` re-checks its QA JSON, the private `publisher` repo posts it (file secret store, token from secrets), `published sync` merges the new post into `published.json`, which is committed. Scheduled runs are dry runs until the repo variable `POSTING_ENABLED` is `true`.
 
 ## Cross-cutting
 
