@@ -22,8 +22,17 @@ describe('createFfmpegMaster', () => {
       '192k',
       '-ar',
       '48000',
+      '-movflags',
+      '+faststart',
       '/ep/out.mp4',
     ]);
+  });
+
+  it('puts the moov atom first, as Instagram requires (publisher refuses the file otherwise)', async () => {
+    const run = vi.fn<RunProcess>().mockResolvedValue({ code: 0, stdout: '', stderr: '' });
+    await createFfmpegMaster(run)('/ep/in.mp4', '/ep/out.mp4');
+    const args = run.mock.calls[0]![1];
+    expect(args.slice(-3)).toEqual(['-movflags', '+faststart', '/ep/out.mp4']);
   });
 
   it('reports ffmpeg errors', async () => {
