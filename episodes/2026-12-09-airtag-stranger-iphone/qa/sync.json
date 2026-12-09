@@ -1,0 +1,116 @@
+{
+  "pass": true,
+  "toleranceMs": 50,
+  "maxDriftMs": 0,
+  "phrases": [
+    {
+      "id": "p1",
+      "expectedStartMs": 150,
+      "actualStartMs": 150,
+      "expectedEndMs": 3950,
+      "actualEndMs": 3950,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p2",
+      "expectedStartMs": 4550,
+      "actualStartMs": 4550,
+      "expectedEndMs": 8210,
+      "actualEndMs": 8210,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p3",
+      "expectedStartMs": 8490,
+      "actualStartMs": 8490,
+      "expectedEndMs": 13320,
+      "actualEndMs": 13320,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p4",
+      "expectedStartMs": 13600,
+      "actualStartMs": 13600,
+      "expectedEndMs": 16910,
+      "actualEndMs": 16910,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p5",
+      "expectedStartMs": 17510,
+      "actualStartMs": 17510,
+      "expectedEndMs": 20920,
+      "actualEndMs": 20920,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p6",
+      "expectedStartMs": 21520,
+      "actualStartMs": 21520,
+      "expectedEndMs": 24740,
+      "actualEndMs": 24740,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p7",
+      "expectedStartMs": 25020,
+      "actualStartMs": 25020,
+      "expectedEndMs": 27990,
+      "actualEndMs": 27990,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p8",
+      "expectedStartMs": 28270,
+      "actualStartMs": 28270,
+      "expectedEndMs": 30750,
+      "actualEndMs": 30750,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p9",
+      "expectedStartMs": 31030,
+      "actualStartMs": 31030,
+      "expectedEndMs": 33950,
+      "actualEndMs": 33950,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p10",
+      "expectedStartMs": 34550,
+      "actualStartMs": 34550,
+      "expectedEndMs": 37390,
+      "actualEndMs": 37390,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p11",
+      "expectedStartMs": 37990,
+      "actualStartMs": 37990,
+      "expectedEndMs": 41660,
+      "actualEndMs": 41660,
+      "driftMs": 0,
+      "pass": true
+    },
+    {
+      "id": "p12",
+      "expectedStartMs": 42260,
+      "actualStartMs": 42260,
+      "expectedEndMs": 45290,
+      "actualEndMs": 45290,
+      "driftMs": 0,
+      "pass": true
+    }
+  ],
+  "errors": []
+}

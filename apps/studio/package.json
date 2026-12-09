@@ -10,6 +10,7 @@
     "studio": "remotion studio src/index.ts"
   },
   "dependencies": {
+    "@ef/audio": "workspace:*",
     "@ef/core": "workspace:*",
     "@remotion/cli": "4.0.548",
     "@remotion/google-fonts": "4.0.548",

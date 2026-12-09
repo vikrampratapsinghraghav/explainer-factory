@@ -1,0 +1,10 @@
+{
+  "title": "Your card number? Never sent",
+  "highlight": "Never sent",
+  "tag": "HOW TAP-TO-PAY WORKS",
+  "nodes": [
+    "phone",
+    "key",
+    "payment-terminal"
+  ]
+}

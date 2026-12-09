@@ -1,0 +1,78 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 45690,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Your AirTag has no GPS. A stranger's iPhone finds it.",
+      "startMs": 150,
+      "endMs": 3950
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think AirTags have GPS, like a tiny phone.",
+      "startMs": 4550,
+      "endMs": 8210
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, this 11-gram tag has no GPS, no SIM, no Wi-Fi.",
+      "startMs": 8490,
+      "endMs": 13320
+    },
+    {
+      "id": "p4",
+      "caption": "It only whispers a short Bluetooth signal to anything nearby.",
+      "startMs": 13600,
+      "endMs": 16910
+    },
+    {
+      "id": "p5",
+      "caption": "Think of strangers' phones posting you sealed notes, unnoticed.",
+      "startMs": 17510,
+      "endMs": 20920
+    },
+    {
+      "id": "p6",
+      "caption": "A passing iPhone hears the whisper and notes where it is.",
+      "startMs": 21520,
+      "endMs": 24740
+    },
+    {
+      "id": "p7",
+      "caption": "It locks that location with a key only your phone has.",
+      "startMs": 25020,
+      "endMs": 27990
+    },
+    {
+      "id": "p8",
+      "caption": "Apple's computer just passes the locked note on.",
+      "startMs": 28270,
+      "endMs": 30750
+    },
+    {
+      "id": "p9",
+      "caption": "It's built so Apple can't see where, or who found it.",
+      "startMs": 31030,
+      "endMs": 33950
+    },
+    {
+      "id": "p10",
+      "caption": "That's why your lost bag shows up on your map, far away.",
+      "startMs": 34550,
+      "endMs": 37390
+    },
+    {
+      "id": "p11",
+      "caption": "No GPS. Just strangers helping, without even knowing.",
+      "startMs": 37990,
+      "endMs": 41660
+    },
+    {
+      "id": "p12",
+      "caption": "Send this to someone who thinks AirTags have GPS.",
+      "startMs": 42260,
+      "endMs": 45290
+    }
+  ]
+}

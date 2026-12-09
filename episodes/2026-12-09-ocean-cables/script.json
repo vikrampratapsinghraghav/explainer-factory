@@ -1,0 +1,134 @@
+{
+  "episodeId": "2026-12-09-ocean-cables",
+  "title": "99% of the internet crosses the ocean floor",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your video call abroad never went to space. It went underwater.",
+          "tts": "Your video call abroad never went to space. It went underwater.",
+          "highlight": "underwater"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the internet flies through the air, by satellite.",
+          "tts": "Most people think the internet flies through the air, by satellite.",
+          "highlight": "by satellite"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, over 99% of data between continents runs along the seabed.",
+          "tts": "Actually, over ninety-nine percent of data between continents runs along the seabed.",
+          "highlight": "seabed"
+        },
+        {
+          "id": "p4",
+          "caption": "Satellites carried just 0.37% of America's international capacity, in 2013.",
+          "tts": "In 2013, satellites carried just zero point three seven percent of America's international capacity.",
+          "highlight": "0.37%"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Each cable is a garden hose, carrying light instead of water.",
+          "tts": "Each cable is like a garden hose, carrying light instead of water.",
+          "highlight": "light instead of water"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your phone is wireless only to the nearest tower.",
+          "tts": "Your phone is wireless only to the nearest tower.",
+          "highlight": "nearest tower"
+        },
+        {
+          "id": "p7",
+          "caption": "From there, your call rides glass threads thin as a hair.",
+          "tts": "From there, your call rides glass threads, thin as a hair.",
+          "highlight": "glass threads"
+        },
+        {
+          "id": "p8",
+          "caption": "Lasers flash it across the ocean floor.",
+          "tts": "Lasers flash it across the ocean floor.",
+          "highlight": "Lasers"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why ship anchors, not sharks, break most of these cables.",
+          "tts": "That's why ship anchors, not sharks, break most of these cables.",
+          "highlight": "not sharks"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Not space. A garden hose on the seabed.",
+          "tts": "Not space. A garden hose on the seabed.",
+          "highlight": "on the seabed"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks the internet comes from space.",
+          "tts": "Send this to someone who thinks the internet comes from space.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Submarine cables carry over 99% of intercontinental data traffic (TeleGeography fact-check, 2023)",
+      "url": "https://resources.telegeography.com/2023-mythbusting-part-3"
+    },
+    {
+      "claim": "Satellites were 0.37% of all US international capacity (FCC data, most recent year 2013)",
+      "url": "https://resources.telegeography.com/2023-mythbusting-part-3"
+    },
+    {
+      "claim": "A cable is typically as wide as a garden hose; lasers fire light down glass fibres roughly the diameter of a human hair; deep-sea cables lie on the ocean floor",
+      "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+    },
+    {
+      "claim": "A phone's signal is wireless only to the nearest cell tower; from there data travels over land and subsea fibre-optic cables",
+      "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+    },
+    {
+      "claim": "Fishing vessels and ships dragging anchors cause about two-thirds of cable faults; shark bites are exceedingly rare",
+      "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+    },
+    {
+      "claim": "Most cable damage is accidental, caused by fishing and anchoring",
+      "url": "https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx"
+    }
+  ]
+}

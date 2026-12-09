@@ -43,6 +43,8 @@ def main(
     parser = argparse.ArgumentParser(prog="tts_cli", description=__doc__)
     parser.add_argument("--engine", required=True, choices=ENGINES)
     parser.add_argument("--model", required=True, help="voice model path")
+    parser.add_argument("--voices", help="voices file (kokoro)")
+    parser.add_argument("--voice", help="voice name (kokoro), e.g. af_heart")
     parser.add_argument("--out-dir", required=True)
     args = parser.parse_args(argv)
 
@@ -56,7 +58,8 @@ def main(
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     try:
-        engine = engine_factory(args.engine, model=args.model)
+        options = {k: v for k, v in {"voices": args.voices, "voice": args.voice}.items() if v}
+        engine = engine_factory(args.engine, model=args.model, **options)
         for key, text in requests:
             target = out_dir / f"{key}.wav"
             partial = out_dir / f"{key}.partial"

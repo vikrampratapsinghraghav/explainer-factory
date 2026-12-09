@@ -1,0 +1,40 @@
+{
+  "episodeId": "2026-12-09-phone-listening-myth",
+  "title": "Is your phone listening to you?",
+  "language": "en",
+  "sections": [
+    { "kind": "hook", "phrases": [
+      { "id": "p1", "caption": "17,000 apps tested for secret listening. Not one turned on the mic.", "tts": "Researchers tested seventeen thousand apps for secret listening. Not one turned on the mic.", "highlight": "Not one" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p2", "caption": "Most people think your phone hears you, then shows you ads.", "tts": "Most people think your phone hears you talk, then shows you ads.", "highlight": "hears you" },
+      { "id": "p3", "caption": "Actually, the study found zero audio leaks. The mic stayed off.", "tts": "Actually, the study found zero audio leaks. The mic stayed off.", "highlight": "zero audio leaks" }
+    ]},
+    { "kind": "analogy", "phrases": [
+      { "id": "p4", "caption": "Ads don't need ears. They follow the footprints you leave.", "tts": "Ads don't need ears. They follow the footprints you leave.", "highlight": "footprints" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p5", "caption": "Every search, site and video you watch is a footprint.", "tts": "Every search, every site, every video you watch is a footprint.", "highlight": "footprint" },
+      { "id": "p6", "caption": "Ad companies collect them into a profile of you.", "tts": "Ad companies collect them into a profile of you.", "highlight": "profile" },
+      { "id": "p7", "caption": "So the ad feels like it heard you. It just guessed.", "tts": "So the ad feels like it heard you. It just guessed.", "highlight": "guessed" },
+      { "id": "p8", "caption": "One ad company claimed it could listen. It was a sales pitch.", "tts": "To be fair, one ad company claimed it could listen. It was a sales pitch.", "highlight": "sales pitch" },
+      { "id": "p9", "caption": "Google dropped them as a partner.", "tts": "Google dropped them as a partner.", "highlight": "dropped" }
+    ]},
+    { "kind": "effect", "phrases": [
+      { "id": "p10", "caption": "The study's real surprise: one app sent videos of the screen.", "tts": "The study's real surprise? One app sent videos of the screen.", "highlight": "videos of the screen" }
+    ]},
+    { "kind": "recap", "phrases": [
+      { "id": "p11", "caption": "Not your mic. Your footprints.", "tts": "Not your mic. Your footprints.", "highlight": "footprints" }
+    ]},
+    { "kind": "teaser", "phrases": [
+      { "id": "p12", "caption": "Send this to someone who thinks their phone is listening.", "tts": "Send this to someone who thinks their phone is listening.", "highlight": "Send this" }
+    ]}
+  ],
+  "sources": [
+    { "claim": "Northeastern researchers (2018) tested more than 17,000 popular Android apps; no app activated the microphone, no audio leaks", "url": "https://news.northeastern.edu/2018/07/06/is-your-smartphone-spying-on-you/" },
+    { "claim": "In the same study, one app (GoPuff) sent video of screen activity to a third-party analytics firm", "url": "https://news.northeastern.edu/2018/07/06/is-your-smartphone-spying-on-you/" },
+    { "claim": "Personalized ads use activity such as searches, YouTube and browsing data from partner sites and apps", "url": "https://support.google.com/My-Ad-Center-Help/answer/12155656" },
+    { "claim": "Meta: ads are based on interests and profile information, not the phone's microphone", "url": "https://about.fb.com/news/h/facebook-does-not-use-your-phones-microphone-for-ads-or-news-feed-stories/" },
+    { "claim": "Cox Media Group pitched 'Active Listening' ad targeting (a sales claim); Google removed CMG from its Partner Program (2024)", "url": "https://www.404media.co/heres-the-pitch-deck-for-active-listening-ad-targeting/" }
+  ]
+}

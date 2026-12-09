@@ -1,0 +1,133 @@
+{
+  "episodeId": "2026-12-07-whatsapp-message-uz",
+  "title": "WhatsApp xabari qanday yuboriladi",
+  "language": "uz",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Yuborish tugmasini bosasiz. Xabar qayerga ketadi?",
+          "tts": "Siz Yuborish tugmasini bosasiz. Xabaringiz aslida qayerga ketadi?",
+          "highlight": "Yuborish"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "WhatsAppni hech qachon uxlamaydigan pochta deb tasavvur qiling.",
+          "tts": "WhatsAppni hech qachon uxlamaydigan pochta deb tasavvur qiling.",
+          "highlight": "hech qachon uxlamaydigan"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p3",
+          "caption": "Telefoningiz WhatsApp serverlari bilan doim ulangan.",
+          "tts": "Telefoningiz WhatsApp serverlari bilan doim ulangan boʻladi.",
+          "highlight": "doim ulangan"
+        },
+        {
+          "id": "p4",
+          "caption": "Xabaringiz shu yoʻl orqali serverga yetib boradi.",
+          "tts": "Xabaringiz shu yoʻl orqali serverga yetib boradi.",
+          "highlight": "serverga"
+        },
+        {
+          "id": "p5",
+          "caption": "Yetib keldi. Bu bitta kulrang galochka.",
+          "tts": "Yetib keldi. Bu bitta kulrang galochka.",
+          "highlight": "bitta kulrang galochka"
+        },
+        {
+          "id": "p6",
+          "caption": "Server uni doʻstingizning telefoniga uzatadi.",
+          "tts": "Server uni doʻstingizning telefoniga uzatadi.",
+          "highlight": "doʻstingizning telefoniga"
+        },
+        {
+          "id": "p7",
+          "caption": "Yetkazildi. Endi ikkita kulrang galochka.",
+          "tts": "Yetkazildi. Endi ikkita kulrang galochka.",
+          "highlight": "ikkita kulrang galochka"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Doʻstingiz oflaynmi? Server xabarni 30 kungacha saqlaydi.",
+          "tts": "Doʻstingiz oflaynmi? Server xabarni oʻttiz kungacha saqlaydi.",
+          "highlight": "30 kungacha saqlaydi"
+        },
+        {
+          "id": "p9",
+          "caption": "U onlayn boʻlganda, xabar yetkaziladi va serverdan oʻchiriladi.",
+          "tts": "U onlayn boʻlganda, xabar yetkaziladi va serverdan oʻchiriladi.",
+          "highlight": "serverdan oʻchiriladi"
+        },
+        {
+          "id": "p10",
+          "caption": "U chatni ochadi va galochkalar koʻk rangga kiradi.",
+          "tts": "U chatni ochadi va galochkalar koʻk rangga kiradi.",
+          "highlight": "koʻk rangga kiradi"
+        },
+        {
+          "id": "p11",
+          "caption": "Xabar boshidan oxirigacha shifrlangan. Hatto WhatsApp ham uni oʻqiy olmaydi.",
+          "tts": "Xabar boshidan oxirigacha shifrlangan. Hatto WhatsApp ham uni oʻqiy olmaydi.",
+          "highlight": "oʻqiy olmaydi"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Ulanish. Server. Doʻst. Galochkalar. Shifr.",
+          "tts": "Demak: doimiy ulanish, server, doʻstingiz, galochkalar va shifr.",
+          "highlight": "Shifr."
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p13",
+          "caption": "Keyingi videoda: bitta xabar butun guruhga qanday yetadi.",
+          "tts": "Keyingi videoda: bitta xabar butun guruhga qanday yetib boradi.",
+          "highlight": "butun guruhga"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Phones keep open connections to WhatsApp servers (millions per server)",
+      "url": "https://blog.whatsapp.com/1-million-is-so-2011"
+    },
+    {
+      "claim": "Tick meanings: one grey = sent, two grey = delivered, two blue = read",
+      "url": "https://faq.whatsapp.com/665923838265756"
+    },
+    {
+      "claim": "Undelivered messages are kept encrypted for up to 30 days; delivered messages are deleted from servers",
+      "url": "https://www.whatsapp.com/legal/privacy-policy-eea"
+    },
+    {
+      "claim": "End-to-end encryption: WhatsApp can't see message content",
+      "url": "https://faq.whatsapp.com/791574747982248"
+    }
+  ]
+}

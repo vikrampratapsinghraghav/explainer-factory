@@ -1,0 +1,596 @@
+{
+  "episodeId": "2026-12-08-whatsapp-cant-read",
+  "tag": "HOW WHATSAPP WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It can't read one",
+        "highlight": "can't read one"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "100 billion messages a day"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Every chat, forever?",
+        "highlight": "forever?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp's computers",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "All your chats?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "ldb",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "ldb",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "locked",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Locked on your phone",
+        "highlight": "Locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp's computer",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend · has the key",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "bubble",
+            "node": "you",
+            "text": "on my way"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.0,
+            "do": "show",
+            "node": "friend"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "friend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "post",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A post office for locked boxes",
+        "highlight": "locked boxes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Post office · locked boxes",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "A line that never closes",
+        "highlight": "never closes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp's computer",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.0,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.45,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.92,
+            "do": "bubble",
+            "node": "friend",
+            "text": "on my way",
+            "mine": false
+          },
+          {
+            "phrase": "p6",
+            "at": 0.92,
+            "do": "ticks",
+            "node": "you",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "offline",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Friend offline?",
+        "highlight": "offline?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp's computer",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "offline"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.15,
+            "do": "bubble",
+            "node": "you",
+            "text": "you up?"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.55,
+            "do": "ticks",
+            "node": "you",
+            "count": 1
+          },
+          {
+            "phrase": "p7",
+            "at": 0.55,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "wait",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deleted",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Delivered = deleted",
+        "highlight": "deleted"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp's computer",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.62,
+            "do": "bubble",
+            "node": "friend",
+            "text": "you up?",
+            "mine": false
+          },
+          {
+            "phrase": "p8",
+            "at": 0.62,
+            "do": "ticks",
+            "node": "you",
+            "count": 2
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "backup",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Your backup lives elsewhere",
+        "highlight": "elsewhere"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp · no copy",
+            "at": "top"
+          },
+          {
+            "id": "cloud",
+            "kind": "internet",
+            "label": "Google Drive / iCloud",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "you",
+            "to": "cloud",
+            "style": "request",
+            "label": "backup"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Read by no one",
+        "highlight": "no one"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Locked on your phone",
+            "kind": "lock"
+          },
+          {
+            "text": "A post office for locked boxes",
+            "kind": "server"
+          },
+          {
+            "text": "Waits up to 30 days"
+          },
+          {
+            "text": "Delivered = deleted"
+          },
+          {
+            "text": "Backups: Drive / iCloud",
+            "kind": "internet"
+          }
+        ]
+      }
+    }
+  ]
+}

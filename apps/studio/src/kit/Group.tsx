@@ -1,6 +1,6 @@
 import { useCurrentFrame } from 'remotion';
 import type { NodeFrame } from '../logic/diagramState';
-import { fontFamily } from '../theme/fonts';
+import { monoFont } from '../theme/fonts';
 import { nodeBox, tokens } from '../theme/tokens';
 import { nodePosition } from './position';
 
@@ -28,21 +28,21 @@ export function Group({
   return (
     <div style={{ position: 'absolute', left, top, width: right - left, height: bottom - top }}>
       <div
-        style={{ position: 'absolute', inset: 0, borderRadius: 48, border: `6px dashed ${c.ink}` }}
+        style={{ position: 'absolute', inset: 0, borderRadius: 32, border: `3px dashed ${c.edge}` }}
       />
       <div
         style={{
           position: 'absolute',
           top: -28,
           left: 36,
-          background: c.ink,
-          color: c.white,
-          borderRadius: tokens.radius.pill,
-          padding: '8px 26px',
-          fontFamily,
-          fontWeight: 900,
-          fontSize: 30,
-          letterSpacing: 3,
+          background: c.edge,
+          color: c.text,
+          borderRadius: tokens.radius.chip,
+          padding: '8px 22px',
+          fontFamily: monoFont,
+          fontWeight: 600,
+          fontSize: 26,
+          letterSpacing: 2,
         }}
       >
         {label}

@@ -1,0 +1,511 @@
+{
+  "episodeId": "2026-12-07-whatsapp-message-uz",
+  "tag": "WHATSAPP QANDAY ISHLAYDI",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Xabaringiz qayerga ketadi?",
+        "highlight": "qayerga"
+      },
+      "props": {
+        "visual": "chat-send",
+        "messages": [
+          {
+            "from": "them",
+            "text": "kechki ovqat 8 da?"
+          },
+          {
+            "from": "me",
+            "text": "yoʻldaman 👋"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "Hech qachon uxlamaydigan pochta",
+        "highlight": "uxlamaydigan"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Siz",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp serveri",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deliver",
+      "type": "diagram",
+      "phraseIds": [
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Sizdan doʻstingizga",
+        "highlight": "doʻstingizga"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Siz",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp serveri",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Doʻst",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.0,
+            "do": "bubble",
+            "node": "you",
+            "text": "yoʻldaman"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "ticks",
+            "node": "you",
+            "count": 1
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "bubble",
+            "node": "friend",
+            "text": "yoʻldaman",
+            "mine": false
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "ticks",
+            "node": "you",
+            "count": 2
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "state",
+            "node": "friend",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "offline",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Doʻstingiz oflaynmi?",
+        "highlight": "oflaynmi?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Siz",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp serveri",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Doʻst",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "offline"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "you",
+            "text": "uxlamadingmi?"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "ticks",
+            "node": "you",
+            "count": 1
+          },
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "wait",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "online",
+      "type": "diagram",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Onlayn: yetkazildi",
+        "highlight": "yetkazildi"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Siz",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp serveri",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Doʻst",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "bubble",
+            "node": "friend",
+            "text": "uxlamadingmi?",
+            "mine": false
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "ticks",
+            "node": "you",
+            "count": 2
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "friend"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.55,
+            "do": "ticks",
+            "node": "you",
+            "count": 2,
+            "blue": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "locked",
+      "type": "diagram",
+      "phraseIds": [
+        "p11"
+      ],
+      "title": {
+        "text": "Boshidan oxirigacha shifr",
+        "highlight": "shifr"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Siz",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp serveri",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Doʻst",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p11",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.05,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.45,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.5,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.95,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p12",
+        "p13"
+      ],
+      "title": {
+        "text": "Butun yoʻl",
+        "highlight": "yoʻl"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Doimiy ulanish",
+            "kind": "phone"
+          },
+          {
+            "text": "Server: bitta galochka",
+            "kind": "server"
+          },
+          {
+            "text": "Doʻst: ikkita galochka",
+            "kind": "phone"
+          },
+          {
+            "text": "Oʻqildi: koʻk galochkalar"
+          },
+          {
+            "text": "Boshidan oxirigacha shifr",
+            "kind": "lock"
+          }
+        ],
+        "next": "Guruh chatlari"
+      }
+    }
+  ]
+}

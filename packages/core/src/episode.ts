@@ -21,6 +21,9 @@ export const EPISODE_FILES = {
   storyboard: 'storyboard.json',
   video: 'video.mp4',
   render: 'render.json',
+  cover: 'cover.json',
+  coverImage: 'cover.png',
+  coverRender: 'cover-render.json',
   voiceClipsDir: 'voice/clips',
   qaDir: 'qa',
 } as const;

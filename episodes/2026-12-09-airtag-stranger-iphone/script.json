@@ -1,0 +1,40 @@
+{
+  "episodeId": "2026-12-09-airtag-stranger-iphone",
+  "title": "A stranger's iPhone finds your AirTag",
+  "language": "en",
+  "sections": [
+    { "kind": "hook", "phrases": [
+      { "id": "p1", "caption": "Your AirTag has no GPS. A stranger's iPhone finds it.", "tts": "Your AirTag has no GPS. A stranger's iPhone finds it.", "highlight": "stranger's iPhone" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p2", "caption": "Most people think AirTags have GPS, like a tiny phone.", "tts": "Most people think AirTags have GPS, like a tiny phone.", "highlight": "GPS" },
+      { "id": "p3", "caption": "Actually, this 11-gram tag has no GPS, no SIM, no Wi-Fi.", "tts": "Actually, this eleven gram tag has no GPS, no SIM, no Wi-Fi.", "highlight": "no Wi-Fi" },
+      { "id": "p4", "caption": "It only whispers a short Bluetooth signal to anything nearby.", "tts": "It only whispers a short Bluetooth signal to anything nearby.", "highlight": "whispers" }
+    ]},
+    { "kind": "analogy", "phrases": [
+      { "id": "p5", "caption": "Think of strangers' phones posting you sealed notes, unnoticed.", "tts": "Think of strangers' phones posting you sealed notes, unnoticed.", "highlight": "sealed notes" }
+    ]},
+    { "kind": "rule", "phrases": [
+      { "id": "p6", "caption": "A passing iPhone hears the whisper and notes where it is.", "tts": "A passing iPhone hears the whisper, and notes where it is.", "highlight": "hears the whisper" },
+      { "id": "p7", "caption": "It locks that location with a key only your phone has.", "tts": "It locks that location with a key only your phone has.", "highlight": "only your phone" },
+      { "id": "p8", "caption": "Apple's computer just passes the locked note on.", "tts": "Apple's computer just passes the locked note on.", "highlight": "passes" },
+      { "id": "p9", "caption": "It's built so Apple can't see where, or who found it.", "tts": "It's built so Apple can't see where it is, or who found it.", "highlight": "who found it" }
+    ]},
+    { "kind": "effect", "phrases": [
+      { "id": "p10", "caption": "That's why your lost bag shows up on your map, far away.", "tts": "That's why your lost bag shows up on your map, far away.", "highlight": "on your map" }
+    ]},
+    { "kind": "recap", "phrases": [
+      { "id": "p11", "caption": "No GPS. Just strangers helping, without even knowing.", "tts": "No GPS. Just strangers helping, without even knowing.", "highlight": "without even knowing" }
+    ]},
+    { "kind": "teaser", "phrases": [
+      { "id": "p12", "caption": "Send this to someone who thinks AirTags have GPS.", "tts": "Send this to someone who thinks AirTags have GPS.", "highlight": "Send this" }
+    ]}
+  ],
+  "sources": [
+    { "claim": "AirTag weighs 11 grams; its connectivity is Bluetooth, Ultra Wideband and NFC only (no GPS, cellular/SIM or Wi-Fi)", "url": "https://support.apple.com/en-us/111847" },
+    { "claim": "A missing device sends short-range Bluetooth signals; nearby Apple devices (iPhone, iPad, Mac) detect them and relay its location to iCloud", "url": "https://support.apple.com/guide/security/find-my-security-sec6cbc80fd0/web" },
+    { "claim": "Finder devices encrypt their location to the missing device's public key; the private key is never sent to Apple, so only the owner's devices can decrypt it", "url": "https://support.apple.com/guide/security/find-my-security-sec6cbc80fd0/web" },
+    { "claim": "Apple doesn't know who the finder is or whose device was found; the owner sees no indication of who found it", "url": "https://support.apple.com/guide/security/find-my-security-sec6cbc80fd0/web" },
+    { "claim": "Independent analysis found the design meets its privacy goals but had two flaws, which Apple partially fixed (so: designed for privacy, not perfect)", "url": "https://petsymposium.org/popets/2021/popets-2021-0045.php" }
+  ]
+}

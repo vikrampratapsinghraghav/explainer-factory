@@ -3,131 +3,506 @@
   "tag": "HOW WHATSAPP WORKS",
   "scenes": [
     {
-      "id": "hook", "type": "hook", "phraseIds": ["p1"],
-      "title": { "text": "Where does your message go?", "highlight": "go?" },
-      "props": { "visual": "chat-send", "messages": [ { "from": "them", "text": "dinner at 8?" }, { "from": "me", "text": "on my way 👋" } ] }
-    },
-    {
-      "id": "line", "type": "diagram", "phraseIds": ["p2", "p3"],
-      "title": { "text": "A post office that never sleeps", "highlight": "never sleeps" },
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Where does your message go?",
+        "highlight": "go?"
+      },
       "props": {
-        "nodes": [
-          { "id": "you", "kind": "phone", "label": "You", "at": "bottom-left" },
-          { "id": "srv", "kind": "server", "label": "WhatsApp server", "at": "top" }
-        ],
-        "links": [ { "id": "l1", "from": "you", "to": "srv", "style": "live" } ],
-        "beats": [
-          { "phrase": "p2", "at": 0.3, "do": "highlight", "node": "srv" },
-          { "phrase": "p3", "at": 0.1, "do": "draw", "link": "l1" },
-          { "phrase": "p3", "at": 0.1, "do": "state", "node": "srv", "state": "normal" }
+        "visual": "chat-send",
+        "messages": [
+          {
+            "from": "them",
+            "text": "dinner at 8?"
+          },
+          {
+            "from": "me",
+            "text": "on my way 👋"
+          }
         ]
       }
     },
     {
-      "id": "deliver", "type": "diagram", "phraseIds": ["p4", "p5", "p6", "p7"],
-      "title": { "text": "From you to your friend", "highlight": "friend" },
+      "id": "line",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "A post office that never sleeps",
+        "highlight": "never sleeps"
+      },
       "props": {
         "nodes": [
-          { "id": "you", "kind": "phone", "label": "You", "at": "bottom-left" },
-          { "id": "srv", "kind": "server", "label": "WhatsApp server", "at": "top" },
-          { "id": "friend", "kind": "phone", "label": "Friend", "at": "bottom-right" }
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp server",
+            "at": "top"
+          }
         ],
         "links": [
-          { "id": "l1", "from": "you", "to": "srv", "style": "live" },
-          { "id": "l2", "from": "srv", "to": "friend", "style": "live" }
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
         ],
         "beats": [
-          { "phrase": "p4", "at": 0.0, "do": "bubble", "node": "you", "text": "on my way" },
-          { "phrase": "p4", "at": 0.15, "do": "send", "link": "l1", "packet": "message" },
-          { "phrase": "p4", "at": 0.15, "do": "highlight", "node": "srv" },
-          { "phrase": "p5", "at": 0.3, "do": "ticks", "node": "you", "count": 1 },
-          { "phrase": "p6", "at": 0.1, "do": "send", "link": "l2", "packet": "message" },
-          { "phrase": "p6", "at": 0.1, "do": "state", "node": "srv", "state": "normal" },
-          { "phrase": "p6", "at": 0.7, "do": "bubble", "node": "friend", "text": "on my way", "mine": false },
-          { "phrase": "p7", "at": 0.25, "do": "ticks", "node": "you", "count": 2 },
-          { "phrase": "p7", "at": 0.25, "do": "state", "node": "friend", "state": "done" }
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          }
         ]
       }
     },
     {
-      "id": "offline", "type": "diagram", "phraseIds": ["p8"],
-      "title": { "text": "Friend offline?", "highlight": "offline?" },
+      "id": "deliver",
+      "type": "diagram",
+      "phraseIds": [
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "From you to your friend",
+        "highlight": "friend"
+      },
       "props": {
         "nodes": [
-          { "id": "you", "kind": "phone", "label": "You", "at": "bottom-left" },
-          { "id": "srv", "kind": "server", "label": "WhatsApp server", "at": "top" },
-          { "id": "friend", "kind": "phone", "label": "Friend", "at": "bottom-right" }
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp server",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
         ],
         "links": [
-          { "id": "l1", "from": "you", "to": "srv", "style": "live" },
-          { "id": "l2", "from": "srv", "to": "friend", "style": "inactive" }
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
         ],
         "beats": [
-          { "phrase": "p8", "at": 0.0, "do": "state", "node": "friend", "state": "offline" },
-          { "phrase": "p8", "at": 0.05, "do": "bubble", "node": "you", "text": "you up?" },
-          { "phrase": "p8", "at": 0.05, "do": "ticks", "node": "you", "count": 1 },
-          { "phrase": "p8", "at": 0.1, "do": "send", "link": "l1", "packet": "message" },
-          { "phrase": "p8", "at": 0.45, "do": "highlight", "node": "srv" },
-          { "phrase": "p8", "at": 0.5, "do": "wait", "node": "srv" }
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "bubble",
+            "node": "you",
+            "text": "on my way"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "ticks",
+            "node": "you",
+            "count": 1
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "bubble",
+            "node": "friend",
+            "text": "on my way",
+            "mine": false
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "ticks",
+            "node": "you",
+            "count": 2
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "state",
+            "node": "friend",
+            "state": "done"
+          }
         ]
       }
     },
     {
-      "id": "online", "type": "diagram", "phraseIds": ["p9", "p10"],
-      "title": { "text": "Back online: delivered", "highlight": "delivered" },
+      "id": "offline",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Friend offline?",
+        "highlight": "offline?"
+      },
       "props": {
         "nodes": [
-          { "id": "you", "kind": "phone", "label": "You", "at": "bottom-left" },
-          { "id": "srv", "kind": "server", "label": "WhatsApp server", "at": "top" },
-          { "id": "friend", "kind": "phone", "label": "Friend", "at": "bottom-right" }
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp server",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
         ],
         "links": [
-          { "id": "l1", "from": "you", "to": "srv", "style": "live" },
-          { "id": "l2", "from": "srv", "to": "friend", "style": "live" }
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "inactive"
+          }
         ],
         "beats": [
-          { "phrase": "p9", "at": 0.0, "do": "state", "node": "friend", "state": "normal" },
-          { "phrase": "p9", "at": 0.1, "do": "send", "link": "l2", "packet": "message" },
-          { "phrase": "p9", "at": 0.6, "do": "bubble", "node": "friend", "text": "you up?", "mine": false },
-          { "phrase": "p9", "at": 0.6, "do": "ticks", "node": "you", "count": 2 },
-          { "phrase": "p9", "at": 0.7, "do": "state", "node": "srv", "state": "normal" },
-          { "phrase": "p10", "at": 0.1, "do": "highlight", "node": "friend" },
-          { "phrase": "p10", "at": 0.55, "do": "ticks", "node": "you", "count": 2, "blue": true }
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "offline"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "you up?"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.45,
+            "do": "ticks",
+            "node": "you",
+            "count": 1
+          },
+          {
+            "phrase": "p8",
+            "at": 0.25,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "wait",
+            "node": "srv"
+          }
         ]
       }
     },
     {
-      "id": "locked", "type": "diagram", "phraseIds": ["p11"],
-      "title": { "text": "Locked end to end", "highlight": "Locked" },
+      "id": "online",
+      "type": "diagram",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Back online: delivered",
+        "highlight": "delivered"
+      },
       "props": {
         "nodes": [
-          { "id": "you", "kind": "phone", "label": "You", "at": "bottom-left" },
-          { "id": "srv", "kind": "server", "label": "WhatsApp server", "at": "top" },
-          { "id": "friend", "kind": "phone", "label": "Friend", "at": "bottom-right" }
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp server",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
         ],
         "links": [
-          { "id": "l1", "from": "you", "to": "srv", "style": "live" },
-          { "id": "l2", "from": "srv", "to": "friend", "style": "live" }
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
         ],
         "beats": [
-          { "phrase": "p11", "at": 0.0, "do": "state", "node": "friend", "state": "normal" },
-          { "phrase": "p11", "at": 0.05, "do": "send", "link": "l1", "packet": "encrypted" },
-          { "phrase": "p11", "at": 0.45, "do": "send", "link": "l2", "packet": "encrypted" },
-          { "phrase": "p11", "at": 0.5, "do": "state", "node": "srv", "state": "error" },
-          { "phrase": "p11", "at": 0.95, "do": "state", "node": "srv", "state": "normal" }
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.72,
+            "do": "bubble",
+            "node": "friend",
+            "text": "you up?",
+            "mine": false
+          },
+          {
+            "phrase": "p9",
+            "at": 0.72,
+            "do": "ticks",
+            "node": "you",
+            "count": 2
+          },
+          {
+            "phrase": "p9",
+            "at": 0.76,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "friend"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.55,
+            "do": "ticks",
+            "node": "you",
+            "count": 2,
+            "blue": true
+          }
         ]
       }
     },
     {
-      "id": "recap", "type": "recap", "phraseIds": ["p12", "p13"],
-      "title": { "text": "The whole trip", "highlight": "trip" },
+      "id": "locked",
+      "type": "diagram",
+      "phraseIds": [
+        "p11"
+      ],
+      "title": {
+        "text": "Locked end to end",
+        "highlight": "Locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "WhatsApp server",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p11",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.05,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.45,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.5,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.95,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p12",
+        "p13"
+      ],
+      "title": {
+        "text": "The whole trip",
+        "highlight": "trip"
+      },
       "props": {
         "items": [
-          { "text": "An open line", "kind": "phone" },
-          { "text": "Server: one grey tick", "kind": "server" },
-          { "text": "Friend: two grey ticks", "kind": "phone" },
-          { "text": "Read: blue ticks" },
-          { "text": "Locked end to end", "kind": "lock" }
+          {
+            "text": "An open line",
+            "kind": "phone"
+          },
+          {
+            "text": "Server: one grey tick",
+            "kind": "server"
+          },
+          {
+            "text": "Friend: two grey ticks",
+            "kind": "phone"
+          },
+          {
+            "text": "Read: blue ticks"
+          },
+          {
+            "text": "Locked end to end",
+            "kind": "lock"
+          }
         ],
         "next": "Group chats"
       }

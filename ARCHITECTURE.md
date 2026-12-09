@@ -8,7 +8,7 @@ A chain of small, swappable steps. Each step reads files from `episodes/<id>/`, 
 topic → script.json → voice (voice.wav, timing.json, mouth.json) → storyboard.json → video.mp4 → qa → review → publish
 ```
 
-Built: `core`, `audio`, `voice`, `qa` (sync check, contact sheet), `apps/studio` (Remotion, Clean Paper theme), `render`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
+Built: `core`, `audio`, `voice`, `qa` (script review, sync check, contact sheet), `apps/studio` (Remotion, Circuit theme), `render`, `cover`. Later phases add `topics`, `script`, `storyboard` (automatic), `review`, `publish`, `analytics`, `pipelines/daily.ts`.
 
 ## Layers and dependency rule (inside each package)
 
@@ -31,10 +31,12 @@ packages/audio     AudioClip, WAV codec, RMS windows, speech segments, trim, con
 packages/voice     makeVoice use-case, pronunciation dictionary, TtsProvider port, piper adapter
   python/tts_cli   batch TTS CLI (JSON lines on stdin → <key>.wav), engines/ (piper)
   dictionary/      hi.json — word → chosen spelling, applied only when approved by ear
-packages/qa        sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
+packages/qa        script review (script.json vs docs/ideas/script-formula.md), sync check (caption vs detected speech, ≤ 50 ms), contact sheet (frame every 2 s)
 packages/render    Renderer port + Remotion adapter; episode → video.mp4 (skips when unchanged)
+packages/cover     StillRenderer port + Remotion still adapter; cover.json → cover.png, profile grid, Instagram brand kit
 apps/studio        Remotion: theme/ (tokens, slots, motion), kit/ (element kit), screen/ (base screen),
-                   scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx
+                   scenes/ (hook, diagram, recap), logic/ (timeline, diagram state — pure, tested), Episode.tsx,
+                   cover/ (Cover, CoverGrid, cover layout), brand/ (avatar, highlight covers, profile preview)
 episodes/<id>/     script.json, storyboard.json, voice.wav, timing.json, mouth.json, video.mp4, render.json, qa/
 models/            downloaded TTS voices (git-ignored)
 ```
@@ -47,6 +49,10 @@ models/            downloaded TTS voices (git-ignored)
 4. Trim silence from each clip, join with fixed gaps (lead 150 ms, gap 400 ms, tail 400 ms).
 5. Write `voice.wav`, `timing.json` (exact phrase start/end from sample offsets) and `mouth.json` (loudness per video frame).
 
+## Data flow: `qa script`
+
+Read `script.json` (+ `storyboard.json` if present), run pure checks from the script formula (lengths, section order, numbers vs sources, highlights, banned phrases, jargon, storyboard crowding), write `qa/script-review.json`, exit 1 on any fail. English word lists skip other languages. CI runs it on every episode via `scripts/qa-scripts.sh`; a failure blocks only scripts changed in that PR or push. Judgment checks (surprise, myth↔fact, claim strength) live in the `review-script` skill in `.claude/skills/`.
+
 ## Data flow: `qa sync`
 
 Detect speech segments in `voice.wav`, assign each to the caption window that holds its midpoint, and fail any phrase whose detected start or end is more than 50 ms from `timing.json`.
@@ -57,12 +63,20 @@ Detect speech segments in `voice.wav`, assign each to the caption window that ho
 2. Hash inputs + studio source; skip if `render.json` matches and `video.mp4` exists.
 3. Bundle `apps/studio` with the episode folder as public dir (so `voice.wav` is a static file), render `Episode` (H.264 + AAC) to a partial file, then rename.
 
+## Data flow: `cover`
+
+1. Validate `cover.json` (`CoverSchema`: 3–6 word title, highlight inside the title, 1–3 kit icons).
+2. Hash `cover.json` + studio source; skip if `cover-render.json` matches and `cover.png` exists.
+3. Bundle `apps/studio` once per run, render frame 0 of `Cover` to a partial PNG, then rename.
+4. `cover grid` / `cover brand` read every `episodes/*/cover.json` (newest first) and render `CoverGrid` / `ProfilePreview`, `BrandAvatar`, `HighlightCover` the same way. Cover layout (title fit, crop-safe zones, icon scale) is pure and tested in `apps/studio/src/cover/coverLayout.ts`.
+
 ## Studio rules
 
 - Colours, sizes, zones and the slot grid live only in `apps/studio/src/theme/` (lint fails on raw hex elsewhere).
 - Storyboards name slots (`top`, `bottom-left`, …), never pixels.
 - Beats fire at a fraction of a phrase's spoken time, so motion follows the voice.
-- Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the paper slide.
+- Diagram → diagram scenes cut (carried nodes keep their place and state); other scene changes use the slide.
+- Icons are characters: faces follow the node's state (happy, excited, asleep, worried, proud), with idle life — a gentle bob (≤ 4 px), blinking, flashing lights — computed from the frame in `kit/life.ts` so renders stay deterministic.
 
 ## Cross-cutting
 

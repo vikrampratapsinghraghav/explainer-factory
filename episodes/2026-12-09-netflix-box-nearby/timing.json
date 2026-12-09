@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 43910,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Where does your Netflix movie come from? Not America.",
+      "startMs": 150,
+      "endMs": 2810
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think it streams from one giant Netflix computer overseas.",
+      "startMs": 3410,
+      "endMs": 7920
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, over 1,000 internet providers keep a Netflix box nearby.",
+      "startMs": 8200,
+      "endMs": 12830
+    },
+    {
+      "id": "p4",
+      "caption": "Netflix gives them free. Your movie usually streams from one near you.",
+      "startMs": 13110,
+      "endMs": 17660
+    },
+    {
+      "id": "p5",
+      "caption": "Think of it as a corner shop, stocked from the warehouse.",
+      "startMs": 18260,
+      "endMs": 21210
+    },
+    {
+      "id": "p6",
+      "caption": "At night, when the internet is quiet, Netflix fills the box.",
+      "startMs": 21810,
+      "endMs": 25020
+    },
+    {
+      "id": "p7",
+      "caption": "It picks the shows people near you are likely to watch.",
+      "startMs": 25300,
+      "endMs": 28250
+    },
+    {
+      "id": "p8",
+      "caption": "You press play, and it travels a short way, not overseas.",
+      "startMs": 28530,
+      "endMs": 31900
+    },
+    {
+      "id": "p9",
+      "caption": "That's why a giant new show barely adds traffic to the internet.",
+      "startMs": 32500,
+      "endMs": 36620
+    },
+    {
+      "id": "p10",
+      "caption": "Not from America. From a box near you.",
+      "startMs": 37220,
+      "endMs": 39470
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks Netflix streams from America.",
+      "startMs": 40070,
+      "endMs": 43510
+    }
+  ]
+}

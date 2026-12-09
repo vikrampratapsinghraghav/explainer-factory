@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createPiperProvider } from './piperProvider';
+import { createPythonTtsProvider } from './pythonTtsProvider';
 import type { RunProcess } from '@ef/core/node';
 
 const options = (run: RunProcess) => ({
+  engine: 'piper' as const,
   pythonBin: '/venv/bin/python',
   modelPath: '/models/hi_IN-pratham-medium.onnx',
   cliDir: '/repo/packages/voice/python',
@@ -12,12 +13,12 @@ const options = (run: RunProcess) => ({
 
 describe('createPiperProvider', () => {
   it('names the voice after the model file and its version', () => {
-    expect(createPiperProvider(options(vi.fn())).voiceId).toBe('hi_IN-pratham-medium@v1');
+    expect(createPythonTtsProvider(options(vi.fn())).voiceId).toBe('hi_IN-pratham-medium@v1');
   });
 
   it('sends all phrases as JSON lines to one tts_cli call', async () => {
     const run = vi.fn<RunProcess>().mockResolvedValue({ code: 0, stdout: '', stderr: '' });
-    await createPiperProvider(options(run)).synthesize(
+    await createPythonTtsProvider(options(run)).synthesize(
       [
         { key: 'aa', text: 'एक' },
         { key: 'bb', text: 'दो' },
@@ -46,7 +47,7 @@ describe('createPiperProvider', () => {
 
   it('skips the process when there is nothing to synthesize', async () => {
     const run = vi.fn<RunProcess>();
-    await createPiperProvider(options(run)).synthesize([], '/out');
+    await createPythonTtsProvider(options(run)).synthesize([], '/out');
     expect(run).not.toHaveBeenCalled();
   });
 
@@ -55,7 +56,35 @@ describe('createPiperProvider', () => {
       .fn<RunProcess>()
       .mockResolvedValue({ code: 2, stdout: '', stderr: 'model not found\n' });
     await expect(
-      createPiperProvider(options(run)).synthesize([{ key: 'aa', text: 'x' }], '/o'),
+      createPythonTtsProvider(options(run)).synthesize([{ key: 'aa', text: 'x' }], '/o'),
     ).rejects.toThrow('piper failed (exit 2): model not found');
+  });
+
+  it('runs Kokoro with its voices file and voice, and names the voice after it', async () => {
+    const run = vi.fn<RunProcess>().mockResolvedValue({ code: 0, stdout: '', stderr: '' });
+    const kokoro = createPythonTtsProvider({
+      ...options(run),
+      engine: 'kokoro',
+      modelPath: '/models/kokoro-v1.0.onnx',
+      voicesPath: '/models/voices-v1.0.bin',
+      voice: 'af_heart',
+    });
+    expect(kokoro.id).toBe('kokoro');
+    expect(kokoro.voiceId).toBe('af_heart@v1');
+    await kokoro.synthesize([{ key: 'aa', text: 'hi' }], '/out');
+    expect(run.mock.calls[0]![1]).toEqual([
+      '-m',
+      'tts_cli',
+      '--engine',
+      'kokoro',
+      '--model',
+      '/models/kokoro-v1.0.onnx',
+      '--voices',
+      '/models/voices-v1.0.bin',
+      '--voice',
+      'af_heart',
+      '--out-dir',
+      '/out',
+    ]);
   });
 });

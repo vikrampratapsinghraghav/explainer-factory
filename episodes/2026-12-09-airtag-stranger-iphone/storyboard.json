@@ -1,0 +1,643 @@
+{
+  "episodeId": "2026-12-09-airtag-stranger-iphone",
+  "tag": "HOW AIRTAGS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A stranger's iPhone finds it",
+        "highlight": "stranger's iPhone"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "tag",
+        "label": "No GPS inside"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A tiny GPS tracker?",
+        "highlight": "GPS tracker?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Your AirTag",
+            "at": "bottom-left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "GPS satellite?",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "Internet?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lsat",
+            "from": "sat",
+            "to": "tag",
+            "style": "request"
+          },
+          {
+            "id": "lnet",
+            "from": "tag",
+            "to": "net",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.25,
+            "do": "draw",
+            "link": "lsat"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "lsat",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "draw",
+            "link": "lnet"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.65,
+            "do": "send",
+            "link": "lnet",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fact",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "11 grams. No GPS.",
+        "highlight": "No GPS."
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Your AirTag \u00b7 11 g",
+            "at": "bottom-left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "No GPS",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "No SIM, no Wi-Fi",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lsat",
+            "from": "sat",
+            "to": "tag",
+            "style": "broken"
+          },
+          {
+            "id": "lnet",
+            "from": "tag",
+            "to": "net",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "tag"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "state",
+            "node": "sat",
+            "state": "error"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.75,
+            "do": "state",
+            "node": "net",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "whisper",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "It only whispers",
+        "highlight": "whispers"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Your AirTag",
+            "at": "bottom-left"
+          },
+          {
+            "id": "stranger",
+            "kind": "phone",
+            "label": "Anyone nearby",
+            "at": "top-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "lbt",
+            "from": "tag",
+            "to": "stranger",
+            "style": "live",
+            "label": "Bluetooth"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.0,
+            "do": "state",
+            "node": "tag",
+            "state": "active"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.55,
+            "do": "show",
+            "node": "stranger"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.65,
+            "do": "draw",
+            "link": "lbt"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.75,
+            "do": "send",
+            "link": "lbt",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notes",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Sealed notes, posted to you",
+        "highlight": "Sealed notes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Your AirTag",
+            "at": "bottom-left"
+          },
+          {
+            "id": "stranger",
+            "kind": "phone",
+            "label": "Stranger's iPhone",
+            "at": "top-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lbt",
+            "from": "tag",
+            "to": "stranger",
+            "style": "live"
+          },
+          {
+            "id": "lnote",
+            "from": "stranger",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.0,
+            "do": "state",
+            "node": "tag",
+            "state": "normal"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "stranger"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.35,
+            "do": "show",
+            "node": "you"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "draw",
+            "link": "lnote"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "lnote",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relay",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Heard, then locked",
+        "highlight": "locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Your AirTag",
+            "at": "bottom-left"
+          },
+          {
+            "id": "stranger",
+            "kind": "phone",
+            "label": "Stranger's iPhone",
+            "at": "top-left"
+          },
+          {
+            "id": "apple",
+            "kind": "server",
+            "label": "Apple's computer",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You \u00b7 the only key",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lbt",
+            "from": "tag",
+            "to": "stranger",
+            "style": "live"
+          },
+          {
+            "id": "lup",
+            "from": "stranger",
+            "to": "apple",
+            "style": "request"
+          },
+          {
+            "id": "ldown",
+            "from": "apple",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.0,
+            "do": "state",
+            "node": "stranger",
+            "state": "normal"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "lbt",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "stranger"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.55,
+            "do": "bubble",
+            "node": "stranger",
+            "text": "seen it here"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.0,
+            "do": "state",
+            "node": "stranger",
+            "state": "normal"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "lup"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "lup",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unopened",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Apple can't open it",
+        "highlight": "can't open it"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Your AirTag",
+            "at": "bottom-left"
+          },
+          {
+            "id": "stranger",
+            "kind": "phone",
+            "label": "Finder \u00b7 unknown",
+            "at": "top-left"
+          },
+          {
+            "id": "apple",
+            "kind": "server",
+            "label": "Apple \u00b7 can't read it",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lbt",
+            "from": "tag",
+            "to": "stranger",
+            "style": "live"
+          },
+          {
+            "id": "lup",
+            "from": "stranger",
+            "to": "apple",
+            "style": "request"
+          },
+          {
+            "id": "ldown",
+            "from": "apple",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.0,
+            "do": "state",
+            "node": "you",
+            "state": "normal"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "highlight",
+            "node": "apple"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.15,
+            "do": "draw",
+            "link": "ldown"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "send",
+            "link": "ldown",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "state",
+            "node": "apple",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "bubble",
+            "node": "you",
+            "text": "keys found",
+            "mine": false
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "state",
+            "node": "stranger",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "On your map, far away",
+        "highlight": "far away"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "apple",
+            "kind": "server",
+            "label": "Apple's computer",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Your lost bag",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "ldown",
+            "from": "apple",
+            "to": "you",
+            "style": "request"
+          },
+          {
+            "id": "lpin",
+            "from": "you",
+            "to": "pin",
+            "style": "reply",
+            "label": "on your map"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "send",
+            "link": "ldown",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.4,
+            "do": "show",
+            "node": "pin"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.45,
+            "do": "draw",
+            "link": "lpin"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "pin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Strangers helping, unknowingly",
+        "highlight": "unknowingly"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "No GPS: a Bluetooth whisper",
+            "kind": "tag"
+          },
+          {
+            "text": "A stranger's iPhone hears it",
+            "kind": "phone"
+          },
+          {
+            "text": "Locked: only your phone opens it",
+            "kind": "lock"
+          },
+          {
+            "text": "Apple can't see where, or who",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}
