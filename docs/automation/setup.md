@@ -72,6 +72,40 @@ To post one right now instead of waiting for a slot: `gh workflow run post.yml -
 
 To pause everything: `gh variable set POSTING_ENABLED --repo vikrampratapsinghraghav/explainer-factory --body false`.
 
+## 6. Add YouTube Shorts and Facebook (optional)
+
+Each platform is added only when its secret and variable exist; Instagram keeps the schedule and each Reel goes to the others in the same run. You do every sign-in; values go straight from your Mac into GitHub.
+
+**YouTube** (Google Cloud steps: publisher `docs/setup-youtube.md`; set the app to **In production** or the sign-in expires in 7 days):
+
+```bash
+cd ~/ContentStudio/publisher && node src/cli/main.ts accounts add techsimply-yt --platform youtube --username @YOURHANDLE --privacy public
+```
+
+```bash
+security find-generic-password -s publisher -a techsimply-yt -w | gh secret set YT_CREDENTIAL --repo vikrampratapsinghraghav/explainer-factory
+```
+
+```bash
+gh variable set YT_HANDLE --repo vikrampratapsinghraghav/explainer-factory --body @YOURHANDLE
+```
+
+**Facebook Page** (Page token steps: publisher `docs/setup-facebook.md`):
+
+```bash
+cd ~/ContentStudio/publisher && node src/cli/main.ts accounts add techsimply-fb --platform facebook --username "YOUR PAGE NAME"
+```
+
+```bash
+security find-generic-password -s publisher -a techsimply-fb -w | gh secret set FB_PAGE_TOKEN --repo vikrampratapsinghraghav/explainer-factory
+```
+
+```bash
+gh variable set FB_PAGE --repo vikrampratapsinghraghav/explainer-factory --body "YOUR PAGE NAME"
+```
+
+Then run the dry run in step 4: the summary lists `Targets: techsimply,techsimply-yt,techsimply-fb`.
+
 ## How it stays safe
 
 - `post` re-checks `qa/sync.json` and `qa/script-review.json` from the release before posting; `make` only publishes a release when every step passed.
