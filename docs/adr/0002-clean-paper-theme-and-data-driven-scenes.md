@@ -1,6 +1,6 @@
 # 0002. Clean Paper theme and data-driven scenes
 
-- **Status:** Accepted
+- **Status:** Accepted; theme superseded by [0003](0003-circuit-theme.md)
 - **Date:** 2026-12-07
 
 ## Context
@@ -22,3 +22,7 @@ Option 1 with one fixed theme, **Clean Paper** (paper + dot grid, ink outlines, 
 - Easier: new topics are JSON only; the look stays consistent; motion is always in sync with the voice.
 - Harder: a new kind of visual needs a deliberate kit or scene addition.
 - Watch: slot grid density (more than ~4 nodes per scene gets crowded); Piper voice quality vs paid voices.
+
+## Update 2026-12-08
+
+The owner found flat icons lifeless and chose the "Characters" treatment: icons get faces that act out their state, plus small idle motion (bob, blink, lights). Phones stay face-less because they show the chat content.

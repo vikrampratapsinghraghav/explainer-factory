@@ -2,8 +2,10 @@
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeSoundKit } from '@ef/audio';
+import { hashSources, runProcess } from '@ef/core/node';
+import { createFfmpegMaster } from './adapters/ffmpegMaster';
 import { createRemotionRenderer } from './adapters/remotionRenderer';
-import { hashSources } from './adapters/studioVersion';
 import { runRenderCli } from './cli/renderCli';
 import { renderEpisode } from './use-cases/renderEpisode';
 
@@ -17,6 +19,8 @@ const videoSources = [
   join(studioDir, 'remotion.config.ts'),
   join(studioDir, 'package.json'),
   dirname(fileURLToPath(import.meta.resolve('@ef/core'))),
+  dirname(fileURLToPath(import.meta.resolve('@ef/audio'))),
+  join(import.meta.dirname, 'adapters', 'ffmpegMaster.ts'),
   join(import.meta.dirname, 'adapters', 'remotionRenderer.ts'),
 ];
 let lastShown = -10;
@@ -35,6 +39,8 @@ process.exitCode = await runRenderCli(process.argv.slice(2), {
     renderEpisode(resolve(episodeDir), {
       renderer,
       studioVersion: await hashSources(videoSources),
+      prepareSounds: writeSoundKit,
+      master: createFfmpegMaster(runProcess),
       force,
     }),
   out: (line) => process.stdout.write(`${line}\n`),

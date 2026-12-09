@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 42530,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Gmail's Undo Send never unsends anything. It just waits.",
+      "startMs": 150,
+      "endMs": 3870
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think Undo reaches into their inbox and grabs it back.",
+      "startMs": 4470,
+      "endMs": 8960
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, your email doesn't leave. Gmail holds it 5 to 30 seconds.",
+      "startMs": 9240,
+      "endMs": 13900
+    },
+    {
+      "id": "p4",
+      "caption": "You pick the wait. Until it ends, nothing has left.",
+      "startMs": 14180,
+      "endMs": 17630
+    },
+    {
+      "id": "p5",
+      "caption": "Think of a letter still in your hand at the postbox.",
+      "startMs": 18230,
+      "endMs": 21140
+    },
+    {
+      "id": "p6",
+      "caption": "Tap Undo while it waits, and Gmail simply never sends it.",
+      "startMs": 21740,
+      "endMs": 24870
+    },
+    {
+      "id": "p7",
+      "caption": "Your email comes back as a draft, like nothing happened.",
+      "startMs": 25150,
+      "endMs": 28120
+    },
+    {
+      "id": "p8",
+      "caption": "But once the timer runs out, it's gone for good.",
+      "startMs": 28400,
+      "endMs": 30860
+    },
+    {
+      "id": "p9",
+      "caption": "That's why you should set Undo Send to 30 seconds.",
+      "startMs": 31460,
+      "endMs": 35550
+    },
+    {
+      "id": "p10",
+      "caption": "Undo never unsends. It just waits.",
+      "startMs": 36150,
+      "endMs": 38360
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks Undo pulls emails back.",
+      "startMs": 38960,
+      "endMs": 42130
+    }
+  ]
+}

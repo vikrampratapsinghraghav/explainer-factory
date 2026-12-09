@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 44560,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "Your video call abroad never went to space. It went underwater.",
+      "startMs": 150,
+      "endMs": 3640
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think the internet flies through the air, by satellite.",
+      "startMs": 4240,
+      "endMs": 7720
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, over 99% of data between continents runs along the seabed.",
+      "startMs": 8000,
+      "endMs": 13010
+    },
+    {
+      "id": "p4",
+      "caption": "Satellites carried just 0.37% of America's international capacity, in 2013.",
+      "startMs": 13290,
+      "endMs": 20270
+    },
+    {
+      "id": "p5",
+      "caption": "Each cable is a garden hose, carrying light instead of water.",
+      "startMs": 20870,
+      "endMs": 24550
+    },
+    {
+      "id": "p6",
+      "caption": "Your phone is wireless only to the nearest tower.",
+      "startMs": 25150,
+      "endMs": 27610
+    },
+    {
+      "id": "p7",
+      "caption": "From there, your call rides glass threads thin as a hair.",
+      "startMs": 27890,
+      "endMs": 30860
+    },
+    {
+      "id": "p8",
+      "caption": "Lasers flash it across the ocean floor.",
+      "startMs": 31140,
+      "endMs": 33330
+    },
+    {
+      "id": "p9",
+      "caption": "That's why ship anchors, not sharks, break most of these cables.",
+      "startMs": 33930,
+      "endMs": 37340
+    },
+    {
+      "id": "p10",
+      "caption": "Not space. A garden hose on the seabed.",
+      "startMs": 37940,
+      "endMs": 40360
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks the internet comes from space.",
+      "startMs": 40960,
+      "endMs": 44160
+    }
+  ]
+}

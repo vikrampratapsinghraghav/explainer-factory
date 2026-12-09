@@ -1,0 +1,72 @@
+{
+  "sampleRate": 24000,
+  "durationMs": 41740,
+  "phrases": [
+    {
+      "id": "p1",
+      "caption": "WhatsApp delivers 100 billion messages a day. It can't read one.",
+      "startMs": 150,
+      "endMs": 4490
+    },
+    {
+      "id": "p2",
+      "caption": "Most people think every chat sits on WhatsApp's computers, forever.",
+      "startMs": 5090,
+      "endMs": 8830
+    },
+    {
+      "id": "p3",
+      "caption": "Actually, your phone locks each message before it even leaves.",
+      "startMs": 9110,
+      "endMs": 12490
+    },
+    {
+      "id": "p4",
+      "caption": "Only your friend's phone holds the key.",
+      "startMs": 12770,
+      "endMs": 14580
+    },
+    {
+      "id": "p5",
+      "caption": "So WhatsApp's computer is a post office for locked boxes.",
+      "startMs": 15180,
+      "endMs": 18350
+    },
+    {
+      "id": "p6",
+      "caption": "Your phone keeps a line open, so the box arrives instantly.",
+      "startMs": 18950,
+      "endMs": 22370
+    },
+    {
+      "id": "p7",
+      "caption": "Friend offline? WhatsApp's computer holds it, unopened, up to 30 days.",
+      "startMs": 22650,
+      "endMs": 27300
+    },
+    {
+      "id": "p8",
+      "caption": "The moment it's delivered, it's deleted.",
+      "startMs": 27580,
+      "endMs": 29600
+    },
+    {
+      "id": "p9",
+      "caption": "That's why backups go to Google Drive or iCloud, not WhatsApp.",
+      "startMs": 30200,
+      "endMs": 34110
+    },
+    {
+      "id": "p10",
+      "caption": "100 billion a day. Read by no one in the middle.",
+      "startMs": 34710,
+      "endMs": 37670
+    },
+    {
+      "id": "p11",
+      "caption": "Send this to someone who thinks WhatsApp reads their chats.",
+      "startMs": 38270,
+      "endMs": 41340
+    }
+  ]
+}

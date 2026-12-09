@@ -7,7 +7,8 @@ import { HookScene } from './scenes/HookScene';
 import { RecapScene } from './scenes/RecapScene';
 import { SceneSlot } from './scenes/SceneSlot';
 import { Background, CaptionCard, Handle, Header, ProgressDots } from './screen/BaseScreen';
-import { fontFamily } from './theme/fonts';
+import { SoundLayer } from './screen/SoundLayer';
+import { headFont } from './theme/fonts';
 import { tokens } from './theme/tokens';
 
 export interface EpisodeProps extends Record<string, unknown> {
@@ -35,9 +36,10 @@ export function episodeDuration({ script, timing, storyboard }: EpisodeProps): n
 export function Episode({ script, timing, storyboard, audio }: EpisodeProps) {
   const timeline = buildTimeline(script, timing, storyboard, tokens.video.fps);
   return (
-    <AbsoluteFill style={{ fontFamily }}>
+    <AbsoluteFill style={{ fontFamily: headFont }}>
       <Background />
       {audio && <Audio src={staticFile(audio)} />}
+      {audio && <SoundLayer timeline={timeline} />}
       {timeline.scenes.map((scene) => {
         const Scene = SCENES[scene.scene.type];
         return (

@@ -1,0 +1,130 @@
+{
+  "episodeId": "2026-12-09-netflix-box-nearby",
+  "title": "Your Netflix comes from a box near you",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Where does your Netflix movie come from? Not America.",
+          "tts": "Where does your Netflix movie come from? Not America.",
+          "highlight": "Not America"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think it streams from one giant Netflix computer overseas.",
+          "tts": "Most people think it streams from one giant Netflix computer, far overseas.",
+          "highlight": "one giant"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, over 1,000 internet providers keep a Netflix box nearby.",
+          "tts": "Actually, over a thousand internet providers keep a Netflix box nearby.",
+          "highlight": "Netflix box nearby"
+        },
+        {
+          "id": "p4",
+          "caption": "Netflix gives them free. Your movie usually streams from one near you.",
+          "tts": "Netflix gives them away for free. And your movie usually streams from one near you.",
+          "highlight": "near you"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of it as a corner shop, stocked from the warehouse.",
+          "tts": "Think of it as a corner shop, stocked from the big warehouse.",
+          "highlight": "corner shop"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "At night, when the internet is quiet, Netflix fills the box.",
+          "tts": "At night, when the internet is quiet, Netflix fills the box.",
+          "highlight": "At night"
+        },
+        {
+          "id": "p7",
+          "caption": "It picks the shows people near you are likely to watch.",
+          "tts": "It picks the shows that people near you are likely to watch.",
+          "highlight": "likely to watch"
+        },
+        {
+          "id": "p8",
+          "caption": "You press play, and it travels a short way, not overseas.",
+          "tts": "So you press play, and it travels a short way, not overseas.",
+          "highlight": "short way"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why a giant new show barely adds traffic to the internet.",
+          "tts": "That's why a giant new show barely adds any traffic to the wider internet.",
+          "highlight": "barely adds traffic"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Not from America. From a box near you.",
+          "tts": "Not from America. From a box near you.",
+          "highlight": "box near you"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks Netflix streams from America.",
+          "tts": "Send this to someone who thinks Netflix streams straight from America.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Netflix's own delivery network (Open Connect) serves its video; most members get it from a server inside, or directly connected to, their internet provider in their region",
+      "url": "https://about.netflix.com/en/news/how-netflix-works-with-isps-around-the-globe-to-deliver-a-great-viewing-experience"
+    },
+    {
+      "claim": "Open Connect Appliances are given to qualifying internet providers at no charge; Netflix partners with over 1,000 (\"over a thousand\") ISPs for embedded boxes",
+      "url": "https://openconnect.netflix.com/en/"
+    },
+    {
+      "claim": "Boxes are filled nightly, during off-peak hours",
+      "url": "https://openconnect.netflix.com/en/"
+    },
+    {
+      "claim": "Popularity models put the right file on the right server; boxes are pre-filled with content for their location",
+      "url": "https://about.netflix.com/en/news/how-netflix-works-with-isps-around-the-globe-to-deliver-a-great-viewing-experience"
+    },
+    {
+      "claim": "A big release adds very little traffic to the wider internet because content is pre-positioned (Netflix, 2016)",
+      "url": "https://about.netflix.com/en/news/how-netflix-works-with-isps-around-the-globe-to-deliver-a-great-viewing-experience"
+    }
+  ]
+}

@@ -75,10 +75,10 @@ export interface Placement {
   endSample: number;
 }
 
-/** Joins clips with silence: `leadMs` before the first, `gapMs` between, `tailMs` after the last. */
+/** Joins clips with silence: `leadMs` before the first, `gapMs` between (one value, or one per boundary), `tailMs` after the last. */
 export function concatWithGaps(
   clips: AudioClip[],
-  { gapMs, leadMs, tailMs }: { gapMs: number; leadMs: number; tailMs: number },
+  { gapMs, leadMs, tailMs }: { gapMs: number | number[]; leadMs: number; tailMs: number },
 ): { clip: AudioClip; placements: Placement[] } {
   const first = clips[0];
   if (!first) throw new Error('nothing to join');
@@ -86,18 +86,22 @@ export function concatWithGaps(
   if (clips.some((c) => c.sampleRate !== sampleRate))
     throw new Error('clips have different sample rates');
 
-  const gap = msToSamples(gapMs, sampleRate);
+  const boundaries = clips.length - 1;
+  const gapList = Array.isArray(gapMs) ? gapMs : Array.from({ length: boundaries }, () => gapMs);
+  if (gapList.length !== boundaries)
+    throw new Error(`${gapList.length} gaps for ${boundaries} boundaries`);
+  const gaps = gapList.map((ms) => msToSamples(ms, sampleRate));
   const lead = msToSamples(leadMs, sampleRate);
   const tail = msToSamples(tailMs, sampleRate);
   const speech = clips.reduce((sum, c) => sum + c.samples.length, 0);
-  const samples = new Float32Array(lead + speech + gap * (clips.length - 1) + tail);
+  const samples = new Float32Array(lead + speech + gaps.reduce((sum, g) => sum + g, 0) + tail);
 
   const placements: Placement[] = [];
   let cursor = lead;
   clips.forEach((c, i) => {
     samples.set(c.samples, cursor);
     placements.push({ startSample: cursor, endSample: cursor + c.samples.length });
-    cursor += c.samples.length + (i < clips.length - 1 ? gap : 0);
+    cursor += c.samples.length + (gaps[i] ?? 0);
   });
   return { clip: { sampleRate, samples }, placements };
 }

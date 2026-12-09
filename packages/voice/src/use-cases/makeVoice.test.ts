@@ -61,7 +61,7 @@ describe('makeVoice', () => {
         language: 'hi',
         entries: [{ word: 'किलोवाट', say: 'किलो वाट', approved: true }],
       },
-      settings: { gapMs: 400, leadMs: 150, tailMs: 400, fps: 30 },
+      settings: { gapMs: 400, sectionGapMs: 700, leadMs: 150, tailMs: 400, fps: 30 },
     };
   });
 
@@ -115,5 +115,19 @@ describe('makeVoice', () => {
   it('rejects an invalid script with the file name in the error', async () => {
     await writeJsonFile(scriptPath, { ...script, sources: [] });
     await expect(makeVoice(scriptPath, deps)).rejects.toThrow('script.json is invalid');
+  });
+
+  it('pauses longer between sections than between lines of one thought', async () => {
+    const twoSections = structuredClone(script);
+    twoSections.sections.push({
+      kind: 'rule',
+      phrases: [{ id: 'p3', caption: 'Drei', tts: 'तीन' }],
+    });
+    await writeJsonFile(scriptPath, twoSections);
+    await makeVoice(scriptPath, deps);
+    const timing = await readJsonFile(join(dir, 'timing.json'), TimingSchema);
+    const [a, b, c] = timing.phrases;
+    expect(b!.startMs - a!.endMs).toBeCloseTo(400, 5);
+    expect(c!.startMs - b!.endMs).toBeCloseTo(700, 5);
   });
 });

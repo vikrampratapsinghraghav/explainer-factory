@@ -1,0 +1,598 @@
+{
+  "episodeId": "2026-12-09-ocean-cables",
+  "tag": "HOW THE INTERNET WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It went underwater",
+        "highlight": "underwater"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "undersea-cable",
+        "label": "Over 99% between continents"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Up to a satellite?",
+        "highlight": "satellite?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Satellite?",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend abroad",
+            "at": "right"
+          }
+        ],
+        "links": [
+          {
+            "id": "ls1",
+            "from": "you",
+            "to": "sat",
+            "style": "request"
+          },
+          {
+            "id": "ls2",
+            "from": "sat",
+            "to": "friend",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "ls1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "send",
+            "link": "ls1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.45,
+            "do": "draw",
+            "link": "ls2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.55,
+            "do": "send",
+            "link": "ls2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "sat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seabed",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Over 99% on the seabed",
+        "highlight": "99%"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Satellite",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend abroad",
+            "at": "right"
+          },
+          {
+            "id": "cable",
+            "kind": "undersea-cable",
+            "label": "Seabed cable",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "lc1",
+            "from": "you",
+            "to": "cable",
+            "style": "live"
+          },
+          {
+            "id": "lc2",
+            "from": "cable",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "sat",
+            "state": "offline"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "show",
+            "node": "cable"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.25,
+            "do": "draw",
+            "link": "lc1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.35,
+            "do": "draw",
+            "link": "lc2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.45,
+            "do": "send",
+            "link": "lc1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "send",
+            "link": "lc2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "cable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "share",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Satellites: just 0.37%",
+        "highlight": "0.37%"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "left"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "Just 0.37% · 2013",
+            "at": "top"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend abroad",
+            "at": "right"
+          },
+          {
+            "id": "cable",
+            "kind": "undersea-cable",
+            "label": "Seabed cable",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "lc1",
+            "from": "you",
+            "to": "cable",
+            "style": "live"
+          },
+          {
+            "id": "lc2",
+            "from": "cable",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "sat"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.35,
+            "do": "send",
+            "link": "lc1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "send",
+            "link": "lc2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hose",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A garden hose of light",
+        "highlight": "light"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "left"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend abroad",
+            "at": "right"
+          },
+          {
+            "id": "cable",
+            "kind": "undersea-cable",
+            "label": "Hose-wide · carries light",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "lc1",
+            "from": "you",
+            "to": "cable",
+            "style": "live"
+          },
+          {
+            "id": "lc2",
+            "from": "cable",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "cable"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "send",
+            "link": "lc1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "send",
+            "link": "lc2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "path",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Air, then glass, then light",
+        "highlight": "glass"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "left"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Nearest tower",
+            "at": "center"
+          },
+          {
+            "id": "cable",
+            "kind": "undersea-cable",
+            "label": "Hair-thin glass",
+            "at": "bottom"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend abroad",
+            "at": "right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lt",
+            "from": "you",
+            "to": "tower",
+            "style": "live"
+          },
+          {
+            "id": "lg",
+            "from": "tower",
+            "to": "cable",
+            "style": "request"
+          },
+          {
+            "id": "lc2",
+            "from": "cable",
+            "to": "friend",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "show",
+            "node": "tower"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "draw",
+            "link": "lt"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.35,
+            "do": "send",
+            "link": "lt",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "tower"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.05,
+            "do": "draw",
+            "link": "lg"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "lg",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "cable"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "send",
+            "link": "lc2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "friend",
+            "state": "active"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.65,
+            "do": "bubble",
+            "node": "friend",
+            "text": "hi from home!",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "anchors",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Anchors, not sharks",
+        "highlight": "Anchors"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "left"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Nearest tower",
+            "at": "center"
+          },
+          {
+            "id": "cable",
+            "kind": "undersea-cable",
+            "label": "Ship anchor hit",
+            "at": "bottom"
+          },
+          {
+            "id": "friend",
+            "kind": "phone",
+            "label": "Friend abroad",
+            "at": "right"
+          }
+        ],
+        "links": [
+          {
+            "id": "lt",
+            "from": "you",
+            "to": "tower",
+            "style": "live"
+          },
+          {
+            "id": "lg",
+            "from": "tower",
+            "to": "cable",
+            "style": "request"
+          },
+          {
+            "id": "lc2",
+            "from": "cable",
+            "to": "friend",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "state",
+            "node": "friend",
+            "state": "normal"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.3,
+            "do": "state",
+            "node": "cable",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "highlight",
+            "node": "cable"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "state",
+            "node": "friend",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A hose on the seabed",
+        "highlight": "seabed"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Over 99% crosses the seabed",
+            "kind": "undersea-cable"
+          },
+          {
+            "text": "Satellites: 0.37% (2013)",
+            "kind": "satellite"
+          },
+          {
+            "text": "Wireless only to the tower",
+            "kind": "cell-tower"
+          },
+          {
+            "text": "Light in hair-thin glass"
+          },
+          {
+            "text": "Anchors break them, not sharks"
+          }
+        ]
+      }
+    }
+  ]
+}

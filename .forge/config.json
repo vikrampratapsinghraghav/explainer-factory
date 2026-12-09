@@ -3,14 +3,15 @@
   "verifyTimeoutSec": 600,
   "aliases": {},
   "layers": {
-    "ui": ["packages/voice/src/cli", "packages/qa/src/cli"],
+    "ui": ["packages/voice/src/cli", "packages/qa/src/cli", "packages/cover/src/cli"],
     "logic": [
       "packages/core/src",
       "packages/audio/src",
       "packages/voice/src/domain",
       "packages/voice/src/use-cases",
       "packages/qa/src/domain",
-      "packages/qa/src/use-cases"
+      "packages/qa/src/use-cases",
+      "packages/cover/src/use-cases"
     ],
     "network": ["packages/voice/src/adapters"],
     "data": []

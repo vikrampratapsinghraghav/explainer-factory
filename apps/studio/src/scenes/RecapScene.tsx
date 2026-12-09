@@ -1,15 +1,18 @@
+import type { NodeKind } from '@ef/core';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { NodeShape } from '../kit/shapes';
 import { PhoneBody } from '../kit/chat';
+import { RECAP_TICK_DELAY, recapItemFrames } from '../logic/sound';
 import type { Timeline, TimelineScene } from '../logic/timeline';
-import { fontFamily } from '../theme/fonts';
-import { pop, SLIDE_FRAMES } from '../theme/motion';
+import { headFont } from '../theme/fonts';
+import { pop } from '../theme/motion';
 import { fitInLines } from '../screen/fitText';
-import { tokens } from '../theme/tokens';
+import { nodeBox, tokens } from '../theme/tokens';
 
 const { color: c, zone: z } = tokens;
 const ROW_HEIGHT = 128;
-const ICON_SCALE = 0.45;
+/** Icons are fitted into a square slot this wide, whatever their own box. */
+const ICON_SLOT = 90;
 const CHECK_WIDTH = 76 + 28;
 const ICON_WIDTH = 90 + 28;
 
@@ -32,18 +35,15 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
     .map((id) => timeline.phrases.find((p) => p.id === id))
     .filter((p) => p !== undefined);
   const lastPhrase = phrases.at(-1);
-  const listEnd =
-    next && phrases.length > 1 ? (phrases.at(-2)?.to ?? scene.to) : (lastPhrase?.to ?? scene.to);
-  const listStart = scene.from + SLIDE_FRAMES;
-  const step = (listEnd - listStart) / items.length;
+  const itemFrames = recapItemFrames(scene, timeline);
   const top = z.stage.top + 20;
 
   return (
     <>
       {items.map((item, i) => {
-        const at = Math.round(listStart + step * i);
+        const at = itemFrames[i] ?? scene.from;
         const shown = pop(frame, at, fps);
-        const ticked = frame >= at + 8;
+        const ticked = frame >= at + RECAP_TICK_DELAY;
         return (
           <div
             key={i}
@@ -66,8 +66,8 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
                 height: 76,
                 borderRadius: 38,
                 flexShrink: 0,
-                border: `6px solid ${c.ink}`,
-                background: ticked ? c.mint : c.white,
+                border: `3px solid ${ticked ? c.live : c.edge}`,
+                background: ticked ? c.live : c.panel,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -78,7 +78,7 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
                   <path
                     d="M3 13 L12 22 L31 4"
                     fill="none"
-                    stroke={c.ink}
+                    stroke={c.bg}
                     strokeWidth={6}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -97,17 +97,17 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
                   justifyContent: 'center',
                 }}
               >
-                <div style={{ scale: String(ICON_SCALE) }}>
+                <div style={{ scale: String(iconScale(item.kind)) }}>
                   {item.kind === 'phone' ? <PhoneBody /> : <NodeShape kind={item.kind} />}
                 </div>
               </div>
             )}
             <div
               style={{
-                fontFamily,
-                fontWeight: 900,
+                fontFamily: headFont,
+                fontWeight: 700,
                 fontSize: itemSize(item.text, Boolean(item.kind)),
-                color: c.ink,
+                color: c.text,
                 lineHeight: 1.1,
               }}
             >
@@ -123,21 +123,26 @@ export function RecapScene({ scene, timeline }: { scene: TimelineScene; timeline
             left: z.stage.left + 20,
             right: tokens.video.width - z.stage.right,
             top: top + items.length * ROW_HEIGHT + 20,
-            background: c.yellow,
-            border: `6px solid ${c.ink}`,
+            background: c.panel,
+            border: `3px solid ${c.warn}`,
             borderRadius: tokens.radius.card,
             padding: '26px 36px',
-            fontFamily,
-            fontWeight: 900,
+            fontFamily: headFont,
+            fontWeight: 700,
             fontSize: 50,
-            color: c.ink,
+            color: c.text,
             scale: String(pop(frame, lastPhrase.from - 4, fps)),
           }}
         >
-          <span style={{ color: c.coral }}>Next: </span>
+          <span style={{ color: c.warn }}>Next: </span>
           {next}
         </div>
       )}
     </>
   );
+}
+
+function iconScale(kind: NodeKind): number {
+  const { w, h } = nodeBox(kind);
+  return ICON_SLOT / Math.max(w, h);
 }

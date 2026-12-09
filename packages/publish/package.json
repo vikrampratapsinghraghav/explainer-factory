@@ -1,0 +1,12 @@
+{
+  "name": "@ef/publish",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ef/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

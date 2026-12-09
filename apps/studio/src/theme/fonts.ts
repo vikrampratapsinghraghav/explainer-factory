@@ -1,6 +1,14 @@
-import { loadFont } from '@remotion/google-fonts/Nunito';
+import { loadFont as loadHead } from '@remotion/google-fonts/SpaceGrotesk';
+import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono';
 
-export const { fontFamily } = loadFont('normal', {
-  weights: ['700', '800', '900'],
+/** Titles, captions and recap lines. */
+export const headFont = loadHead('normal', {
+  weights: ['500', '600', '700'],
   subsets: ['latin'],
-});
+}).fontFamily;
+
+/** Tags, node labels, link labels and the handle: the "code" voice. */
+export const monoFont = loadMono('normal', {
+  weights: ['500', '600', '700'],
+  subsets: ['latin'],
+}).fontFamily;

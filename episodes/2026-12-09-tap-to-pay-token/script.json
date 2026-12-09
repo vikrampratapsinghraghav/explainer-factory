@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-09-tap-to-pay-token",
+  "title": "Tap-to-pay never sends your card number",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Pay with Apple Pay, and the shop never gets your card number.",
+          "tts": "Pay with Apple Pay, and the shop never gets your card number.",
+          "highlight": "never gets"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think tapping beams your card number to the shop.",
+          "tts": "Most people think tapping your phone beams your card number to the shop.",
+          "highlight": "card number"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it sends a stand-in number and a 1-time code.",
+          "tts": "Actually, it sends a stand-in number, and a one-time code.",
+          "highlight": "1-time code"
+        },
+        {
+          "id": "p4",
+          "caption": "Your bank made that stand-in just for your phone.",
+          "tts": "Your bank made that stand-in number, just for your phone.",
+          "highlight": "just for your phone"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Like a hotel key card: it opens one door, not your house.",
+          "tts": "It's like a hotel key card. It opens one door, not your whole house.",
+          "highlight": "hotel key card"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "It's locked in a special chip. Even Apple can't read it.",
+          "tts": "It's locked inside a special chip. Even Apple can't read it.",
+          "highlight": "can't read it"
+        },
+        {
+          "id": "p7",
+          "caption": "At the till, the shop passes both to your bank to check.",
+          "tts": "At the till, the shop passes both to your bank, to check.",
+          "highlight": "your bank"
+        },
+        {
+          "id": "p8",
+          "caption": "Copy that code? It's already used. Useless to a thief.",
+          "tts": "Copy that code? It's already used. Useless to a thief.",
+          "highlight": "already used"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why a hacked shop never has your real card number.",
+          "tts": "That's why a hacked shop never has your real card number to leak.",
+          "highlight": "real card number"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "One tap. A stand-in number, a fresh code, no card number.",
+          "tts": "One tap. A stand-in number, a fresh code, and no card number.",
+          "highlight": "no card number"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks paying by phone is risky.",
+          "tts": "Send this to someone who thinks paying by phone is risky.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Neither Apple nor your device sends your actual payment card number",
+      "url": "https://support.apple.com/en-us/101554"
+    },
+    {
+      "claim": "The card network or issuer creates a device-specific Device Account Number (stand-in number), encrypted and stored in the Secure Element; Apple can't decrypt it",
+      "url": "https://support.apple.com/en-us/101554"
+    },
+    {
+      "claim": "Each payment uses a one-time code (cryptogram): a new code made for every 1 transaction from a transaction counter and a key; the issuer verifies each transaction",
+      "url": "https://support.apple.com/guide/security/payment-authorization-with-apple-pay-secc1f57e189/web"
+    },
+    {
+      "claim": "The Device Account Number and a unique security code are used to process the payment; full card numbers are not shared with merchants",
+      "url": "https://support.apple.com/guide/security/paying-with-cards-using-apple-pay-secfbd5c0e54/web"
+    }
+  ]
+}

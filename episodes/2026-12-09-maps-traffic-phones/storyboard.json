@@ -1,0 +1,594 @@
+{
+  "episodeId": "2026-12-09-maps-traffic-phones",
+  "tag": "HOW GOOGLE MAPS WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "99 phones made a traffic jam",
+        "highlight": "traffic jam"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "map-pin",
+        "label": "99 phones \u00b7 0 cars"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Cameras on every road?",
+        "highlight": "Cameras"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Road camera?",
+            "at": "top-left"
+          },
+          {
+            "id": "maps",
+            "kind": "server",
+            "label": "Google Maps",
+            "at": "top-right"
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "label": "Cars",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "lc",
+            "from": "cam",
+            "to": "maps",
+            "style": "request"
+          },
+          {
+            "id": "lcar",
+            "from": "car",
+            "to": "cam",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "lcar"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "draw",
+            "link": "lc"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.45,
+            "do": "send",
+            "link": "lc",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "cam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stunt",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "99 phones, 0 cars",
+        "highlight": "0 cars"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "street",
+            "kind": "map-pin",
+            "label": "Empty Berlin street",
+            "at": "top"
+          },
+          {
+            "id": "ph1",
+            "kind": "phone",
+            "label": "Phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph2",
+            "kind": "phone",
+            "label": "Phone",
+            "at": "bottom"
+          },
+          {
+            "id": "ph3",
+            "kind": "phone",
+            "label": "Phone",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "s1",
+            "from": "ph1",
+            "to": "street",
+            "style": "live"
+          },
+          {
+            "id": "s2",
+            "from": "ph2",
+            "to": "street",
+            "style": "live"
+          },
+          {
+            "id": "s3",
+            "from": "ph3",
+            "to": "street",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "show",
+            "node": "ph1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "show",
+            "node": "ph2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "show",
+            "node": "ph3"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.75,
+            "do": "draw",
+            "link": "s1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "draw",
+            "link": "s2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.85,
+            "do": "draw",
+            "link": "s3"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.05,
+            "do": "send",
+            "link": "s2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.25,
+            "do": "state",
+            "node": "street",
+            "state": "error"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "street"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reporter",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A traffic reporter in your pocket",
+        "highlight": "traffic reporter"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google's computers",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone \u00b7 reporter",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pooled",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Pooled together",
+        "highlight": "Pooled"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google's computers",
+            "at": "top"
+          },
+          {
+            "id": "ph1",
+            "kind": "phone",
+            "label": "Slow",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph2",
+            "kind": "phone",
+            "label": "Slow",
+            "at": "bottom"
+          },
+          {
+            "id": "ph3",
+            "kind": "phone",
+            "label": "Slow",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "s1",
+            "from": "ph1",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "s2",
+            "from": "ph2",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "s3",
+            "from": "ph3",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.05,
+            "do": "draw",
+            "link": "s1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.15,
+            "do": "draw",
+            "link": "s2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.25,
+            "do": "draw",
+            "link": "s3"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "s1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "s2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "send",
+            "link": "s3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "state",
+            "node": "ph1",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.45,
+            "do": "state",
+            "node": "ph2",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "state",
+            "node": "ph3",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "red",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Slow phones = red road",
+        "highlight": "red road"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google's computers",
+            "at": "top"
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "label": "Slow cars",
+            "at": "bottom-left"
+          },
+          {
+            "id": "road",
+            "kind": "map-pin",
+            "label": "Your road",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "car",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "road",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "road",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "others",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "You help others avoid it",
+        "highlight": "help others"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google's computers",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You \u00b7 stuck",
+            "at": "bottom-left"
+          },
+          {
+            "id": "next",
+            "kind": "car",
+            "label": "Driver behind you",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "next",
+            "style": "reply",
+            "label": "new route"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.0,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.45,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.55,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.8,
+            "do": "state",
+            "node": "next",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Yours feeds it every day",
+        "highlight": "Yours"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not road cameras",
+            "kind": "camera"
+          },
+          {
+            "text": "99 phones, 0 cars = red",
+            "kind": "phone"
+          },
+          {
+            "text": "Phones share location, pooled",
+            "kind": "server"
+          },
+          {
+            "text": "Slow phones = red road",
+            "kind": "map-pin"
+          },
+          {
+            "text": "Yours helps others avoid jams",
+            "kind": "car"
+          }
+        ]
+      }
+    }
+  ]
+}
