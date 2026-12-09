@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-09-fake-from-address",
+  "title": "Anyone can fake an email From line",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Anyone can type your bank's address into an email's From line.",
+          "tts": "Anyone can type your bank's address into an email's From line.",
+          "highlight": "Anyone"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the From line proves who sent the email.",
+          "tts": "Most people think the From line proves who sent the email.",
+          "highlight": "proves"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, the From line is just text the sender types.",
+          "tts": "Actually, the From line is just text the sender types.",
+          "highlight": "just text"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a paper envelope: you can write any return address.",
+          "tts": "Like a paper envelope: you can write any return address.",
+          "highlight": "any return address"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "So Gmail checks the bank's public list: is this sender allowed?",
+          "tts": "So Gmail checks the bank's public list: is this sender allowed?",
+          "highlight": "public list"
+        },
+        {
+          "id": "p6",
+          "caption": "Real bank emails also carry a signature only the bank can make.",
+          "tts": "Real bank emails also carry a signature only the bank can make.",
+          "highlight": "signature"
+        },
+        {
+          "id": "p7",
+          "caption": "No match? The bank's own rule says: spam folder, or reject.",
+          "tts": "No match? The bank's own rule says: spam folder, or reject.",
+          "highlight": "No match"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Since Feb 2024, Gmail demands this from senders of 5,000+ a day.",
+          "tts": "Since February 2024, Gmail demands this from anyone sending over 5,000 emails a day.",
+          "highlight": "5,000+"
+        },
+        {
+          "id": "p9",
+          "caption": "These checks can't catch lookalike addresses, so read the address.",
+          "tts": "These checks can't catch lookalike addresses, so read the address.",
+          "highlight": "lookalike addresses"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "The From line is just text. The checks are the proof.",
+          "tts": "The From line is just text. The checks are the proof.",
+          "highlight": "The checks"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who trusts the name on an email.",
+          "tts": "Send this to someone who trusts the name on an email.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "SPF checks the envelope sender, not the From header; DMARC requires the From domain to align with the SPF or DKIM domain",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7489"
+    },
+    {
+      "claim": "Google: all senders need SPF or DKIM; bulk senders (5,000+ a day to personal Gmail) also need DMARC, effective 1 Feb 2024",
+      "url": "https://support.google.com/mail/answer/81126"
+    },
+    {
+      "claim": "DMARC does not address lookalike domains or display-name abuse",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7489"
+    },
+    {
+      "claim": "Bulk-sender definition: close to 5,000 messages a day to personal Gmail accounts",
+      "url": "https://support.google.com/a/answer/14229414"
+    }
+  ]
+}
