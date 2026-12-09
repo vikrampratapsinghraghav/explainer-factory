@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPublishedRecord, episodeIdFromPath } from './publishedRecord';
+import { buildPublishedRecord, episodeIdFromPath, mergePublished } from './publishedRecord';
 
 const row = (over: Record<string, unknown>) => ({
   status: 'published',
@@ -59,5 +59,25 @@ describe('buildPublishedRecord', () => {
 
   it('marks posts whose file names no episode as unknown', () => {
     expect(buildPublishedRecord([row({ file: '/tmp/clip.mp4' })])[0]?.episodeId).toBe('unknown');
+  });
+});
+
+describe('mergePublished', () => {
+  const entry = (mediaId: string, publishedAt: string, permalink?: string) => ({
+    episodeId: '2026-12-09-ocean-cables',
+    platform: 'instagram',
+    account: 'techsimply',
+    mediaId,
+    publishedAt,
+    ...(permalink === undefined ? {} : { permalink }),
+  });
+
+  it('keeps both sides once per media id, the log winning, oldest first', () => {
+    const merged = mergePublished(
+      [entry('b', '2026-12-09T00:00:00Z'), entry('a', '2026-12-08T00:00:00Z')],
+      [entry('b', '2026-12-09T00:00:00Z', 'https://www.instagram.com/reel/B/')],
+    );
+    expect(merged.map((e) => e.mediaId)).toEqual(['a', 'b']);
+    expect(merged[1]?.permalink).toBe('https://www.instagram.com/reel/B/');
   });
 });
