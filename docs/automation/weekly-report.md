@@ -14,13 +14,16 @@ You write the weekly report for @techsimply.explained (short animated "tech expl
    - otherwise write "insights not available to this routine" and report only what the repo shows.
      Never ask for, read or store an access token.
 3. For each post: `episodes/<id>/script.json` (hook type, topic) and `cover.json`.
-4. Open GitHub issues titled `make failed` or `post failed` from the week (`gh issue list --search "failed in:title" --state all`).
+4. Comments on the week's posts, read-only from the same connected tool (never post, like, hide or delete). If it can't list them, skip the replies section and say so.
+5. Open GitHub issues titled `make failed` or `post failed` from the week (`gh issue list --search "failed in:title" --state all`).
 
 ## 2. Write `docs/reports/<date>.md`
 
 - **One line first:** the week in a sentence (posts made, best Reel, anything broken).
 - **Table:** episode, posted (IST), views, reach, shares, saves, comments, watch time.
 - **Top 3 and bottom 3**, each with one reason grounded in the script (hook type, topic, length, first 3 seconds).
+- **Growth diagnosis:** run the `instagram-growth` skill on the week's numbers: name the one broken stage (reach, follow-conversion, sends, retention) with the evidence, and 2–3 fixes as proposals for the owner.
+- **Draft replies:** run the `ig-reply` skill on the week's comments. Drafts only, grouped by bucket; the owner posts the ones they approve. A QUESTION worth a Reel becomes a suggested idea under **Queue**.
 - **Pipeline health:** posts planned (35) vs made vs posted; failed runs with links.
 - **3 proposed rules** for `docs/ideas/script-formula.md`, each: the rule, the evidence (which posts), how to test it next week. Mark them **Proposed — needs the owner's OK**. Do not edit `script-formula.md`.
 - **Queue:** how many ideas are open in `docs/ideas/queue.md`; flag topics that did well for more ideas like them.
