@@ -1,0 +1,116 @@
+{
+  "episodeId": "2026-12-09-sim-swap",
+  "title": "One call to your carrier can steal your text codes",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "One call to your carrier can steal your text codes.",
+          "tts": "One call to your carrier can steal your text codes.",
+          "highlight": "steal your text codes"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a text code belongs to your phone.",
+          "tts": "Most people think a text code belongs to your phone, not your number.",
+          "highlight": "your phone"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, a text code follows your number, and your carrier controls that.",
+          "tts": "Actually, a text code follows your number, and your carrier controls that number.",
+          "highlight": "your number"
+        },
+        {
+          "id": "p4",
+          "caption": "A thief poses as you and asks to move your number.",
+          "tts": "A thief poses as you and asks to move your number to their SIM.",
+          "highlight": "poses as you"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Like redirecting your mail to a stranger's address.",
+          "tts": "Like redirecting your mail to a stranger's address.",
+          "highlight": "stranger's address"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Now your bank's text codes ring on their phone, not yours.",
+          "tts": "Now your bank's text codes ring on their phone instead of yours.",
+          "highlight": "their phone"
+        },
+        {
+          "id": "p7",
+          "caption": "FBI: $68M+ lost in 2021, versus $12M in the three years before.",
+          "tts": "FBI: over sixty-eight million dollars lost in twenty twenty-one, versus twelve million before.",
+          "highlight": "$68M+"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Passkeys skip text codes, so there's nothing to redirect.",
+          "tts": "Passkeys skip text codes, so there's nothing to redirect.",
+          "highlight": "nothing to redirect"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Codes follow your number, not your phone.",
+          "tts": "Text codes follow your number, not your phone. Remember that.",
+          "highlight": "number"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who still gets bank codes by text.",
+          "tts": "Send this to someone who still gets bank codes by text.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FBI: 1,611 SIM swap complaints with adjusted losses above $68 million in 2021, versus 320 complaints and about $12 million in 2018–2020",
+      "url": "https://www.ic3.gov/PSA/2022/PSA220208"
+    },
+    {
+      "claim": "SIM swapping: criminals get the carrier to move the victim's number to a SIM they control",
+      "url": "https://www.ic3.gov/PSA/2022/PSA220208"
+    },
+    {
+      "claim": "Passkeys are a phishing-resistant sign-in that does not rely on one-time codes",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}
