@@ -83,6 +83,7 @@ jobs:
           YT_CREDENTIAL: ${{ secrets.YT_CREDENTIAL }}
           YT_HANDLE: ${{ vars.YT_HANDLE }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
           FB_PAGE: ${{ vars.FB_PAGE }}
         run: sh scripts/ci/post-next.sh "$MODE" ${{ inputs.ignore_slot && '--ignore-slot' || '' }}
 

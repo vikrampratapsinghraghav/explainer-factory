@@ -4,6 +4,8 @@
 # Usage: scripts/ci/post-next.sh dry|live [--ignore-slot]
 # Needs GH_TOKEN (releases), and for the publisher step IG_ACCESS_TOKEN + IG_USER_ID.
 # Optional: YT_CREDENTIAL + YT_HANDLE (YouTube Shorts), FB_PAGE_TOKEN + FB_PAGE (Facebook Page Reels).
+# Optional: MEDIA_REPO_TOKEN (contents write on the public media repo): Instagram then fetches the
+# video and designed cover from a temporary public release there instead of a direct upload.
 # Writes episode_id and posted=true|false to $GITHUB_OUTPUT.
 set -eu
 cd "$(dirname "$0")/../.."
@@ -52,6 +54,13 @@ if [ -n "${FB_PAGE_TOKEN:-}" ] && [ -n "${FB_PAGE:-}" ]; then
 fi
 echo "Targets: $targets" >> "$summary"
 set -- publish "$dir/video.mp4" --to "$targets" --caption-file "$dir/caption.md" --cover 0.5
+media_repo=vikrampratapsinghraghav/techsimply-media
+media() { GH_TOKEN="$MEDIA_REPO_TOKEN" gh "$@" -R "$media_repo"; }
+if [ -n "${MEDIA_REPO_TOKEN:-}" ]; then
+  links="https://github.com/$media_repo/releases/download/ep-$id"
+  set -- "$@" --video-url "$links/video.mp4"
+  [ -f "$gate/cover.png" ] && set -- "$@" --cover-url "$links/cover.png"
+fi
 status=0
 plan=$(publisher "$@" 2>&1) || status=$?
 echo "$plan"
@@ -66,6 +75,14 @@ code=$(echo "$plan" | sed -n 's/.*--yes --confirm \([0-9a-f]*\).*/\1/p' | tail -
 if [ "$mode" != live ]; then
   echo "Dry run: would post $id (approval code $code)." >> "$summary"
   exit 0
+fi
+
+if [ -n "${MEDIA_REPO_TOKEN:-}" ]; then
+  # The public copy exists only from here until Instagram has it (kept on failure for the retry).
+  media release view "ep-$id" >/dev/null 2>&1 ||
+    media release create "ep-$id" --title "ep-$id" --notes "Temporary public copy for posting; deleted after the post."
+  media release upload "ep-$id" "$dir/video.mp4" --clobber
+  [ ! -f "$gate/cover.png" ] || media release upload "ep-$id" "$gate/cover.png" --clobber
 fi
 
 # Targets post one by one; record whatever went out even when another target failed, so the
@@ -84,5 +101,9 @@ fi
 if grep -q '"status":"published"' "$log" 2>/dev/null; then
   echo "posted=true" >> "$out"
   PUBLISHER_LOG="$log" pnpm -s published sync
+fi
+if [ -n "${MEDIA_REPO_TOKEN:-}" ] &&
+  jq -se 'any(.[]; .account == "techsimply" and .status == "published")' "$log" >/dev/null 2>&1; then
+  media release delete "ep-$id" --yes --cleanup-tag || echo "::warning::could not delete the public copy ep-$id"
 fi
 [ "$status" -eq 0 ] || { echo "::error::$id: at least one target failed (see the results above)"; exit 1; }
