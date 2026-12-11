@@ -46,6 +46,16 @@ describe('runScriptReview', () => {
     await expect(runScriptReview(dir)).rejects.toThrow(/storyboard\.json is invalid/);
   });
 
+  it('checks cover.json when present, so a bad cover fails before render', async () => {
+    await writeJsonFile(join(dir, 'cover.json'), {
+      title: '4 clues find you, not just GPS',
+      nodes: ['phone'],
+    });
+    await expect(runScriptReview(dir)).rejects.toThrow(/cover\.json is invalid/);
+    await writeJsonFile(join(dir, 'cover.json'), { title: '4 clues find you', nodes: ['phone'] });
+    await expect(runScriptReview(dir)).resolves.toBeDefined();
+  });
+
   it('names script.json when it is missing', async () => {
     await rm(join(dir, 'script.json'));
     await expect(runScriptReview(dir)).rejects.toThrow(/script\.json/);
