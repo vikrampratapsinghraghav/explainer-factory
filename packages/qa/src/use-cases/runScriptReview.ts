@@ -11,7 +11,10 @@ import { reviewScript, type ScriptReview } from '../domain/scriptReview';
  */
 export async function runScriptReview(episodeDir: string): Promise<ScriptReview> {
   const script = await readJsonFile(join(episodeDir, EPISODE_FILES.script), ScriptSchema);
-  const storyboard = await readOptional(join(episodeDir, EPISODE_FILES.storyboard), StoryboardSchema);
+  const storyboard = await readOptional(
+    join(episodeDir, EPISODE_FILES.storyboard),
+    StoryboardSchema,
+  );
   await readOptional(join(episodeDir, EPISODE_FILES.cover), CoverSchema);
   const review = reviewScript(script, storyboard);
   await writeJsonFile(join(episodeDir, EPISODE_FILES.qaDir, 'script-review.json'), review);

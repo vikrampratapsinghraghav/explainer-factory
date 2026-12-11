@@ -14,6 +14,7 @@ const report = (pass: boolean): SyncReport => ({
 const deps = (result: SyncReport) => ({
   sync: vi.fn().mockResolvedValue(result),
   sheet: vi.fn(),
+  compare: vi.fn(),
   script: vi.fn(),
   out: vi.fn(),
   err: vi.fn(),
@@ -44,6 +45,7 @@ describe('runQaCli sheet', () => {
     const d = {
       sync: vi.fn(),
       script: vi.fn(),
+      compare: vi.fn(),
       sheet: vi.fn().mockResolvedValue('episodes/x/qa/sheet.png'),
       out: vi.fn(),
       err: vi.fn(),
@@ -77,6 +79,7 @@ describe('runQaCli script', () => {
   const scriptDeps = (r: ScriptReview) => ({
     sync: vi.fn(),
     sheet: vi.fn(),
+    compare: vi.fn(),
     script: vi.fn().mockResolvedValue(r),
     out: vi.fn(),
     err: vi.fn(),
@@ -105,5 +108,36 @@ describe('runQaCli script', () => {
     d.script.mockRejectedValue(new Error('episodes/x/script.json is invalid'));
     expect(await runQaCli(['script', 'episodes/x'], d)).toBe(1);
     expect(d.err).toHaveBeenCalledWith(expect.stringContaining('script.json is invalid'));
+  });
+});
+
+describe('runQaCli compare', () => {
+  it('prints both output paths', async () => {
+    const d = {
+      sync: vi.fn(),
+      sheet: vi.fn(),
+      script: vi.fn(),
+      compare: vi
+        .fn()
+        .mockResolvedValue({ video: 'x/qa/side-by-side.mp4', sheet: 'x/qa/side-by-side.png' }),
+      out: vi.fn(),
+      err: vi.fn(),
+    };
+    expect(await runQaCli(['compare', 'episodes/x'], d)).toBe(0);
+    expect(d.compare).toHaveBeenCalledWith('episodes/x');
+    expect(d.out).toHaveBeenCalledWith('sheet: x/qa/side-by-side.png');
+  });
+
+  it('fails with the reason', async () => {
+    const d = {
+      sync: vi.fn(),
+      sheet: vi.fn(),
+      script: vi.fn(),
+      compare: vi.fn().mockRejectedValue(new Error('video.circuit2.mp4 not found')),
+      out: vi.fn(),
+      err: vi.fn(),
+    };
+    expect(await runQaCli(['compare', 'episodes/x'], d)).toBe(1);
+    expect(d.err).toHaveBeenCalledWith('qa compare failed: video.circuit2.mp4 not found');
   });
 });
