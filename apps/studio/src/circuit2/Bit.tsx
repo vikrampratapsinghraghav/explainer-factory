@@ -55,7 +55,9 @@ export function Bit({
   const wiggle = pose === 'cheer' ? Math.sin(frame / 2.5) * 12 : 0;
   const [left, right] = ARMS[pose].map((a) => 20 + (a - 20) * swing + wiggle);
   const nod = pose === 'nod' ? Math.sin(frame / 4) * 4 : 0;
-  const { x, y, scale } = circuit2.bit;
+  const { y, scale } = circuit2.bit;
+  // Stand on the side away from the node being pointed at, so Bit never covers it.
+  const x = pose === 'point-right' ? tokens.video.width - circuit2.bit.x : circuit2.bit.x;
   return (
     <svg
       width={SIZE}
