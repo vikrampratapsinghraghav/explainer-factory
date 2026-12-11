@@ -35,13 +35,14 @@ const renderer = createRemotionRenderer({
 });
 
 process.exitCode = await runRenderCli(process.argv.slice(2), {
-  render: async (episodeDir, force) =>
+  render: async (episodeDir, force, style) =>
     renderEpisode(resolve(episodeDir), {
       renderer,
       studioVersion: await hashSources(videoSources),
       prepareSounds: writeSoundKit,
       master: createFfmpegMaster(runProcess),
       force,
+      style,
     }),
   out: (line) => process.stdout.write(`${line}\n`),
   err: (line) => process.stderr.write(`${line}\n`),
