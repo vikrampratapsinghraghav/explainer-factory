@@ -1,0 +1,630 @@
+{
+  "episodeId": "2026-12-11-password-hashing",
+  "tag": "HOW LOGINS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It never stores it",
+        "highlight": "never stores"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Your password: not stored"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A list of passwords?",
+        "highlight": "passwords?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "List of passwords?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fingerprint",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "It stores a fingerprint",
+        "highlight": "fingerprint"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "hash",
+            "kind": "lock",
+            "label": "Scramble",
+            "at": "bottom-right"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Fingerprint (hash)",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "hash",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "hash",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oneway",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "No way back",
+        "highlight": "No way back"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Password",
+            "at": "bottom-left"
+          },
+          {
+            "id": "hash",
+            "kind": "lock",
+            "label": "Scramble",
+            "at": "bottom-right"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Fingerprint",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "hash",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "hash",
+            "to": "db",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "db",
+            "to": "you",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stolen",
+      "type": "diagram",
+      "phraseIds": [
+        "p4b"
+      ],
+      "title": {
+        "text": "A stolen list: fingerprints",
+        "highlight": "fingerprints"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Stolen list",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "A thief",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4b",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4b",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "db"
+          },
+          {
+            "phrase": "p4b",
+            "at": 0.75,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grinder",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A one-way meat grinder",
+        "highlight": "meat grinder"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Steak",
+            "at": "bottom-left"
+          },
+          {
+            "id": "hash",
+            "kind": "lock",
+            "label": "Grinder",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Mince",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "hash",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "hash",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "hash"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "login",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Grind again, compare",
+        "highlight": "compare"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You log in",
+            "at": "bottom-left"
+          },
+          {
+            "id": "hash",
+            "kind": "lock",
+            "label": "Grind again",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Stored fingerprint",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "hash",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "hash",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.45,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.85,
+            "do": "state",
+            "node": "db",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "salt",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "A pinch of salt",
+        "highlight": "salt"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "laptop",
+            "label": "Same password",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "laptop",
+            "label": "Same password",
+            "at": "bottom-right"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Two different fingerprints",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "db",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "b",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.35,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slow",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Slow on purpose",
+        "highlight": "Slow"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "guess",
+            "kind": "person",
+            "label": "A guesser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "hash",
+            "kind": "lock",
+            "label": "19 MB per guess",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "guess",
+            "to": "hash",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "wait",
+            "node": "hash"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "hash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "emailed",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Emailed password? Stored.",
+        "highlight": "Stored."
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The site",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "A copy of it",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "reply",
+            "label": "old password"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "db"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "state",
+            "node": "db",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Passwords never",
+        "highlight": "never"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Stores a fingerprint (hash)",
+            "kind": "database"
+          },
+          {
+            "text": "Meat grinder: no way back",
+            "kind": "lock"
+          },
+          {
+            "text": "Salt: same password, different hash",
+            "kind": "key"
+          },
+          {
+            "text": "Slow on purpose: 19 MB a guess"
+          }
+        ]
+      }
+    }
+  ]
+}
