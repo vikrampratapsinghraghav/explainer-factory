@@ -102,5 +102,10 @@ jobs:
         run: |
           note="Nothing was posted."
           [ "$POSTED" = true ] && note="The Reel WAS posted to at least one platform. Check the run's results for the target that failed; if published.json was not saved, add it by hand before the next slot or it may post twice."
-          gh issue create --title "post failed${EPISODE:+: $EPISODE}" \
-            --body "$note Logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          title="post failed${EPISODE:+: $EPISODE}"
+          body="$note Logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # Hourly runs retry the same episode; add to its open issue instead of opening one per hour.
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -n "$open" ]; then gh issue comment "$open" --body "Failed again. $body"
+          else gh issue create --title "$title" --body "$body"; fi
