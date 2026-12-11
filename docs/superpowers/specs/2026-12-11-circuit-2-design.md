@@ -126,3 +126,13 @@ Pure `eventGaps(timeline)` lists every visual event (beat, push-in, word stamp, 
 - Loops: https://blog.hootsuite.com/instagram-algorithm/
 - Sound licences (why we stay procedural): https://pixabay.com/service/license-summary/ · https://freesound.org/help/faq/ · https://kenney.nl/support · https://lottiefiles.com/page/license
 - Our earlier pacing research: `docs/research/` and the explainer-techniques note (Muller 2008, Instagram and Mosseri guidance)
+
+## Changes made while building (2026-12-11)
+
+- **Diagram → diagram cuts jolt, not whip.** These scenes carry nodes over; a whip duplicated them. Whips stay for hook → diagram and diagram → recap.
+- **Whip blur is a directional SVG blur**, not stacked copies: cleaner and cheaper.
+- **Riser is 0.95 s with a 28-frame lead** (keeps the existing "every SFX under 1 s" rule).
+- **Unspoken caption words show as faint ghosts** (28% opacity), so each line stays centred as words light up.
+- **Push-ins are gentler:** 1.2 / reveal 1.3 (the first render cut off nodes at 1.3 / 1.4).
+- **Bit stands on the side away from the node it points at.**
+- **Glows are drawn as wide faint strokes, and grain is one cached noise tile.** Blur filters made renders 3–4× slower; Circuit 2.0 is now about 1.9× the CPU of Circuit.
