@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-11-dns-root-servers",
+  "title": "The internet's phone book has 13 names, not 13 machines",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "13 root servers? No: over 1,500 computers.",
+          "tts": "Thirteen root servers? No. There are over fifteen hundred computers.",
+          "highlight": "over 1,500"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think 13 computers run the internet's address book.",
+          "tts": "Most people think 13 computers run the internet's address book.",
+          "highlight": "13 computers"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, 13 is the number of names, not machines.",
+          "tts": "Actually, 13 is the number of names, not machines.",
+          "highlight": "names, not machines"
+        },
+        {
+          "id": "p4",
+          "caption": "Twelve organizations run those 13 names.",
+          "tts": "Twelve organizations run those 13 names.",
+          "highlight": "Twelve organizations"
+        },
+        {
+          "id": "p4b",
+          "caption": "The root is the first stop when you look up a site.",
+          "tts": "The root is the first stop whenever your phone looks up a website address.",
+          "highlight": "first stop"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of 13 phone numbers, each ringing many call centres.",
+          "tts": "Think of thirteen phone numbers, each one ringing many call centres.",
+          "highlight": "many call centres"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your question is answered by a copy near you.",
+          "tts": "Your question is answered by a copy near you.",
+          "highlight": "near you"
+        },
+        {
+          "id": "p7",
+          "caption": "The root doesn't know websites. It points to .com or .org.",
+          "tts": "The root doesn't know websites. It points you to dot com, or dot org.",
+          "highlight": "points"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So one broken copy does not take the root down.",
+          "tts": "So one broken copy does not take the root down.",
+          "highlight": "one broken copy"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "13 names. Over 1,500 computers.",
+          "tts": "Thirteen names. Over fifteen hundred computers.",
+          "highlight": "Over 1,500 computers"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks the internet has 13 computers.",
+          "tts": "Send this to someone who thinks the internet has 13 computers.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "There are 13 root server identities (a to m), run by 12 independent organizations; one runs two identities",
+      "url": "https://www.icann.org/en/system/files/files/octo-010-en.pdf"
+    },
+    {
+      "claim": "The \"13\" counts identities, not machines: there are more than 1,500 anycast instances in operation worldwide",
+      "url": "https://www.icann.org/groups/rssac/faq"
+    },
+    {
+      "claim": "\"There are not 13 root servers\": each identity is served by many machines via anycast",
+      "url": "https://icann.org/news/blog/there-are-not-13-root-servers"
+    },
+    {
+      "claim": "The DNS root server is the first step in translating names such as .com into addresses; it points resolvers to the top-level domain servers",
+      "url": "https://www.cloudflare.com/learning/dns/glossary/dns-root-server"
+    }
+  ]
+}
