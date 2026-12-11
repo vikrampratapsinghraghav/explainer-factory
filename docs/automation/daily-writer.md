@@ -26,6 +26,7 @@ A wrong fact or a broken video under the page's name is the worst outcome. Five 
 For each picked idea:
 
 1. **Research.** Check every fact, number and claim against sources (the idea's links in `docs/ideas/video-ideas.md`, then fresh searches). Write `docs/research/<slug>.md`: the claim, the exact source quote or number, the link, the date you checked. If a key number can't be sourced, change the script to avoid it or drop the idea.
+   - **When a page won't open** (WebFetch fails, e.g. "host not found" in the cloud), don't stop: use WebSearch (`site:<official domain>` helps). A fact counts as sourced only if a result **from the official source's own domain** (the company, standards body, government or university that owns the fact, never a blog or aggregator) states it in its snippet; quote that snippet word for word in `docs/research/<slug>.md`, mark it `(search snippet, page not opened)`, and link that page. Two reputable press snippets that agree may stand in only for a date or a figure the official source also reports elsewhere. Anything else is unsourced: reword or drop it.
 2. **Pick the hook.** Run the `viral-hooks` skill on the idea (3 variants). Where a viral-outliers card's hook type or formula fits the topic, prefer that pattern and adapt only its mold, never its facts. Keep the variant that is true, sourced and surprising.
 3. **Write the files** in `episodes/<id>/`:
    - `script.json` — follows `script-formula.md` (hook, wrong-thing-first, the reveal, recap, CTA; 45–75 s). Every fact carries its source link.
