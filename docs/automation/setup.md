@@ -109,6 +109,6 @@ Then run the dry run in step 4: the summary lists `Targets: techsimply,techsimpl
 ## How it stays safe
 
 - `post` re-checks `qa/sync.json` and `qa/script-review.json` from the release before posting; `make` only publishes a release when every step passed.
-- At most 5 posts per IST day, at least 90 minutes apart, one run at a time; `published.json` records each post and the next run skips it.
+- Runs hourly 9 am–11 pm IST; posts when a slot (9, 12, 15, 18, 21 IST) is due, catching up after late runs; at most 5 per IST day, at least 90 minutes apart, one run at a time; a "processing failed" upload is retried once; `published.json` records each post and the next run skips it.
 - Any failed run opens a GitHub issue (GitHub emails you). A post that went out but couldn't be recorded says so in the issue title and body.
 - The cover is the video frame at 0.5 s and there is no first comment yet: the Instagram API can only take a cover image from a public URL, and comments need an extra permission (see follow-ups in the final report).

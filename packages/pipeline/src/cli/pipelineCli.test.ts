@@ -48,7 +48,7 @@ describe('runPipelineCli', () => {
   it('prints the month projection for measured minutes', async () => {
     const { deps, lines } = fakeDeps();
     expect(await runPipelineCli(['budget', '10'], deps)).toBe(0);
-    expect(JSON.parse(lines[0] ?? '')).toEqual({ projected: 1860, limit: 1800, over: true });
+    expect(JSON.parse(lines[0] ?? '')).toEqual({ projected: 1550 + 930, limit: 1800, over: true });
   });
 
   it('returns 2 with usage on bad input', async () => {
