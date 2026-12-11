@@ -26,17 +26,23 @@ export function DepthBackground({ camera }: { camera: CameraPose }) {
       <AbsoluteFill style={{ translate: `${camera.x * far}px ${camera.y * far}px`, scale: '1.04' }}>
         <Background />
         <svg width={width} height={height} style={{ position: 'absolute' }}>
-          <path
-            d={TRACES}
-            fill="none"
-            stroke={c.info}
-            strokeWidth={5}
-            strokeLinecap="round"
-            strokeDasharray="26 620"
-            strokeDashoffset={-frame * 9}
-            style={{ filter: `drop-shadow(0 0 8px ${c.info})` }}
-            opacity={0.7}
-          />
+          {[
+            { width: 18, opacity: 0.18 },
+            { width: 5, opacity: 0.75 },
+          ].map((layer) => (
+            // A wide faint stroke under a thin bright one: a glow without a costly blur filter.
+            <path
+              key={layer.width}
+              d={TRACES}
+              fill="none"
+              stroke={c.info}
+              strokeWidth={layer.width}
+              strokeLinecap="round"
+              strokeDasharray="26 620"
+              strokeDashoffset={-frame * 9}
+              opacity={layer.opacity}
+            />
+          ))}
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ translate: `${camera.x * mid}px ${camera.y * mid}px` }}>
