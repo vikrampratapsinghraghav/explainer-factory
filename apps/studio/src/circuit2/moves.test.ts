@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  countingText,
   countUp,
   drawOn,
   drift,
@@ -119,5 +120,22 @@ describe('countUp', () => {
       expect(v).toBeGreaterThanOrEqual(last);
       last = v;
     }
+  });
+});
+
+describe('countingText', () => {
+  it('counts the number inside a word and keeps its symbols', () => {
+    expect(countingText('$68M+', S - 1, S)).toBe('$0M+');
+    expect(countingText('$68M+', S + 30, S)).toBe('$68M+');
+  });
+
+  it('keeps thousands separators', () => {
+    expect(countingText('1,611', S + 30, S)).toBe('1,611');
+    expect(countingText('1,611', S - 1, S)).toBe('0');
+  });
+
+  it('leaves decimals and words without numbers alone', () => {
+    expect(countingText('2.5x', S, S)).toBe('2.5x');
+    expect(countingText('number', S, S)).toBe('number');
   });
 });

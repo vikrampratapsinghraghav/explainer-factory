@@ -41,6 +41,18 @@ export const Root = () => (
       })}
     />
     <Composition
+      id="Episode2"
+      component={Episode}
+      width={width}
+      height={height}
+      fps={fps}
+      durationInFrames={episodeDuration(sampleEpisode)}
+      defaultProps={{ ...sampleEpisode, style: 'circuit2' as const }}
+      calculateMetadata={({ props }: { props: EpisodeProps }) => ({
+        durationInFrames: episodeDuration(props),
+      })}
+    />
+    <Composition
       id="KitSheet"
       component={KitSheet}
       width={width}

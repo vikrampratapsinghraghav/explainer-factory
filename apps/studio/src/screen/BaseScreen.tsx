@@ -10,7 +10,7 @@ const { color: c, zone: z, font: f } = tokens;
 const TITLE_CHAR_WIDTH_EM = 0.62;
 
 /** Faint circuit traces in the margins (top-right corner, below the handle); never behind the stage. */
-const TRACES =
+export const TRACES =
   'M1080 150 H1010 L975 185 V330 M1080 260 H1030 V420 M0 1640 H180 L220 1680 H520 M1080 1600 H860 L820 1640 V1760 M300 1920 V1800 L340 1760 H640';
 const PADS = [
   [975, 330],

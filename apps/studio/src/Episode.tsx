@@ -1,6 +1,7 @@
-import type { Script, Storyboard, StoryboardScene, Timing } from '@ef/core';
+import type { Mouth, Script, Storyboard, StoryboardScene, Timing } from '@ef/core';
 import type { ComponentType } from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
+import { Episode2 } from './Episode2';
 import { buildTimeline, type Timeline, type TimelineScene } from './logic/timeline';
 import { DiagramScene } from './scenes/DiagramScene';
 import { HookScene } from './scenes/HookScene';
@@ -17,9 +18,13 @@ export interface EpisodeProps extends Record<string, unknown> {
   storyboard: Storyboard;
   /** Voice file inside the bundle's public dir; null to preview without sound. */
   audio: string | null;
+  /** Video style; Circuit stays the default until the owner switches. */
+  style?: 'circuit' | 'circuit2';
+  /** Voice loudness per frame, used by Circuit 2.0 (word timing, Bit's mouth). */
+  mouth?: Mouth | null;
 }
 
-const SCENES: Record<
+export const SCENES: Record<
   StoryboardScene['type'],
   ComponentType<{ scene: TimelineScene; timeline: Timeline }>
 > = {
@@ -33,7 +38,11 @@ export function episodeDuration({ script, timing, storyboard }: EpisodeProps): n
 }
 
 /** A whole episode: base screen + scenes from the storyboard + synced captions + voice. */
-export function Episode({ script, timing, storyboard, audio }: EpisodeProps) {
+export function Episode(props: EpisodeProps) {
+  return props.style === 'circuit2' ? <Episode2 {...props} /> : <EpisodeCircuit {...props} />;
+}
+
+function EpisodeCircuit({ script, timing, storyboard, audio }: EpisodeProps) {
   const timeline = buildTimeline(script, timing, storyboard, tokens.video.fps);
   return (
     <AbsoluteFill style={{ fontFamily: headFont }}>
