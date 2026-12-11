@@ -71,7 +71,6 @@ export function Bit({
         translate: `0 ${bobPx}px`,
         rotate: `${nod}deg`,
         overflow: 'visible',
-        filter: `drop-shadow(0 0 ${tokens.glow}px ${c.live}88)`,
       }}
     >
       <Arm x={52} y={110} angle={left ?? 20} side={-1} />
@@ -82,6 +81,7 @@ export function Bit({
           <rect x={148} y={py - 4} width={16} height={8} rx={2} fill={c.edge} />
         </g>
       ))}
+      <rect x={44} y={46} width={112} height={112} rx={28} fill={c.live} opacity={0.12} />
       <rect
         x={50}
         y={52}
