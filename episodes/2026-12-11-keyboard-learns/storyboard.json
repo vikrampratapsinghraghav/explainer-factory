@@ -1,0 +1,607 @@
+{
+  "episodeId": "2026-12-11-keyboard-learns",
+  "tag": "HOW KEYBOARDS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Learns, never uploads",
+        "highlight": "never uploads"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "Your keyboard learns"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Messages sent to Google?",
+        "highlight": "sent to Google?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your texts",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "local",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Step 1: on your phone",
+        "highlight": "Step 1"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "chip",
+            "kind": "ai-chip",
+            "label": "Small model learns here",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "chip",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "chip"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "chip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stays",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Your words stay put",
+        "highlight": "stay put"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "chip",
+            "kind": "ai-chip",
+            "label": "Small model",
+            "at": "top"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "chip",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "srv",
+            "style": "broken",
+            "label": "texts"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "see you at 8"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "class",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Study at home, mail corrections",
+        "highlight": "mail corrections"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Student",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Student",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Teacher",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "b",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "b"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Step 2: a small update",
+        "highlight": "small update"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "b",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "average",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Step 3: average them",
+        "highlight": "average"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          },
+          {
+            "id": "avg",
+            "kind": "lock",
+            "label": "Secure average",
+            "at": "center"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "avg",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "b",
+            "to": "avg",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "avg",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.55,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "avgsee",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "It sees only the total",
+        "highlight": "only the total"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "avg",
+            "kind": "lock",
+            "label": "Secure average",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "avg",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "avg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "noise",
+      "type": "diagram",
+      "phraseIds": [
+        "p8b"
+      ],
+      "title": {
+        "text": "Noise hides individuals",
+        "highlight": "Noise"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "avg",
+            "kind": "lock",
+            "label": "Average + noise",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "avg",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8b",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8b",
+            "at": 0.5,
+            "do": "wait",
+            "node": "avg"
+          },
+          {
+            "phrase": "p8b",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "avg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "off",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "On by default, you can switch off",
+        "highlight": "switch off"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Gboard setting",
+            "at": "center"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "show",
+            "node": "you"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.8,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Your texts stay home",
+        "highlight": "stay home"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "3 steps: train, send, average",
+            "kind": "ai-chip"
+          },
+          {
+            "text": "Small updates, not words",
+            "kind": "phone"
+          },
+          {
+            "text": "Server sees only the average",
+            "kind": "server"
+          },
+          {
+            "text": "You can turn it off"
+          }
+        ]
+      }
+    }
+  ]
+}
