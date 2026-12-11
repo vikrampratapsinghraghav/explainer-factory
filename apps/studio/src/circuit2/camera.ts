@@ -90,6 +90,11 @@ function keys(targets: CameraTarget[], sceneEnd: number): Key[] {
   return out;
 }
 
+/** Frames where the camera starts a move (push-ins and pull-backs). */
+export function cameraMoves(scene: TimelineScene, timeline: Timeline, reveal: boolean): number[] {
+  return keys(cameraTargets(scene, timeline, reveal), scene.to).map((k) => k.at);
+}
+
 const mix = (a: Pose3, b: Pose3, p: number): Pose3 => ({
   scale: a.scale + (b.scale - a.scale) * p,
   x: a.x + (b.x - a.x) * p,
