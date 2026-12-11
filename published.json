@@ -81,6 +81,15 @@
     "publishedAt": "2026-12-09T05:06:29.883Z"
   },
   {
+    "episodeId": "2026-12-09-tap-to-pay-token",
+    "platform": "instagram",
+    "account": "techsimply",
+    "username": "techsimply.explained",
+    "mediaId": "18186914395437680",
+    "permalink": "https://www.instagram.com/reel/Dgty20PTjVL/",
+    "publishedAt": "2026-12-09T05:09:18.105Z"
+  },
+  {
     "episodeId": "2026-12-08-whatsapp-cant-read",
     "platform": "instagram",
     "account": "techsimply",
@@ -115,5 +124,14 @@
     "mediaId": "18064007918804118",
     "permalink": "https://www.instagram.com/reel/Dgysgu1Rs59/",
     "publishedAt": "2026-12-11T02:50:14.320Z"
+  },
+  {
+    "episodeId": "2026-12-09-sim-swap",
+    "platform": "instagram",
+    "account": "techsimply",
+    "username": "techsimply.explained",
+    "mediaId": "18110373239632107",
+    "permalink": "https://www.instagram.com/reel/DgzBVD4PnQW/",
+    "publishedAt": "2026-12-11T05:52:05.462Z"
   }
 ]
