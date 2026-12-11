@@ -35,9 +35,11 @@ const storyboard = {
 class FakeRenderer implements Renderer {
   calls = 0;
   lastProps: unknown;
+  lastOutFile = '';
   async render({ props, outFile }: Parameters<Renderer['render']>[0]) {
     this.calls += 1;
     this.lastProps = props;
+    this.lastOutFile = outFile;
     await writeFile(outFile, 'video');
   }
 }
@@ -142,5 +144,45 @@ describe('renderEpisode', () => {
     });
     expect(steps).toEqual(['sounds:true', 'render', 'master']);
     expect(await readFile(result.outFile, 'utf8')).toBe('mastered(raw)');
+  });
+
+  describe('circuit2 style', () => {
+    const mouth = { fps: 30, frames: [0, 0.5, 0.2] };
+
+    it('writes its own video and record and passes the style and mouth to the studio', async () => {
+      await writeJsonFile(join(dir, 'mouth.json'), mouth);
+      const result = await renderEpisode(dir, { renderer, studioVersion: 'v1', style: 'circuit2' });
+      expect(result.outFile).toBe(join(dir, 'video.circuit2.mp4'));
+      expect(renderer.lastOutFile).toBe(join(dir, 'video.circuit2.partial.mp4'));
+      expect(renderer.lastProps).toMatchObject({ style: 'circuit2', mouth });
+      expect(JSON.parse(await readFile(join(dir, 'render.circuit2.json'), 'utf8')).hash).toMatch(
+        /^[a-f0-9]{64}$/,
+      );
+    });
+
+    it('works without a mouth file', async () => {
+      await renderEpisode(dir, { renderer, studioVersion: 'v1', style: 'circuit2' });
+      expect(renderer.lastProps).toMatchObject({ style: 'circuit2', mouth: null });
+    });
+
+    it('renders again when the mouth file changes', async () => {
+      await writeJsonFile(join(dir, 'mouth.json'), mouth);
+      await renderEpisode(dir, { renderer, studioVersion: 'v1', style: 'circuit2' });
+      await writeJsonFile(join(dir, 'mouth.json'), { ...mouth, frames: [1] });
+      await renderEpisode(dir, { renderer, studioVersion: 'v1', style: 'circuit2' });
+      expect(renderer.calls).toBe(2);
+    });
+  });
+
+  it('keeps the circuit render unchanged: no style props and a hash that ignores mouth.json', async () => {
+    await renderEpisode(dir, { renderer, studioVersion: 'v1' });
+    const before = JSON.parse(await readFile(join(dir, 'render.json'), 'utf8')).hash;
+    expect(renderer.lastProps).not.toHaveProperty('style');
+    expect(renderer.lastProps).not.toHaveProperty('mouth');
+    await writeJsonFile(join(dir, 'mouth.json'), { fps: 30, frames: [1] });
+    expect(await renderEpisode(dir, { renderer, studioVersion: 'v1' })).toMatchObject({
+      skipped: true,
+    });
+    expect(JSON.parse(await readFile(join(dir, 'render.json'), 'utf8')).hash).toBe(before);
   });
 });

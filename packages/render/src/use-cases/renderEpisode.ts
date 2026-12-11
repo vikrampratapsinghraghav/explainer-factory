@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import {
   allPhrases,
   EPISODE_FILES,
+  MouthSchema,
+  type Mouth,
   type Script,
   ScriptSchema,
   StoryboardSchema,
@@ -13,7 +15,7 @@ import {
 } from '@ef/core';
 import { readJsonFile, writeJsonFile } from '@ef/core/node';
 import { z } from 'zod';
-import type { Renderer } from '../ports/renderer';
+import type { EpisodeProps, Renderer, RenderStyle } from '../ports/renderer';
 
 export interface RenderEpisodeDeps {
   renderer: Renderer;
@@ -24,6 +26,8 @@ export interface RenderEpisodeDeps {
   /** Final audio pass (loudness); without it the raw render is kept. */
   master?: (inFile: string, outFile: string) => Promise<void>;
   force?: boolean;
+  /** Default `circuit`. Other styles write `video.<style>.mp4` and `render.<style>.json`. */
+  style?: RenderStyle;
 }
 
 export interface RenderEpisodeResult {
@@ -42,7 +46,9 @@ export async function renderEpisode(
   deps: RenderEpisodeDeps,
 ): Promise<RenderEpisodeResult> {
   const file = (name: string) => join(episodeDir, name);
-  const outFile = file(EPISODE_FILES.video);
+  const style = deps.style ?? 'circuit';
+  const names = styleFiles(style);
+  const outFile = file(names.video);
   const voicePath = file(EPISODE_FILES.voice);
   if (!(await exists(voicePath)))
     throw new Error(`${EPISODE_FILES.voice} not found — run pnpm voice make first`);
@@ -58,37 +64,50 @@ export async function renderEpisode(
     );
   }
 
-  const hash = await inputHash(
-    [EPISODE_FILES.script, EPISODE_FILES.storyboard, EPISODE_FILES.timing, EPISODE_FILES.voice].map(
-      file,
-    ),
-    deps.studioVersion,
-  );
-  if (
-    !deps.force &&
-    (await exists(outFile)) &&
-    (await previousHash(file(EPISODE_FILES.render))) === hash
-  ) {
+  const inputs: string[] = [
+    EPISODE_FILES.script,
+    EPISODE_FILES.storyboard,
+    EPISODE_FILES.timing,
+    EPISODE_FILES.voice,
+  ];
+  const mouthPath = file(EPISODE_FILES.mouth);
+  const withMouth = style !== 'circuit' && (await exists(mouthPath));
+  if (withMouth) inputs.push(EPISODE_FILES.mouth);
+  const version = style === 'circuit' ? deps.studioVersion : `${deps.studioVersion}:${style}`;
+  const hash = await inputHash(inputs.map(file), version);
+  if (!deps.force && (await exists(outFile)) && (await previousHash(file(names.record))) === hash) {
     return { skipped: true, outFile };
   }
 
-  const partial = file('video.partial.mp4');
+  const partial = file(names.partial);
+  const props: EpisodeProps = { script, timing, storyboard, audio: EPISODE_FILES.voice };
+  if (style !== 'circuit') {
+    const mouth: Mouth | null = withMouth ? await readJsonFile(mouthPath, MouthSchema) : null;
+    Object.assign(props, { style, mouth });
+  }
   await deps.prepareSounds?.(episodeDir);
-  await deps.renderer.render({
-    episodeDir,
-    props: { script, timing, storyboard, audio: EPISODE_FILES.voice },
-    outFile: partial,
-  });
+  await deps.renderer.render({ episodeDir, props, outFile: partial });
   if (deps.master) {
-    const mastered = file('video.mastered.partial.mp4');
+    const mastered = file(names.mastered);
     await deps.master(partial, mastered);
     await rm(partial, { force: true });
     await rename(mastered, outFile);
   } else {
     await rename(partial, outFile);
   }
-  await writeJsonFile(file(EPISODE_FILES.render), { hash, renderedAt: new Date().toISOString() });
+  await writeJsonFile(file(names.record), { hash, renderedAt: new Date().toISOString() });
   return { skipped: false, outFile };
+}
+
+/** Output file names for a style: circuit keeps the original names. */
+function styleFiles(style: RenderStyle) {
+  const tag = style === 'circuit' ? '' : `.${style}`;
+  return {
+    video: tag ? `video${tag}.mp4` : EPISODE_FILES.video,
+    record: tag ? `render${tag}.json` : EPISODE_FILES.render,
+    partial: `video${tag}.partial.mp4`,
+    mastered: `video${tag}.mastered.partial.mp4`,
+  };
 }
 
 /** The voice (timing.json) must be made from this exact script, or captions and audio drift apart. */

@@ -17,8 +17,9 @@ Automated pipeline that makes short animated Hindi / Hinglish explainer videos (
 - `pnpm voice make episodes/<id>/script.json` — voice.wav + timing.json + mouth.json
 - `pnpm qa script episodes/<id>` — script vs `docs/ideas/script-formula.md` (pass/warn/fail), writes `qa/script-review.json`; exit 1 on fail. Then the `review-script` skill for judgment checks
 - `pnpm qa sync episodes/<id>` — caption-vs-voice sync check (≤ 50 ms), writes `qa/sync.json`
-- `pnpm render episodes/<id> [--force]` — `video.mp4` from script + storyboard + voice (skips if unchanged)
+- `pnpm render episodes/<id> [--force] [--style circuit2]` — `video.mp4` from script + storyboard + voice (skips if unchanged); `--style circuit2` writes `video.circuit2.mp4` in the Circuit 2.0 trial style (not the default)
 - `pnpm render:queued episodes/<id>` — same, but waits its turn when several sessions render at once
+- `pnpm qa compare episodes/<id>` — `qa/side-by-side.mp4` + `.png`: circuit (left) vs circuit2 (right), for review
 - `pnpm qa sheet episodes/<id>` — `qa/sheet.png`, a frame every 2 s: look at it before calling a video done (the `review-video` skill runs sync + sheet + the clarity checklist)
 - `pnpm cover episodes/<id> [--force]` — `cover.png` (1080×1920 Reel cover) from `cover.json` (3–6 word `title`, `highlight`, `tag`, 1–3 kit `nodes`); skips if unchanged. Title and icons stay inside the 4:5 grid and 1:1 crops
 - `pnpm cover grid episodes` — `episodes/covers-grid.png`, every cover as the profile grid shows it (3 across, 4:5)
