@@ -34,11 +34,11 @@ jobs:
       MODE: ${{ ((github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'schedule' && vars.POSTING_ENABLED == 'true')) && 'live' || 'dry' }}
       HAS_PUBLISHER: ${{ secrets.PUBLISHER_REPO_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check out publisher
         if: env.HAS_PUBLISHER == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: vikrampratapsinghraghav/publisher
           token: ${{ secrets.PUBLISHER_REPO_TOKEN }}
