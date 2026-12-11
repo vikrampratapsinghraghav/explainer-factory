@@ -112,3 +112,16 @@ Then run the dry run in step 4: the summary lists `Targets: techsimply,techsimpl
 - Runs hourly 9 am–11 pm IST; posts when a slot (9, 12, 15, 18, 21 IST) is due, catching up after late runs; at most 5 per IST day, at least 90 minutes apart, one run at a time; a "processing failed" upload is retried once; `published.json` records each post and the next run skips it.
 - Any failed run opens a GitHub issue (GitHub emails you). A post that went out but couldn't be recorded says so in the issue title and body.
 - The cover is the video frame at 0.5 s and there is no first comment yet: the Instagram API can only take a cover image from a public URL, and comments need an extra permission (see follow-ups in the final report).
+
+## 7. Let Instagram fetch the video from a public link (recommended)
+
+Direct uploads from GitHub's servers fail often ("ProcessingFailedError"). With this secret, each post first puts `video.mp4` and `cover.png` in a temporary release of the public repo `vikrampratapsinghraghav/techsimply-media`; Instagram fetches them from there, and the release is deleted once the Reel is live (kept after a failure so the next hourly run can retry). YouTube and Facebook still upload the file.
+
+1. Create a fine-grained token at github.com → Settings → Developer settings → Fine-grained tokens: repository access **only** `techsimply-media`, permission **Contents: Read and write**, expiry up to a year.
+2. Save it without printing it:
+
+```bash
+pbpaste | gh secret set MEDIA_REPO_TOKEN -R vikrampratapsinghraghav/explainer-factory
+```
+
+Without this secret the post job keeps the old direct upload.
