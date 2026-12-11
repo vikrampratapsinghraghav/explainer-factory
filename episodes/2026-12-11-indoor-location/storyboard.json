@@ -1,0 +1,552 @@
+{
+  "episodeId": "2026-12-11-indoor-location",
+  "tag": "HOW MAPS WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "GPS is only one clue",
+        "highlight": "one clue"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "4 clues find you"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Satellites inside a mall?",
+        "highlight": "inside a mall?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "GPS satellite",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "sat",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "sat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blocked",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Indoors, GPS drops out",
+        "highlight": "drops out"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom"
+          },
+          {
+            "id": "sat",
+            "kind": "satellite",
+            "label": "GPS satellite",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "sat",
+            "to": "you",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "sat",
+            "state": "offline"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "routers",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "It sees Wi-Fi routers",
+        "highlight": "Wi-Fi routers"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom"
+          },
+          {
+            "id": "r1",
+            "kind": "wifi-router",
+            "label": "Router A",
+            "at": "top-left"
+          },
+          {
+            "id": "r2",
+            "kind": "wifi-router",
+            "label": "Router B",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "r1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "r2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "show",
+            "node": "r1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "show",
+            "node": "r2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "draw",
+            "link": "l2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lamp",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Routers are lamp posts",
+        "highlight": "lamp posts"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom"
+          },
+          {
+            "id": "r1",
+            "kind": "wifi-router",
+            "label": "Fixed address",
+            "at": "top-left"
+          },
+          {
+            "id": "r2",
+            "kind": "wifi-router",
+            "label": "Fixed address",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "r1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "r2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "r1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "r2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "A giant map of routers",
+        "highlight": "giant map"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Map of router spots",
+            "at": "top"
+          },
+          {
+            "id": "r1",
+            "kind": "wifi-router",
+            "label": "Router",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "r1",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "show",
+            "node": "db"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "built",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Phones built the map",
+        "highlight": "Phones"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Map of router spots",
+            "at": "top"
+          },
+          {
+            "id": "r1",
+            "kind": "wifi-router",
+            "label": "Router",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "r1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "db",
+            "style": "request",
+            "label": "anonymous"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookup",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "See routers, look them up",
+        "highlight": "look them up"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your iPhone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Map of router spots",
+            "at": "top"
+          },
+          {
+            "id": "r1",
+            "kind": "wifi-router",
+            "label": "Router",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "r1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "db",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "db",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.9,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "optout",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Owners can opt out",
+        "highlight": "opt out"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "r1",
+            "kind": "wifi-router",
+            "label": "Renamed router",
+            "at": "bottom-left"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Map of router spots",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "r1",
+            "to": "db",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "r1"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "state",
+            "node": "r1",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A map of routers",
+        "highlight": "routers"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "GPS is only 1 of 4 clues",
+            "kind": "satellite"
+          },
+          {
+            "text": "Phone notices nearby routers",
+            "kind": "wifi-router"
+          },
+          {
+            "text": "Looks them up in a map",
+            "kind": "database"
+          },
+          {
+            "text": "Owners can opt out",
+            "kind": "lock"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "episodeId": "2026-12-11-password-hashing",
+  "title": "A good site never stores your password",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A well-built website never stores your password.",
+          "tts": "A well-built website never stores your password.",
+          "highlight": "never stores"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the site keeps your password in a list.",
+          "tts": "Most people think the site keeps your password in a list.",
+          "highlight": "in a list"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it stores a scrambled fingerprint, called a hash.",
+          "tts": "Actually, it stores a scrambled fingerprint, called a hash.",
+          "highlight": "scrambled fingerprint"
+        },
+        {
+          "id": "p4",
+          "caption": "That fingerprint can't be turned back into your password.",
+          "tts": "That fingerprint can't be turned back into your password.",
+          "highlight": "can't be turned back"
+        },
+        {
+          "id": "p4b",
+          "caption": "So a stolen list holds fingerprints, not passwords.",
+          "tts": "So if the list is stolen, it holds fingerprints, not passwords.",
+          "highlight": "not passwords"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a meat grinder: steak in, mince out, no way back.",
+          "tts": "Think of a meat grinder: steak in, mince out, no way back.",
+          "highlight": "no way back"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "When you log in, it grinds what you typed and compares.",
+          "tts": "When you log in, it grinds what you typed and compares.",
+          "highlight": "compares"
+        },
+        {
+          "id": "p7",
+          "caption": "A random pinch of salt makes identical passwords look different.",
+          "tts": "A random pinch of salt makes identical passwords look different.",
+          "highlight": "salt"
+        },
+        {
+          "id": "p8",
+          "caption": "OWASP advises 19 megabytes of memory for every guess.",
+          "tts": "OWASP advises nineteen megabytes of memory for every single guess.",
+          "highlight": "19 megabytes"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "If a site emails your old password, it stored it.",
+          "tts": "If a site emails your old password, it stored it.",
+          "highlight": "stored it"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Fingerprints stored. Passwords never.",
+          "tts": "Fingerprints stored. Passwords never.",
+          "highlight": "never"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who reuses one password everywhere.",
+          "tts": "Send this to someone who reuses one password everywhere.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Memorized secrets (passwords) shall be stored in a form resistant to offline attacks: salted and hashed using a suitable one-way key derivation function",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+    },
+    {
+      "claim": "OWASP recommends Argon2id with a minimum of 19 MiB of memory, 2 iterations and 1 degree of parallelism",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    }
+  ]
+}

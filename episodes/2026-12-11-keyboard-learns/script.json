@@ -1,0 +1,132 @@
+{
+  "episodeId": "2026-12-11-keyboard-learns",
+  "title": "Your keyboard learns without uploading your texts",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your keyboard learns from you without uploading your texts.",
+          "tts": "Your keyboard learns from you without uploading your texts.",
+          "highlight": "without uploading"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think learning means your messages go to Google.",
+          "tts": "Most people think learning means your messages go to Google.",
+          "highlight": "go to Google"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it takes 3 steps. Step one is on your phone.",
+          "tts": "Actually, it takes three steps. Step one happens on your own phone.",
+          "highlight": "3 steps"
+        },
+        {
+          "id": "p4",
+          "caption": "What you type stays there.",
+          "tts": "What you type stays on the phone.",
+          "highlight": "stays there"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of students who study at home and mail only corrections.",
+          "tts": "Think of students who study at home and mail only corrections.",
+          "highlight": "only corrections"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Step two: your phone sends a small update, not your words.",
+          "tts": "Step two: your phone sends a small update, not your words.",
+          "highlight": "small update"
+        },
+        {
+          "id": "p7",
+          "caption": "Step three: Google's computer averages updates from many phones.",
+          "tts": "Step three: Google's computer averages updates from many phones.",
+          "highlight": "averages"
+        },
+        {
+          "id": "p8",
+          "caption": "Secure averaging is built so it sees only the combined result.",
+          "tts": "Secure averaging is designed so that it sees only the combined result.",
+          "highlight": "combined result"
+        },
+        {
+          "id": "p8b",
+          "caption": "Added noise also stops it memorizing one person.",
+          "tts": "Added mathematical noise also stops the model from memorizing one person.",
+          "highlight": "noise"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That setting is on by default, and you can turn it off.",
+          "tts": "That setting is on by default, and you can turn it off.",
+          "highlight": "turn it off"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Your keyboard learns. Your texts stay home.",
+          "tts": "Your keyboard learns. Your texts stay home.",
+          "highlight": "stay home"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks keyboards upload everything.",
+          "tts": "Send this to someone who thinks keyboards upload everything.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Gboard uses federated learning in 3 steps: phones train a model locally, upload updates, and the server averages them, while raw training data such as typing content stays on each device",
+      "url": "https://arxiv.org/abs/2306.14793"
+    },
+    {
+      "claim": "The server averages the model updates from many devices; secure aggregation lets it compute the mean update without seeing individual devices' updates",
+      "url": "https://arxiv.org/abs/2306.14793"
+    },
+    {
+      "claim": "Differential privacy (DP-FTRL) bounds how much the model can memorize content unique to one person",
+      "url": "https://arxiv.org/abs/2306.14793"
+    },
+    {
+      "claim": "Federated learning for Gboard is on by default and can be turned off at any time",
+      "url": "https://support.google.com/gboard/answer/12373137"
+    }
+  ]
+}

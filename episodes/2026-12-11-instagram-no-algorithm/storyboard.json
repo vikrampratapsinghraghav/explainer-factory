@@ -1,0 +1,572 @@
+{
+  "episodeId": "2026-12-11-instagram-no-algorithm",
+  "tag": "HOW INSTAGRAM WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Not one. At least 4.",
+        "highlight": "At least 4."
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "At least 4 rankers"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One secret formula?",
+        "highlight": "One secret formula?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your feed",
+            "at": "bottom"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "One secret formula?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "split",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Four places, four rankers",
+        "highlight": "four rankers"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "feed",
+            "kind": "server",
+            "label": "Feed",
+            "at": "top-left"
+          },
+          {
+            "id": "stories",
+            "kind": "server",
+            "label": "Stories",
+            "at": "top-right"
+          },
+          {
+            "id": "explore",
+            "kind": "server",
+            "label": "Explore",
+            "at": "bottom-left"
+          },
+          {
+            "id": "reels",
+            "kind": "server",
+            "label": "Reels",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "feed"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "show",
+            "node": "stories"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "show",
+            "node": "explore"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "show",
+            "node": "reels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mosseri",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "No one algorithm",
+        "highlight": "No one"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "feed",
+            "kind": "server",
+            "label": "Feed",
+            "at": "top-left"
+          },
+          {
+            "id": "stories",
+            "kind": "server",
+            "label": "Stories",
+            "at": "top-right"
+          },
+          {
+            "id": "explore",
+            "kind": "server",
+            "label": "Explore",
+            "at": "bottom-left"
+          },
+          {
+            "id": "reels",
+            "kind": "server",
+            "label": "Reels",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "feed"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "stories"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "explore"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "reels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chefs",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Separate chefs, own recipes",
+        "highlight": "own recipes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "feed",
+            "kind": "server",
+            "label": "Chef 1",
+            "at": "top-left"
+          },
+          {
+            "id": "explore",
+            "kind": "server",
+            "label": "Chef 2",
+            "at": "top-right"
+          },
+          {
+            "id": "reels",
+            "kind": "server",
+            "label": "Chef 3",
+            "at": "bottom"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "feed"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "explore"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "reels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Feed: people you follow",
+        "highlight": "you follow"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Feed + Stories",
+            "at": "top"
+          },
+          {
+            "id": "acc",
+            "kind": "person",
+            "label": "Accounts you follow",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "acc",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "explore",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Explore: new accounts",
+        "highlight": "new accounts"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Explore",
+            "at": "top"
+          },
+          {
+            "id": "acc",
+            "kind": "person",
+            "label": "Accounts you don't follow",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "acc",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "engage",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Engagement counts more here",
+        "highlight": "counts more"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Likes, shares, saves",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Explore",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Watch time, likes, sends",
+        "highlight": "sends"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "w",
+            "kind": "phone",
+            "label": "Watch time",
+            "at": "bottom-left"
+          },
+          {
+            "id": "l",
+            "kind": "phone",
+            "label": "Likes",
+            "at": "bottom"
+          },
+          {
+            "id": "s",
+            "kind": "phone",
+            "label": "Sends",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Ranking",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "w",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "l",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "s",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Many small ones",
+        "highlight": "Many small ones"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Feed, Stories, Explore, Reels: each ranks on its own",
+            "kind": "server"
+          },
+          {
+            "text": "Feed leans on people you follow",
+            "kind": "person"
+          },
+          {
+            "text": "Explore shows new accounts",
+            "kind": "phone"
+          },
+          {
+            "text": "Watch time, likes, sends"
+          }
+        ]
+      }
+    }
+  ]
+}
