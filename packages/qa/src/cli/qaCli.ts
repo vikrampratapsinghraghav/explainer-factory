@@ -5,12 +5,13 @@ export interface QaCliDeps {
   sync(episodeDir: string): Promise<SyncReport>;
   sheet(episodeDir: string): Promise<string>;
   script(episodeDir: string): Promise<ScriptReview>;
+  compare(episodeDir: string): Promise<{ video: string; sheet: string }>;
   out(line: string): void;
   err(line: string): void;
 }
 
-const USAGE = 'usage: qa sync|sheet|script episodes/<id>';
-const COMMANDS = ['sync', 'sheet', 'script'];
+const USAGE = 'usage: qa sync|sheet|script|compare episodes/<id>';
+const COMMANDS = ['sync', 'sheet', 'script', 'compare'];
 
 /** Parses `qa <check> <episodeDir>` and returns the process exit code (1 = check failed). */
 export async function runQaCli(argv: string[], deps: QaCliDeps): Promise<number> {
@@ -21,6 +22,7 @@ export async function runQaCli(argv: string[], deps: QaCliDeps): Promise<number>
   }
   if (command === 'sheet') return runSheet(episodeDir, deps);
   if (command === 'script') return runScript(episodeDir, deps);
+  if (command === 'compare') return runCompare(episodeDir, deps);
   try {
     const report = await deps.sync(episodeDir);
     if (report.pass) {
@@ -65,6 +67,18 @@ async function runScript(episodeDir: string, deps: QaCliDeps): Promise<number> {
     return 1;
   } catch (error) {
     deps.err(`qa script failed: ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
+}
+
+async function runCompare(episodeDir: string, deps: QaCliDeps): Promise<number> {
+  try {
+    const { video, sheet } = await deps.compare(episodeDir);
+    deps.out(`side by side (left: circuit, right: circuit2): ${video}`);
+    deps.out(`sheet: ${sheet}`);
+    return 0;
+  } catch (error) {
+    deps.err(`qa compare failed: ${error instanceof Error ? error.message : String(error)}`);
     return 1;
   }
 }
