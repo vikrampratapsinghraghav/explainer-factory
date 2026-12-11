@@ -20,15 +20,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `ai-chip`, `server`, chat bubbles. Say "the model itself" (ChatGPT can browse).
 - [x] 17 · Ticketmaster crash — 3.5 billion requests in one morning. → 2026-12-09-ticketmaster-crash
   - Kit: `queue`, `load-balancer`, `server`, `person`. Number: 3.5B requests, 4× the previous peak.
-- [ ] 18 · Indoor location — No GPS indoors, but your phone still knows where you are.
+- [x] 18 · Indoor location — No GPS indoors, but your phone still knows where you are. → 2026-12-11-indoor-location
   - Kit: `phone`, `wifi-router`, `server`, `database`, `map-pin`.
-- [ ] 19 · Password hashing — Your bank doesn't know your password.
+- [x] 19 · Password hashing — Your bank doesn't know your password. → 2026-12-11-password-hashing
   - Kit: `laptop`, `database`, `lock`, `key`. Number: Argon2id ≥ 19 MiB per guess (OWASP).
-- [ ] 21 · Gboard learns on your phone — Your keyboard learns from you without sending what you type.
+- [x] 21 · Gboard learns on your phone — Your keyboard learns from you without sending what you type. → 2026-12-11-keyboard-learns
   - Kit: `phone` ×3, `server`, `lock`, `ai-chip`.
-- [ ] 24 · Instagram has no single algorithm — There is no Instagram algorithm.
+- [x] 24 · Instagram has no single algorithm — There is no Instagram algorithm. → 2026-12-11-instagram-no-algorithm
   - Kit: `phone`, `server` ×4. "Thousands" of signals.
-- [ ] 25 · 13 root servers — The internet's phone book has 13 names and 2,058 machines.
+- [x] 25 · 13 root servers — The internet's phone book has 13 names and 2,058 machines. → 2026-12-11-dns-root-servers
   - Kit: `internet`, `server`, `database`. Re-check the instance count on root-servers.org the day you write it.
 - [ ] 26 · Cloud copies — Your cloud file exists in at least 3 places.
   - Kit: `cloud-storage`, `database` ×3, `internet`. Don't say "your photos are on S3".
