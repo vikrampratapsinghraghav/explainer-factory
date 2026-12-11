@@ -61,15 +61,20 @@ export function DepthBackground({ camera }: { camera: CameraPose }) {
   );
 }
 
-/** Light film grain: one noise filter whose seed changes each frame. */
+const GRAIN_TILE = 256;
+/** One noise tile, drawn once by the browser and cached as an image. */
+const GRAIN_URL = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='${GRAIN_TILE}' height='${GRAIN_TILE}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`,
+)}")`;
+
+/** Light film grain: a cached noise tile, jumped to a new seeded offset each frame. */
 function Grain() {
   const frame = useCurrentFrame();
+  const dx = Math.floor(random(`gx${frame}`) * GRAIN_TILE);
+  const dy = Math.floor(random(`gy${frame}`) * GRAIN_TILE);
   return (
-    <svg width={width} height={height} style={{ position: 'absolute', opacity: 0.06 }}>
-      <filter id="c2-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={frame % 12} />
-      </filter>
-      <rect width={width} height={height} filter="url(#c2-grain)" />
-    </svg>
+    <AbsoluteFill
+      style={{ backgroundImage: GRAIN_URL, backgroundPosition: `${dx}px ${dy}px`, opacity: 0.06 }}
+    />
   );
 }

@@ -9,8 +9,8 @@ export const circuit2 = {
     lineHeight: 1.12,
   },
   camera: {
-    push: 1.3,
-    revealPush: 1.4,
+    push: 1.2,
+    revealPush: 1.3,
     hookPush: 1.15,
     hookPushDelay: 10,
     pushFrames: 18,
