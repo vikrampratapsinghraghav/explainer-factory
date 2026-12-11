@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-11-indoor-location",
+  "title": "Indoors, your phone finds you with Wi-Fi",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your phone uses 4 clues to find you. GPS is one.",
+          "tts": "Your phone uses four clues to find you. GPS is just one of them.",
+          "highlight": "GPS is one"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think it is all satellites, even inside a mall.",
+          "tts": "Most people think it is all satellites, even when you are inside a mall.",
+          "highlight": "all satellites"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, indoors GPS is often not available.",
+          "tts": "Actually, indoors, GPS is often not available, because walls get in the way.",
+          "highlight": "not available"
+        },
+        {
+          "id": "p4",
+          "caption": "So it adds Bluetooth, cell towers and Wi-Fi router boxes.",
+          "tts": "So it adds Bluetooth, cell towers, and nearby Wi-Fi router boxes.",
+          "highlight": "Wi-Fi router boxes"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of each router as a lamp post with a known address.",
+          "tts": "Think of each router as a lamp post with a known address.",
+          "highlight": "known address"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Apple keeps a giant map of where those routers sit.",
+          "tts": "Apple keeps a giant map of where those routers sit.",
+          "highlight": "giant map"
+        },
+        {
+          "id": "p7",
+          "caption": "iPhones help build it, anonymously, by reporting routers they pass.",
+          "tts": "iPhones help build it, anonymously, by reporting routers they pass.",
+          "highlight": "by reporting routers"
+        },
+        {
+          "id": "p8",
+          "caption": "Your phone checks which routers it sees, then looks them up.",
+          "tts": "Your phone checks which routers it sees, then looks them up.",
+          "highlight": "looks them up"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Router owners can opt out by renaming their Wi-Fi.",
+          "tts": "Router owners can opt out of the map, just by renaming their Wi-Fi.",
+          "highlight": "opt out"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "No satellites needed. Just a map of routers.",
+          "tts": "No satellites needed. Just a map of routers.",
+          "highlight": "map of routers"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks Wi-Fi only gives internet.",
+          "tts": "Send this to someone who thinks Wi-Fi only gives internet.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Location Services uses 4 clues, GPS, Bluetooth, and crowd-sourced Wi-Fi hotspot and mobile phone tower locations, to work out where a device is",
+      "url": "https://www.apple.com/legal/privacy/data/en/location-services/"
+    },
+    {
+      "claim": "iPhone periodically sends the locations of nearby Wi-Fi hotspots to Apple, anonymously and encrypted, to improve the crowd-sourced database",
+      "url": "https://www.apple.com/legal/privacy/data/en/location-services/"
+    },
+    {
+      "claim": "Without GPS, such as indoors, an iPhone can work out its location from Wi-Fi hotspot and cell tower data (2011 statement)",
+      "url": "https://www.apple.com/newsroom/2011/04/27Apple-Q-A-on-Location-Data/"
+    },
+    {
+      "claim": "Wi-Fi access point owners can opt out of the database by renaming the network",
+      "url": "https://support.apple.com/en-us/HT203033"
+    }
+  ]
+}
