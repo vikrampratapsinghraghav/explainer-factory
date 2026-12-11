@@ -21,5 +21,7 @@ describe('writeSoundKit', () => {
     }
     const music = await readWavFile(join(dir, SOUND_KIT_FILES.music));
     expect(music.samples.length / music.sampleRate).toBeCloseTo(16, 0);
+    const music2 = await readWavFile(join(dir, SOUND_KIT_FILES.music2));
+    expect(music2.samples.length / music2.sampleRate).toBeCloseTo(16, 0);
   });
 });
