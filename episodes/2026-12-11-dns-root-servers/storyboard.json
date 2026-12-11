@@ -1,0 +1,552 @@
+{
+  "episodeId": "2026-12-11-dns-root-servers",
+  "tag": "HOW THE INTERNET WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Over 1,500 machines",
+        "highlight": "1,500"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "internet",
+        "label": "13 names · 1,500+ machines"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "13 computers?",
+        "highlight": "13 computers?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "13 computers?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "13 names, many machines",
+        "highlight": "many machines"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "name",
+            "kind": "database",
+            "label": "13 names (a to m)",
+            "at": "top"
+          },
+          {
+            "id": "m1",
+            "kind": "server",
+            "label": "Computers: 1,500+",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "name",
+            "to": "m1",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "name"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.35,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "show",
+            "node": "m1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "m1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Twelve organizations",
+        "highlight": "Twelve"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "name",
+            "kind": "database",
+            "label": "13 names (a to m)",
+            "at": "top"
+          },
+          {
+            "id": "ops",
+            "kind": "person",
+            "label": "12 organizations",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ops",
+            "to": "name",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "show",
+            "node": "ops"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "type": "diagram",
+      "phraseIds": [
+        "p4b"
+      ],
+      "title": {
+        "text": "The first stop",
+        "highlight": "first stop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "root",
+            "kind": "server",
+            "label": "Root",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "root",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4b",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p4b",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "root"
+          }
+        ]
+      }
+    },
+    {
+      "id": "callcentres",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "One number, many call centres",
+        "highlight": "many call centres"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "name",
+            "kind": "database",
+            "label": "One phone number",
+            "at": "top"
+          },
+          {
+            "id": "c1",
+            "kind": "server",
+            "label": "Call centre",
+            "at": "bottom-left"
+          },
+          {
+            "id": "c2",
+            "kind": "server",
+            "label": "Call centre",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "name",
+            "to": "c1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "name",
+            "to": "c2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "name"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "c1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "c2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "near",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "The nearest copy answers",
+        "highlight": "nearest copy"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "far",
+            "kind": "server",
+            "label": "Copy far away",
+            "at": "top-left"
+          },
+          {
+            "id": "near",
+            "kind": "server",
+            "label": "Copy near you",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "far",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "near",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "far",
+            "state": "offline"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "near"
+          }
+        ]
+      }
+    },
+    {
+      "id": "points",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "The root only points",
+        "highlight": "only points"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "root",
+            "kind": "server",
+            "label": "Root",
+            "at": "top"
+          },
+          {
+            "id": "tld",
+            "kind": "server",
+            "label": ".com, .org servers",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "root",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "root",
+            "to": "tld",
+            "style": "reply",
+            "label": "go here"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "tld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "broken",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "One copy fails, nobody notices",
+        "highlight": "One copy fails"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Copy A",
+            "at": "top-left"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Copy B",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "a",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "b",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "state",
+            "node": "a",
+            "state": "error"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.75,
+            "do": "state",
+            "node": "b",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "13 names. 1,500+ computers.",
+        "highlight": "1,500+"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "13 names, not 13 machines",
+            "kind": "database"
+          },
+          {
+            "text": "Run by 12 organizations",
+            "kind": "person"
+          },
+          {
+            "text": "Over 1,500 computers worldwide",
+            "kind": "server"
+          },
+          {
+            "text": "The root only points you onward",
+            "kind": "internet"
+          }
+        ]
+      }
+    }
+  ]
+}
