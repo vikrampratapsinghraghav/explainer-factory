@@ -73,6 +73,14 @@ fi
 status=0
 publisher "$@" --yes --confirm "$code" || status=$?
 log="$PUBLISHER_CONFIG_DIR/posts.jsonl"
+# Instagram sometimes answers "ProcessingFailedError" and accepts the same file a minute later.
+# Retry once, only when nothing went out, so no target can get the Reel twice.
+if [ "$status" -ne 0 ] && ! grep -q '"status":"published"' "$log" 2>/dev/null; then
+  echo "Nothing posted on the first try; retrying once in 60 s." >> "$summary"
+  sleep 60
+  status=0
+  publisher "$@" --yes --confirm "$code" || status=$?
+fi
 if grep -q '"status":"published"' "$log" 2>/dev/null; then
   echo "posted=true" >> "$out"
   PUBLISHER_LOG="$log" pnpm -s published sync

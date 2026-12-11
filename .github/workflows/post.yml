@@ -1,15 +1,12 @@
 name: post
 
-# 5 slots a day (≈ 9 am, 12 pm, 3 pm, 6 pm, 9 pm IST): the oldest released episode not yet in
-# published.json goes to Instagram (and YouTube / Facebook once connected). Scheduled runs post for real only when the repo variable
-# POSTING_ENABLED is 'true'; until then they are dry runs.
+# Runs hourly from ≈ 9 am to 11 pm IST (minute 17, away from GitHub's busy :00/:30). Each run
+# posts the oldest released episode not yet in published.json to Instagram (and YouTube / Facebook
+# once connected) when a slot (9, 12, 15, 18, 21 IST) is due; a late run catches up, 90 min apart.
+# Scheduled runs post for real only when the repo variable POSTING_ENABLED is 'true'.
 on:
   schedule:
-    - cron: '30 3 * * *'
-    - cron: '30 6 * * *'
-    - cron: '30 9 * * *'
-    - cron: '30 12 * * *'
-    - cron: '30 15 * * *'
+    - cron: '17 3-17 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
