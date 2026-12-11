@@ -105,7 +105,7 @@ jobs:
           title="post failed${EPISODE:+: $EPISODE}"
           body="$note Logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           # Hourly runs retry the same episode; add to its open issue instead of opening one per hour.
-          open=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
-            --jq "map(select(.title == \"$title\"))[0].number // empty")
+          open=$(gh issue list --state open --author app/github-actions --json number,title \
+            | jq -r --arg t "$title" 'map(select(.title == $t))[0].number // empty')
           if [ -n "$open" ]; then gh issue comment "$open" --body "Failed again. $body"
           else gh issue create --title "$title" --body "$body"; fi
