@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-11-instagram-no-algorithm",
+  "title": "There is no single Instagram algorithm",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Instagram's algorithm isn't one recipe. It's at least 4.",
+          "tts": "Instagram's algorithm isn't one recipe. It's at least four.",
+          "highlight": "at least 4"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think one secret formula decides what you see.",
+          "tts": "Most people think one secret formula decides what you see.",
+          "highlight": "one secret formula"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, Feed, Stories, Explore and Reels each rank differently.",
+          "tts": "Actually, Feed, Stories, Explore and Reels each rank differently.",
+          "highlight": "each rank differently"
+        },
+        {
+          "id": "p4",
+          "caption": "Instagram's head says no single recipe ranks everything.",
+          "tts": "Instagram's head, Adam Mosseri, says there's no one algorithm, no single recipe, that ranks everything.",
+          "highlight": "no single recipe"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of separate chefs, each cooking from their own recipe.",
+          "tts": "Think of separate chefs in one kitchen, each cooking from their own recipe.",
+          "highlight": "own recipe"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Feed and Stories lean on accounts you already follow.",
+          "tts": "Feed and Stories mostly lean on accounts you already follow.",
+          "highlight": "already follow"
+        },
+        {
+          "id": "p7",
+          "caption": "Explore mostly shows accounts you don't follow yet.",
+          "tts": "Explore, though, mostly shows you accounts you don't follow yet.",
+          "highlight": "don't follow yet"
+        },
+        {
+          "id": "p8",
+          "caption": "There, likes, comments, shares and saves count for more.",
+          "tts": "There, likes, comments, shares and saves count for much more.",
+          "highlight": "count for more"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Top signals Instagram names: watch time, likes, and sends.",
+          "tts": "The top signals Instagram names are watch time, likes per reach, and sends per reach.",
+          "highlight": "sends"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Not one recipe. Many small ones.",
+          "tts": "Not one recipe. Many small ones.",
+          "highlight": "Many small ones"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks one secret recipe runs Instagram.",
+          "tts": "Send this to someone who thinks one secret recipe runs Instagram.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Instagram does not use one algorithm: at least 4 parts of the app (Feed, Stories, Explore, Reels, plus Search) each use their own, tailored to how people use them",
+      "url": "https://about.instagram.com/blog/announcements/instagram-ranking-explained"
+    },
+    {
+      "claim": "Feed and Stories mostly rank content from accounts people follow; Explore surfaces content from accounts they do not already follow, and post engagement such as likes, comments, shares and saves counts more in Explore",
+      "url": "https://about.instagram.com/blog/announcements/shedding-more-light-on-how-instagram-works"
+    },
+    {
+      "claim": "Adam Mosseri says there is no one algorithm that ranks all content on Instagram",
+      "url": "https://about.instagram.com/blog/announcements/shedding-more-light-on-how-instagram-works"
+    },
+    {
+      "claim": "Mosseri names watch time, likes per reach and sends per reach as the main ranking signals (2025)",
+      "url": "https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/"
+    }
+  ]
+}
