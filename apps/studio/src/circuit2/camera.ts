@@ -23,7 +23,7 @@ export interface CameraPose {
 const cam = circuit2.camera;
 const { stage } = tokens.zone;
 /** The camera scales around the middle of the stage. */
-const CAMERA_ORIGIN = {
+export const CAMERA_ORIGIN = {
   x: (stage.left + stage.right) / 2,
   y: (stage.top + stage.bottom) / 2,
 };

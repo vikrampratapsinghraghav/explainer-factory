@@ -26,5 +26,5 @@ export const circuit2 = {
   stamp: { from: 1.6, frames: 6 },
   pulse: { frames: 24, toScale: 2.2 },
   countFrames: 18,
-  bit: { x: 820, y: 1120, scale: 0.55 },
+  bit: { x: 850, y: 1110, scale: 1 },
 } as const;

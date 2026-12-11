@@ -113,3 +113,14 @@ export function pulseRing(f: number, start: number): { scale: number; opacity: n
 export function countUp(f: number, start: number, value: number, frames = m.countFrames): number {
   return Math.round(value * eased(f, start, frames, Easing.out(Easing.cubic)));
 }
+
+/** "$68M+" counts up as "$0M+" … "$68M+" when the word is stamped; "1,611" keeps its commas; decimals stay as they are. */
+export function countingText(text: string, frame: number, start: number): string {
+  const match = /^(\D*)(\d[\d,.]*\d|\d)(.*)$/.exec(text);
+  if (!match) return text;
+  const [, before = '', digits = '0', after = ''] = match;
+  if (digits.includes('.')) return text;
+  const value = countUp(frame, start, Number(digits.replaceAll(',', '')));
+  const shown = digits.includes(',') ? value.toLocaleString('en-US') : String(value);
+  return `${before}${shown}${after}`;
+}
