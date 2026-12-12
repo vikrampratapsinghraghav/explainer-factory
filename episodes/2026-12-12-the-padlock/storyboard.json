@@ -1,0 +1,460 @@
+{
+  "episodeId": "2026-12-12-the-padlock",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Padlock ≠ safe",
+        "highlight": "safe"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Browser padlock"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A trusted site?",
+        "highlight": "trusted"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Site with padlock",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "state",
+            "node": "site",
+            "state": "done"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "The line is locked",
+        "highlight": "locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "l",
+            "kind": "lock",
+            "label": "Locked line",
+            "at": "top"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "l",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "l",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "l"
+          }
+        ]
+      }
+    },
+    {
+      "id": "envelope",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A sealed envelope",
+        "highlight": "envelope"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "l",
+            "kind": "lock",
+            "label": "Sealed",
+            "at": "top"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Who wrote it?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "l",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "l",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "l"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "state",
+            "node": "site",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scam",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Scam sites too",
+        "highlight": "Scam"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "l",
+            "kind": "lock",
+            "label": "Padlock",
+            "at": "top"
+          },
+          {
+            "id": "scam",
+            "kind": "browser",
+            "label": "Scam site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "l",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "l",
+            "to": "scam",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "state",
+            "node": "scam",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fbi",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "FBI warning, 2019",
+        "highlight": "FBI"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "scam",
+            "kind": "browser",
+            "label": "Scam site",
+            "at": "bottom-right"
+          },
+          {
+            "id": "l",
+            "kind": "lock",
+            "label": "Padlock = cover",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "l",
+            "to": "scam",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "l"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "state",
+            "node": "scam",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chrome",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Chrome dropped it",
+        "highlight": "dropped"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "b",
+            "kind": "browser",
+            "label": "Chrome · 2023",
+            "at": "top"
+          },
+          {
+            "id": "l",
+            "kind": "lock",
+            "label": "Old padlock",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "b"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "l",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "address",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Read the address",
+        "highlight": "address"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "browser",
+            "label": "Check the address",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "b",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Locked, not safe",
+        "highlight": "not safe"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Padlock = locked line",
+            "kind": "lock"
+          },
+          {
+            "text": "Not proof of who runs the site",
+            "kind": "browser"
+          },
+          {
+            "text": "Scam sites get one too"
+          },
+          {
+            "text": "Read the address",
+            "kind": "person"
+          }
+        ]
+      }
+    }
+  ]
+}
