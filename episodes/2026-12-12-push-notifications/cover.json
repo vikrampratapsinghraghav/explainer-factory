@@ -1,0 +1,10 @@
+{
+  "title": "Apple or Google rings your phone",
+  "highlight": "Apple or Google",
+  "tag": "HOW YOUR PHONE WORKS",
+  "nodes": [
+    "phone",
+    "push-service",
+    "server"
+  ]
+}

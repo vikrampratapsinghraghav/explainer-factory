@@ -1,0 +1,449 @@
+{
+  "episodeId": "2026-12-12-push-notifications",
+  "tag": "HOW YOUR PHONE WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Apple or Google does",
+        "highlight": "Apple or Google"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "push-service",
+        "label": "Not the app"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Straight to you?",
+        "highlight": "Straight"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "app",
+            "kind": "server",
+            "label": "App's computer",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "app",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "One line for every app",
+        "highlight": "One line"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ps",
+            "kind": "push-service",
+            "label": "Apple push service",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ps",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "ps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Handed to Apple",
+        "highlight": "Apple"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "app",
+            "kind": "server",
+            "label": "App's computer",
+            "at": "top-left"
+          },
+          {
+            "id": "ps",
+            "kind": "push-service",
+            "label": "Apple",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "app",
+            "to": "ps",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ps",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "ps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "One doorbell",
+        "highlight": "doorbell"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ps",
+            "kind": "push-service",
+            "label": "One doorbell",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "The building",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ps",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "ps"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "token",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Addressed to a token",
+        "highlight": "token"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "app",
+            "kind": "server",
+            "label": "App's computer",
+            "at": "top-left"
+          },
+          {
+            "id": "ps",
+            "kind": "push-service",
+            "label": "Token = your phone",
+            "at": "top-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "app",
+            "to": "ps",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "app",
+            "to": "you",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "ps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "route",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Down the line",
+        "highlight": "line"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ps",
+            "kind": "push-service",
+            "label": "Apple / Google",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ps",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "bubble",
+            "node": "you",
+            "text": "New message",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "closed",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "App closed, alert arrives",
+        "highlight": "alert arrives"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ps",
+            "kind": "push-service",
+            "label": "Apple / Google",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "App closed",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ps",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "bubble",
+            "node": "you",
+            "text": "Delivered",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "One line in",
+        "highlight": "One line"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "App can't ring you",
+            "kind": "phone"
+          },
+          {
+            "text": "Apple / Google does",
+            "kind": "push-service"
+          },
+          {
+            "text": "One shared line"
+          },
+          {
+            "text": "Works when app is closed",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}

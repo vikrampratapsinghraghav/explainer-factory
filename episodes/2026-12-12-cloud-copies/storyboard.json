@@ -1,0 +1,516 @@
+{
+  "episodeId": "2026-12-12-cloud-copies",
+  "tag": "HOW CLOUD STORAGE WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Three places at once",
+        "highlight": "Three places"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "cloud-storage",
+        "label": "Your cloud file"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One big hard drive?",
+        "highlight": "hard drive?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud-storage",
+            "label": "The cloud?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "cloud",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Rented buildings",
+        "highlight": "buildings"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud-storage",
+            "label": "Data centers",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "cloud",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "state",
+            "node": "cloud",
+            "state": "active"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "three",
+      "type": "diagram",
+      "phraseIds": [
+        "p4",
+        "p5"
+      ],
+      "title": {
+        "text": "Saved three times",
+        "highlight": "three times"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cloud",
+            "kind": "cloud-storage",
+            "label": "Amazon S3",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "database",
+            "label": "Zone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "database",
+            "label": "Zone B",
+            "at": "bottom"
+          },
+          {
+            "id": "c",
+            "kind": "database",
+            "label": "Zone C",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cloud",
+            "to": "a",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "cloud",
+            "to": "b",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "cloud",
+            "to": "c",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.8,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "b"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fail",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "One fails, two remain",
+        "highlight": "two remain"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cloud",
+            "kind": "cloud-storage",
+            "label": "Amazon S3",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "database",
+            "label": "Zone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "database",
+            "label": "Zone B",
+            "at": "bottom"
+          },
+          {
+            "id": "c",
+            "kind": "database",
+            "label": "Zone C",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cloud",
+            "to": "a",
+            "style": "broken"
+          },
+          {
+            "id": "l2",
+            "from": "cloud",
+            "to": "b",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "cloud",
+            "to": "c",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "a",
+            "state": "offline"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "b"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nines",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Eleven nines",
+        "highlight": "nines"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cloud",
+            "kind": "cloud-storage",
+            "label": "99.999999999%",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "database",
+            "label": "Zone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "database",
+            "label": "Zone B",
+            "at": "bottom"
+          },
+          {
+            "id": "c",
+            "kind": "database",
+            "label": "Zone C",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cloud",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "cloud",
+            "to": "b",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "cloud",
+            "to": "c",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "state",
+            "node": "a",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "state",
+            "node": "b",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "state",
+            "node": "c",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "photos",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Your photos survive",
+        "highlight": "survive"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your photos",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cloud",
+            "kind": "cloud-storage",
+            "label": "Still safe",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "database",
+            "label": "Broken",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "cloud",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "cloud",
+            "to": "a",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "state",
+            "node": "a",
+            "state": "error"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "cloud",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Three places",
+        "highlight": "Three places"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not one hard drive",
+            "kind": "database"
+          },
+          {
+            "text": "Data centers",
+            "kind": "cloud-storage"
+          },
+          {
+            "text": "At least 3 zones (S3)"
+          },
+          {
+            "text": "Eleven nines goal",
+            "kind": "lock"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -30,15 +30,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `server` ×4. "Thousands" of signals.
 - [x] 25 · 13 root servers — The internet's phone book has 13 names and 2,058 machines. → 2026-12-11-dns-root-servers
   - Kit: `internet`, `server`, `database`. Re-check the instance count on root-servers.org the day you write it.
-- [ ] 26 · Cloud copies — Your cloud file exists in at least 3 places.
+- [x] 26 · Cloud copies — Your cloud file exists in at least 3 places. → 2026-12-12-cloud-copies
   - Kit: `cloud-storage`, `database` ×3, `internet`. Don't say "your photos are on S3".
-- [ ] 27 · Uber surge — Surge pricing is a magnet, not a penalty.
+- [x] 27 · Uber surge — Surge pricing is a magnet, not a penalty. → 2026-12-12-uber-surge
   - Kit: `phone`, `person`, `car`, `map-pin`, `server`. No hard number: find one from Uber's pages or skip the number card.
-- [ ] N1 · Sign in with Google — "Sign in with Google" never gives the site your password.
+- [x] N1 · Sign in with Google — "Sign in with Google" never gives the site your password. → 2026-12-12-sign-in-with-google
   - Kit: `browser`, `person`, `server` ×2, `key`. Sources: [RFC 6749 (OAuth 2.0)](https://datatracker.ietf.org/doc/html/rfc6749) · [Google Identity: OAuth 2.0](https://developers.google.com/identity/protocols/oauth2)
-- [ ] N2 · The padlock — The browser padlock never meant a site is safe.
+- [x] N2 · The padlock — The browser padlock never meant a site is safe. → 2026-12-12-the-padlock
   - Kit: `browser`, `lock`, `server`, `person`. Sources: [Chrome blog, May 2023 (lock icon replaced in Chrome 117)](https://blog.chromium.org/2023/05/an-update-on-chromes-lock-icon.html) · [FBI/IC3 PSA on the lock icon, 2019](https://www.ic3.gov/PSA/2019/PSA190610)
-- [ ] N3 · Push notifications — Your app can't ring your phone. Apple's and Google's computers do.
+- [x] N3 · Push notifications — Your app can't ring your phone. Apple's and Google's computers do. → 2026-12-12-push-notifications
   - Kit: `server`, `push-service`, `phone`. Sources: [Apple: setting up a remote notification server](https://developer.apple.com/documentation/usernotifications/setting-up-a-remote-notification-server) · [Firebase Cloud Messaging overview](https://firebase.google.com/docs/cloud-messaging)
 - [ ] N4 · Authenticator codes work offline — Your authenticator app never talks to the internet.
   - Kit: `phone`, `server`, `key`. Sources: [RFC 6238 (TOTP)](https://datatracker.ietf.org/doc/html/rfc6238) · [RFC 4226 (HOTP)](https://datatracker.ietf.org/doc/html/rfc4226). Number: 30-second time step (RFC default).
@@ -50,3 +50,23 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `server`, `person`, `database`. Sources: [Google Search Help: how autocomplete predictions work](https://support.google.com/websearch/answer/7368877) · [Google blog: how autocomplete works](https://blog.google/products/search/how-google-autocomplete-predictions-work/)
 - [ ] N8 · VPN limits — A VPN hides your traffic from the café Wi-Fi, not from the VPN.
   - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [FTC: VPN apps tips (2018)](https://www.ftc.gov/business-guidance/blog/2018/02/market-vpn-app) · [EFF SSD: choosing a VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you). FTC: a VPN doesn't make you anonymous; it shifts trust to the provider.
+- [ ] N9 · QR codes — A QR code is just a web link drawn as a pattern.
+  - Kit: `phone`, `camera`, `browser`, `server`. Sources: [Denso Wave: about QR codes](https://www.qrcode.com/en/about/) · [ISO/IEC 18004 (QR code symbology)](https://www.iso.org/standard/62021.html)
+- [ ] N10 · Passkeys — A passkey leaves nothing on the website's server for a thief to steal.
+  - Kit: `phone`, `server`, `key`, `lock`. Sources: [FIDO Alliance: passkeys](https://fidoalliance.org/passkeys/) · [W3C WebAuthn Level 2](https://www.w3.org/TR/webauthn-2/)
+- [ ] N11 · CDN — A website you open is usually served from a copy near you.
+  - Kit: `server`, `cache`, `internet`, `person`. Sources: [Cloudflare: what is a CDN](https://www.cloudflare.com/learning/cdn/what-is-a-cdn/) · [MDN: CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN)
+- [ ] N12 · DDoS — A DDoS attack isn't a hack, it's a crowd.
+  - Kit: `phone` ×3, `server`, `load-balancer`, `queue`. Sources: [Cloudflare: what is a DDoS attack](https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/) · [CISA: understanding denial-of-service attacks](https://www.cisa.gov/news-events/news/understanding-denial-service-attacks)
+- [ ] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds.
+  - Kit: `browser`, `lock`, `server`, `key`. Sources: [Let's Encrypt: how it works](https://letsencrypt.org/how-it-works/) · [RFC 8555 (ACME)](https://www.rfc-editor.org/rfc/rfc8555). Check the current certificate count on letsencrypt.org/stats the day you write it.
+- [ ] N14 · Email is a postcard — Email between servers can travel unlocked.
+  - Kit: `server` ×2, `laptop`, `lock`, `internet`. Sources: [RFC 3207 (SMTP STARTTLS)](https://www.rfc-editor.org/rfc/rfc3207) · [Google Transparency Report: Safer email](https://transparencyreport.google.com/safer-email). Use Google's current encrypted-share figure only after reading it that day.
+- [ ] N15 · "I'm not a robot" — The checkbox watches how you move, not what you tick.
+  - Kit: `browser`, `person`, `server`, `ai-chip`. Sources: [Google reCAPTCHA v3 docs](https://developers.google.com/recaptcha/docs/v3) · [Google reCAPTCHA overview](https://developers.google.com/recaptcha). Say "Google says it uses signals"; no accuracy claims.
+- [ ] N16 · Browser cache — The second visit is faster because your browser kept a copy.
+  - Kit: `browser`, `cache`, `server`, `person`. Sources: [MDN: HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching) · [RFC 9111 (HTTP caching)](https://www.rfc-editor.org/rfc/rfc9111)
+- [ ] N17 · Phone clock — Your phone doesn't keep time. It asks.
+  - Kit: `phone`, `server`, `internet`, `cell-tower`. Sources: [NIST Internet Time Service](https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its) · [RFC 5905 (NTPv4)](https://www.rfc-editor.org/rfc/rfc5905)
+- [ ] N18 · One home address — Every device at home shares one address on the internet.
+  - Kit: `wifi-router`, `laptop`, `phone`, `internet`. Sources: [RFC 3022 (traditional NAT)](https://www.rfc-editor.org/rfc/rfc3022) · [Cloudflare: what is NAT](https://www.cloudflare.com/learning/network-layer/what-is-nat/)
