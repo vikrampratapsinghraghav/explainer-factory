@@ -1,0 +1,120 @@
+{
+  "episodeId": "2026-12-12-cloud-copies",
+  "title": "Your cloud file lives in three places",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your cloud file lives in 3 places at once.",
+          "tts": "Your cloud file lives in three places at once.",
+          "highlight": "3 places"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the cloud is one big hard drive.",
+          "tts": "Most people think the cloud is one big hard drive.",
+          "highlight": "one big hard drive"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it is rented space in giant buildings called data centers.",
+          "tts": "Actually, it is rented space in giant buildings called data centers.",
+          "highlight": "data centers"
+        },
+        {
+          "id": "p4",
+          "caption": "Amazon says S3 saves every file in at least three separate zones.",
+          "tts": "Amazon says its S3 storage saves every file in at least three separate zones.",
+          "highlight": "three separate zones"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "So it is three copies, kept in three different places.",
+          "tts": "So it is three copies, kept in three different places.",
+          "highlight": "three different places"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "If one zone fails, the other two still hold your file.",
+          "tts": "If one zone fails, the other two still hold your file.",
+          "highlight": "still hold"
+        },
+        {
+          "id": "p7",
+          "caption": "Amazon even aims for eleven nines of durability.",
+          "tts": "Amazon even aims for eleven nines of durability.",
+          "highlight": "eleven nines"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why one broken data center shouldn't erase your photos.",
+          "tts": "That's why one broken data center shouldn't erase your photos.",
+          "highlight": "shouldn't erase"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "One file. Three places. No single hard drive.",
+          "tts": "One file. Three places. No single hard drive.",
+          "highlight": "Three places"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks the cloud is one hard drive.",
+          "tts": "Send this to someone who thinks the cloud is one hard drive.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Amazon S3 stores data redundantly across a minimum of 3 Availability Zones in its Regional storage classes (not One Zone-IA)",
+      "url": "https://aws.amazon.com/s3/faqs/"
+    },
+    {
+      "claim": "S3 is designed for 99.999999999% (11 nines) durability",
+      "url": "https://aws.amazon.com/s3/faqs/"
+    },
+    {
+      "claim": "Files uploaded to Google Drive are stored in Google data centers",
+      "url": "https://support.google.com/drive/answer/10375054"
+    },
+    {
+      "claim": "Google replicates data across storage systems for backup and disaster recovery",
+      "url": "https://docs.cloud.google.com/docs/security/encryption/default-encryption"
+    }
+  ]
+}
