@@ -1,0 +1,116 @@
+{
+  "episodeId": "2026-12-12-push-notifications",
+  "title": "Your app can't ring your phone. Apple or Google does.",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "An app can't buzz your phone. Apple or Google does.",
+          "tts": "An app can't buzz your phone. Apple or Google does.",
+          "highlight": "Apple or Google"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think each app sends alerts straight to your phone.",
+          "tts": "Most people think each app sends alerts straight to your phone.",
+          "highlight": "straight to your phone"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, an iPhone has just 1 line for every app: Apple's.",
+          "tts": "Actually, an iPhone has just one line for every app: Apple's.",
+          "highlight": "just 1 line"
+        },
+        {
+          "id": "p4",
+          "caption": "The app's computer hands each alert to Apple, not to you.",
+          "tts": "The app's computer hands each alert to Apple, not to you.",
+          "highlight": "to Apple"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of one doorbell for the whole building.",
+          "tts": "Think of one doorbell for the whole building.",
+          "highlight": "one doorbell"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Each alert is addressed to a token for your phone.",
+          "tts": "The alert is addressed to a token, a code that stands for your phone.",
+          "highlight": "a token"
+        },
+        {
+          "id": "p7",
+          "caption": "Apple routes it down that line. On Android, Google does.",
+          "tts": "Apple routes it down that line to your phone. On Android, Google does.",
+          "highlight": "routes it"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why alerts can arrive even when the app is closed.",
+          "tts": "That's why alerts can arrive even when the app is closed.",
+          "highlight": "app is closed"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "One line in. Every app rings through it.",
+          "tts": "One line in. Every app rings through it.",
+          "highlight": "One line"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks every app is always running.",
+          "tts": "Send this to someone who thinks every app is always running.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "The app provider sends notification requests to APNs, which uses the device token to identify the device",
+      "url": "https://developer.apple.com/documentation/usernotifications/setting-up-a-remote-notification-server"
+    },
+    {
+      "claim": "iOS keeps 1 persistent connection to the push service, shared by all push-capable apps",
+      "url": "https://developer.apple.com/library/archive/technotes/tn2265/_index.html"
+    },
+    {
+      "claim": "FCM: a trusted server sends to the FCM backend, which routes messages to devices through a platform transport layer",
+      "url": "https://firebase.google.com/docs/cloud-messaging"
+    }
+  ]
+}
