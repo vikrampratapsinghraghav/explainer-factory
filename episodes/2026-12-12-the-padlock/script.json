@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-12-the-padlock",
+  "title": "The padlock doesn't mean a site is safe",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "The browser padlock doesn't mean a website is safe.",
+          "tts": "The browser padlock doesn't mean a website is safe.",
+          "highlight": "doesn't mean"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the padlock means the site is trustworthy.",
+          "tts": "Most people think the padlock means the site is trustworthy.",
+          "highlight": "trustworthy"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it only means your connection to the site is locked.",
+          "tts": "Actually, it only means your connection to the site is locked.",
+          "highlight": "your connection"
+        },
+        {
+          "id": "p4",
+          "caption": "Nobody in the middle can read or change what travels.",
+          "tts": "Nobody in the middle can read or change what travels.",
+          "highlight": "in the middle"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "It's a sealed envelope. It says nothing about who wrote the letter.",
+          "tts": "It's a sealed envelope. It says nothing about who wrote the letter.",
+          "highlight": "who wrote the letter"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "So a scam site can have a padlock too.",
+          "tts": "So a scam site can have a padlock too.",
+          "highlight": "scam site"
+        },
+        {
+          "id": "p7",
+          "caption": "In 2019 the FBI warned that criminals use it as cover.",
+          "tts": "In twenty nineteen the FBI warned that criminals use it as cover.",
+          "highlight": "FBI warned"
+        },
+        {
+          "id": "p8",
+          "caption": "Chrome swapped the padlock for a neutral icon in 2023.",
+          "tts": "Chrome swapped the padlock for a neutral icon in twenty twenty-three.",
+          "highlight": "neutral icon"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "So read the web address carefully. Don't trust the padlock alone.",
+          "tts": "So read the web address carefully. Don't trust the padlock alone.",
+          "highlight": "the web address"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A locked line. Not a safe site.",
+          "tts": "A locked line. Not a safe site.",
+          "highlight": "Not a safe site"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who trusts every padlock.",
+          "tts": "Send this to someone who trusts every padlock.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FBI IC3 (2019): the lock icon and HTTPS show the connection is encrypted but do not show the site is legitimate; criminals use certificates on phishing sites",
+      "url": "https://www.ic3.gov/PSA/2019/PSA190610"
+    },
+    {
+      "claim": "Chrome replaced the address-bar lock with a neutral icon (Chrome 117, 2023) partly because the lock was misread as a sign of trustworthiness",
+      "url": "https://blog.chromium.org/2023/05/an-update-on-lock-icon.html"
+    }
+  ]
+}
