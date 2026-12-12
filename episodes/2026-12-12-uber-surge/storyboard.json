@@ -1,0 +1,531 @@
+{
+  "episodeId": "2026-12-12-uber-surge",
+  "tag": "HOW UBER WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It's a magnet",
+        "highlight": "magnet"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "car",
+        "label": "Surge pricing"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A penalty?",
+        "highlight": "penalty?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You in a hurry",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Uber",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "why so much?"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demand",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "More riders than cars",
+        "highlight": "than cars"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Many riders",
+            "at": "bottom-left"
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "label": "Few drivers",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Uber",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "car",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "you"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "state",
+            "node": "car",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobs",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "One price, two jobs",
+        "highlight": "two jobs"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Riders",
+            "at": "bottom-left"
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "label": "Drivers",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Higher price",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "car",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "draw",
+            "link": "l2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pull",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A magnet for cars",
+        "highlight": "magnet"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "car",
+            "kind": "car",
+            "label": "Drivers",
+            "at": "bottom-left"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Busy area",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Uber",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "car",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "car",
+            "to": "pin",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "pin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Some riders wait",
+        "highlight": "wait"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Riders",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Uber",
+            "at": "top"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Busy area",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "I will wait"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "wait",
+            "node": "you"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "state",
+            "node": "pin",
+            "state": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "local",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Only the busy corner",
+        "highlight": "busy corner"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Busy corner",
+            "at": "bottom-right"
+          },
+          {
+            "id": "calm",
+            "kind": "map-pin",
+            "label": "Rest of city",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Uber",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "pin",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "calm",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "state",
+            "node": "pin",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "pin"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "state",
+            "node": "calm",
+            "state": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drops",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "The fee shrinks",
+        "highlight": "shrinks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "car",
+            "kind": "car",
+            "label": "More drivers",
+            "at": "bottom-left"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Busy area",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Fee drops",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "car",
+            "to": "pin",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "pin",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "pin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "It's a magnet",
+        "highlight": "magnet"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "More riders than drivers",
+            "kind": "person"
+          },
+          {
+            "text": "Price pulls drivers in",
+            "kind": "car"
+          },
+          {
+            "text": "Some riders wait"
+          },
+          {
+            "text": "Fee shrinks as cars arrive",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}

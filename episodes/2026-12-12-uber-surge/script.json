@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-12-uber-surge",
+  "title": "Surge pricing is a magnet, not a penalty",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Surge pricing isn't a penalty. It's a magnet.",
+          "tts": "Surge pricing isn't a penalty. It's a magnet.",
+          "highlight": "It's a magnet"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think surge is Uber punishing you for hurrying.",
+          "tts": "Most people think surge is Uber punishing you for hurrying.",
+          "highlight": "punishing you"
+        },
+        {
+          "id": "p3",
+          "caption": "Uber says it starts when riders outnumber drivers nearby.",
+          "tts": "Uber says it starts when riders outnumber drivers nearby.",
+          "highlight": "outnumber drivers"
+        },
+        {
+          "id": "p4",
+          "caption": "And the higher price does 2 jobs at once.",
+          "tts": "And the higher price does two jobs at once.",
+          "highlight": "2 jobs"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Job one: it pulls drivers toward the busy area.",
+          "tts": "Job one: it pulls drivers toward the busy area.",
+          "highlight": "pulls drivers"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Job two: some riders wait, so demand cools down.",
+          "tts": "Job two: some riders wait, so demand cools down.",
+          "highlight": "demand cools down"
+        },
+        {
+          "id": "p7",
+          "caption": "It's local: a spike in one corner doesn't raise prices citywide.",
+          "tts": "It's local: a spike in one corner doesn't raise prices across the whole city.",
+          "highlight": "one corner"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "As more drivers arrive, the extra fee is gradually reduced.",
+          "tts": "As more drivers arrive, the extra fee is gradually reduced.",
+          "highlight": "gradually reduced"
+        },
+        {
+          "id": "p9",
+          "caption": "That's why the price can drop if you wait a little.",
+          "tts": "That's why the price can drop if you wait a little.",
+          "highlight": "if you wait"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Surge isn't a penalty. It's a magnet.",
+          "tts": "Surge isn't a penalty. It's a magnet.",
+          "highlight": "It's a magnet"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who always cancels at surge.",
+          "tts": "Send this to someone who always cancels at surge.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Surge pricing goes into effect when there are more riders in an area than available drivers",
+      "url": "https://www.uber.com/us/en/marketplace/pricing/surge-pricing/"
+    },
+    {
+      "claim": "The higher price does 2 jobs: it draws drivers to busy areas (1) and some riders wait, so demand falls (2)",
+      "url": "https://www.uber.com/in/en/blog/surge-pricing-101/"
+    },
+    {
+      "claim": "Surge is calculated hyperlocally and reacts to real-time driver availability and rider demand",
+      "url": "https://www.uber.com/en-NL/blog/how-ubers-dynamic-pricing-model-works/"
+    },
+    {
+      "claim": "The surge fee is gradually reduced as more drivers become available or fewer riders request rides",
+      "url": "https://help.uber.com/riders/article/my-trip-was-charged-with-a-surge-pricing-fee?nodeId=94a0fa02-8df3-40be-8e5f-b534da3a6ffb"
+    }
+  ]
+}
