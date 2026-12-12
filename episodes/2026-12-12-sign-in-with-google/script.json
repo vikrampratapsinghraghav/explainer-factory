@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-12-sign-in-with-google",
+  "title": "Sign in with Google never shares your password",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "\"Sign in with Google\" gives the site 0 copies of your password.",
+          "tts": "\"Sign in with Google\" gives the site 0 copies of your password.",
+          "highlight": "0 copies"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the site quietly checks your password with Google.",
+          "tts": "Most people think the site quietly checks your password with Google.",
+          "highlight": "quietly checks"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, you type it only on Google's own page.",
+          "tts": "Actually, you type it only on Google's own page.",
+          "highlight": "Google's own page"
+        },
+        {
+          "id": "p4",
+          "caption": "Google says it never shares your password with a third party.",
+          "tts": "Google says it never shares your password with a third party.",
+          "highlight": "never shares"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "So what does the site get? A token, like a valet key.",
+          "tts": "So what does the site get? A token, like a valet key.",
+          "highlight": "valet key"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "A valet key starts the car but won't open the trunk.",
+          "tts": "A valet key starts the car but won't open the trunk.",
+          "highlight": "won't open the trunk"
+        },
+        {
+          "id": "p7",
+          "caption": "Your token covers only what you agreed to share: name, email, picture.",
+          "tts": "Your token covers only what you agreed to share: your name, email and picture.",
+          "highlight": "what you agreed"
+        },
+        {
+          "id": "p8",
+          "caption": "Google checks it is you, then hands the site that token.",
+          "tts": "Google checks it is you, then hands the site that token.",
+          "highlight": "hands the site"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why you can cut a site off without changing your password.",
+          "tts": "That's why you can cut a site off without changing your password.",
+          "highlight": "cut a site off"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Your password stays with Google.",
+          "tts": "Your password stays with Google.",
+          "highlight": "stays with Google"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who avoids \"Sign in with Google\".",
+          "tts": "Send this to someone who avoids \"Sign in with Google\".",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Google says it never shares your Google Account password with a third party (0 copies reach the site); the app gets only what you consent to, such as name, email and picture",
+      "url": "https://support.google.com/accounts/answer/12849458"
+    },
+    {
+      "claim": "You can stop using Sign in with Google for one app without changing your password",
+      "url": "https://support.google.com/accounts/answer/13533235"
+    },
+    {
+      "claim": "OAuth 2.0 lets a third-party application obtain limited access to a service (an access token replaces the password)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6749"
+    }
+  ]
+}

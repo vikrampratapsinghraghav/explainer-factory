@@ -1,0 +1,492 @@
+{
+  "episodeId": "2026-12-12-sign-in-with-google",
+  "tag": "HOW LOGIN WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Never your password",
+        "highlight": "Never"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "key",
+        "label": "Sign in with Google"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Does the site check it?",
+        "highlight": "check it?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Some website",
+            "at": "top"
+          },
+          {
+            "id": "g",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "site",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "site",
+            "to": "g",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Typed on Google's page",
+        "highlight": "Google's page"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "g",
+            "kind": "server",
+            "label": "Google · password",
+            "at": "bottom-right"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Website · no password",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "g",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "site",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "g"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "state",
+            "node": "site",
+            "state": "normal"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "g"
+          }
+        ]
+      }
+    },
+    {
+      "id": "token",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "A valet key",
+        "highlight": "valet key"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "g",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Token",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "g",
+            "to": "k",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "k",
+            "to": "site",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "show",
+            "node": "k"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "limit",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Only what you allow",
+        "highlight": "you allow"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You choose",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Name · email · picture",
+            "at": "bottom-right"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "k",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "k",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flow",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Google hands over a token",
+        "highlight": "a token"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "g",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "g",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "g",
+            "to": "site",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "state",
+            "node": "g",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.9,
+            "do": "state",
+            "node": "site",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "revoke",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Cut a site off",
+        "highlight": "Cut"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "g",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          },
+          {
+            "id": "site",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "g",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "g",
+            "to": "site",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "state",
+            "node": "site",
+            "state": "offline"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.9,
+            "do": "highlight",
+            "node": "g"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Stays with Google",
+        "highlight": "Google"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Password typed on Google only",
+            "kind": "lock"
+          },
+          {
+            "text": "Site gets a token",
+            "kind": "key"
+          },
+          {
+            "text": "Only what you allow"
+          },
+          {
+            "text": "Cut off any time",
+            "kind": "browser"
+          }
+        ]
+      }
+    }
+  ]
+}
