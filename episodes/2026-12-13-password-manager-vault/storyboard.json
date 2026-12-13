@@ -1,0 +1,488 @@
+{
+  "episodeId": "2026-12-13-password-manager-vault",
+  "tag": "HOW PASSWORDS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Can't open your vault",
+        "highlight": "Can't open"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Locked on your device"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "They hold the passwords?",
+        "highlight": "hold"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Your device",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The company",
+            "at": "bottom-right"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Your passwords?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.35,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "locked",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Locked before it leaves",
+        "highlight": "Locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Locks it here",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The company",
+            "at": "bottom-right"
+          },
+          {
+            "id": "vault",
+            "kind": "lock",
+            "label": "Locked vault",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "vault"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "safe",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A safe only you can open",
+        "highlight": "only you"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You know the code",
+            "at": "bottom-left"
+          },
+          {
+            "id": "vault",
+            "kind": "lock",
+            "label": "Safe",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "vault",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "show",
+            "node": "vault"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "vault"
+          }
+        ]
+      }
+    },
+    {
+      "id": "key",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Your password makes the key",
+        "highlight": "makes the key"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Master password",
+            "at": "bottom-left"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Key",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "key",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "show",
+            "node": "key"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "store",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Box stored, key stays yours",
+        "highlight": "key stays yours"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Your key",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Locked box, no key",
+            "at": "bottom-right"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Key",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "key",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forgot",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Forgot it? Stuck.",
+        "highlight": "Stuck"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Forgot the password",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The company",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kit",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "Keep a recovery kit",
+        "highlight": "recovery kit"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Your device",
+            "at": "bottom-left"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Recovery kit",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "key",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "show",
+            "node": "key"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Opened only by you",
+        "highlight": "only by you"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Locked on your device",
+            "kind": "lock"
+          },
+          {
+            "text": "Master password makes the key",
+            "kind": "key"
+          },
+          {
+            "text": "Company stores the locked box"
+          },
+          {
+            "text": "Keep a recovery kit"
+          }
+        ],
+        "next": "Why QR codes are just links"
+      }
+    }
+  ]
+}
