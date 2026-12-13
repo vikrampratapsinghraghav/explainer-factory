@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-13-cookies",
+  "title": "Websites remember you with a note you carry",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "After 1 click, a website forgets who you are. Cookies fix that.",
+          "tts": "After 1 click, a website forgets who you are. Cookies fix that.",
+          "highlight": "forgets who you are"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the website remembers you on its own computer.",
+          "tts": "Most people think the website remembers you on its own computer.",
+          "highlight": "its own computer"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it treats every click as a brand-new visit.",
+          "tts": "Actually, it treats every click as a brand-new visit.",
+          "highlight": "brand-new visit"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "So it hands you a note, like a coat-check ticket.",
+          "tts": "So it hands you a note, like a coat-check ticket.",
+          "highlight": "coat-check ticket"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "First visit: the site sends back a small note, a cookie.",
+          "tts": "First visit: the site sends back a small note, a cookie.",
+          "highlight": "a cookie"
+        },
+        {
+          "id": "p6",
+          "caption": "Your browser keeps it, and shows it on every later click.",
+          "tts": "Your browser keeps it, and shows it on every later click.",
+          "highlight": "every later click"
+        },
+        {
+          "id": "p7",
+          "caption": "And it goes back only to the site that gave it.",
+          "tts": "And it goes back only to the site that gave it.",
+          "highlight": "only to the site"
+        },
+        {
+          "id": "p8",
+          "caption": "The site reads the note and knows it is you.",
+          "tts": "The site reads the note and knows it is you.",
+          "highlight": "knows it is you"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That is why carts stay, and clearing cookies can log you out.",
+          "tts": "That is why carts stay, and clearing cookies can log you out.",
+          "highlight": "can log you out"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "The site forgets. The note remembers.",
+          "tts": "The site forgets. The note remembers.",
+          "highlight": "The note remembers"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks websites remember them.",
+          "tts": "Send this to someone who thinks websites remember them.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "HTTP is stateless: after one request (1 click) the server keeps no memory of you; the server sends a Set-Cookie header, the browser stores the cookie and sends it back with later requests to the same site",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+    },
+    {
+      "claim": "Cookie standard: how servers set cookies and how user agents store and return them",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6265"
+    }
+  ]
+}
