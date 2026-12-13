@@ -40,15 +40,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `browser`, `lock`, `server`, `person`. Sources: [Chrome blog, May 2023 (lock icon replaced in Chrome 117)](https://blog.chromium.org/2023/05/an-update-on-chromes-lock-icon.html) · [FBI/IC3 PSA on the lock icon, 2019](https://www.ic3.gov/PSA/2019/PSA190610)
 - [x] N3 · Push notifications — Your app can't ring your phone. Apple's and Google's computers do. → 2026-12-12-push-notifications
   - Kit: `server`, `push-service`, `phone`. Sources: [Apple: setting up a remote notification server](https://developer.apple.com/documentation/usernotifications/setting-up-a-remote-notification-server) · [Firebase Cloud Messaging overview](https://firebase.google.com/docs/cloud-messaging)
-- [ ] N4 · Authenticator codes work offline — Your authenticator app never talks to the internet.
+- [x] N4 · Authenticator codes work offline — Your authenticator app never talks to the internet. → 2026-12-13-authenticator-offline
   - Kit: `phone`, `server`, `key`. Sources: [RFC 6238 (TOTP)](https://datatracker.ietf.org/doc/html/rfc6238) · [RFC 4226 (HOTP)](https://datatracker.ietf.org/doc/html/rfc4226). Number: 30-second time step (RFC default).
-- [ ] N5 · Cookies — A website remembers you with a note you carry yourself.
+- [x] N5 · Cookies — A website remembers you with a note you carry yourself. → 2026-12-13-cookies
   - Kit: `browser`, `server`, `tag`, `person`. Sources: [MDN: HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) · [RFC 6265](https://datatracker.ietf.org/doc/html/rfc6265)
-- [ ] N6 · Password manager vault — Your password manager can't open your own vault.
+- [x] N6 · Password manager vault — Your password manager can't open your own vault. → 2026-12-13-password-manager-vault
   - Kit: `laptop`, `lock`, `key`, `server`, `database`. Sources: [Bitwarden security white paper](https://bitwarden.com/help/bitwarden-security-white-paper/) · [1Password security design white paper](https://1passwordstatic.com/files/security/1password-white-paper.pdf). Say "designed so"; a lost master password can't be recovered.
-- [ ] N7 · Search autocomplete — Google's suggestions are other people's searches.
+- [x] N7 · Search autocomplete — Google's suggestions are other people's searches. → 2026-12-13-search-autocomplete
   - Kit: `laptop`, `server`, `person`, `database`. Sources: [Google Search Help: how autocomplete predictions work](https://support.google.com/websearch/answer/7368877) · [Google blog: how autocomplete works](https://blog.google/products/search/how-google-autocomplete-predictions-work/)
-- [ ] N8 · VPN limits — A VPN hides your traffic from the café Wi-Fi, not from the VPN.
+- [x] N8 · VPN limits — A VPN hides your traffic from the café Wi-Fi, not from the VPN. → 2026-12-13-vpn-limits
   - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [FTC: VPN apps tips (2018)](https://www.ftc.gov/business-guidance/blog/2018/02/market-vpn-app) · [EFF SSD: choosing a VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you). FTC: a VPN doesn't make you anonymous; it shifts trust to the provider.
 - [ ] N9 · QR codes — A QR code is just a web link drawn as a pattern.
   - Kit: `phone`, `camera`, `browser`, `server`. Sources: [Denso Wave: about QR codes](https://www.qrcode.com/en/about/) · [ISO/IEC 18004 (QR code symbology)](https://www.iso.org/standard/62021.html)
