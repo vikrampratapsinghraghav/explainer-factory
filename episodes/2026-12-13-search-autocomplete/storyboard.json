@@ -1,0 +1,409 @@
+{
+  "episodeId": "2026-12-13-search-autocomplete",
+  "tag": "HOW SEARCH WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Other people's searches",
+        "highlight": "Other people's"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "laptop",
+        "label": "15% of searches are new"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Made just for you?",
+        "highlight": "just for you"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "how to cook"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "real",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "title": {
+        "text": "Matched to real searches",
+        "highlight": "real searches"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Common + trending searches",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "db"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "db"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "you",
+            "text": "how to c"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowd",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "A crowd finishing your sentence",
+        "highlight": "crowd"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          },
+          {
+            "id": "crowd",
+            "kind": "person",
+            "label": "The crowd",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crowd",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "show",
+            "node": "crowd"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "crowd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "which",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Place, history, trends",
+        "highlight": "trends"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Your language and place",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Trending now",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "my old search"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "db",
+            "state": "active"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "truth",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "Habits, not facts",
+        "highlight": "not facts"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Google",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Crowd habits, not answers",
+        "highlight": "Crowd habits"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Built from real searches",
+            "kind": "database"
+          },
+          {
+            "text": "Language and place matter",
+            "kind": "person"
+          },
+          {
+            "text": "Trends can jump the queue"
+          },
+          {
+            "text": "A habit, not a fact"
+          }
+        ],
+        "next": "Why a VPN is not invisibility"
+      }
+    }
+  ]
+}
