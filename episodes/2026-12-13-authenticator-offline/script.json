@@ -1,0 +1,124 @@
+{
+  "episodeId": "2026-12-13-authenticator-offline",
+  "title": "Your authenticator app works with no internet",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your login code changes every 30 seconds, with no internet.",
+          "tts": "Your login code changes every 30 seconds, with no internet.",
+          "highlight": "no internet"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the app asks the website for each code.",
+          "tts": "Most people think the app asks the website for each code.",
+          "highlight": "asks the website"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it never asks. Try airplane mode: codes keep coming.",
+          "tts": "Actually, it never asks. Try airplane mode: codes keep coming.",
+          "highlight": "never asks"
+        },
+        {
+          "id": "p4",
+          "caption": "At setup, the website and your phone share one secret.",
+          "tts": "At setup, the website and your phone share one secret.",
+          "highlight": "one secret"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a recipe: secret plus the clock makes the code.",
+          "tts": "Think of a recipe: secret plus the clock makes the code.",
+          "highlight": "secret plus the clock"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your phone mixes the secret with the current time.",
+          "tts": "Your phone mixes the secret with the current time.",
+          "highlight": "current time"
+        },
+        {
+          "id": "p7",
+          "caption": "The website mixes the same two things on its side.",
+          "tts": "The website mixes the same two things on its side.",
+          "highlight": "same two things"
+        },
+        {
+          "id": "p8",
+          "caption": "Same secret, same time, same code. Nothing is sent.",
+          "tts": "Same secret, same time, same code. Nothing is sent.",
+          "highlight": "Nothing is sent"
+        },
+        {
+          "id": "p9",
+          "caption": "Every 30 seconds or so, the clock moves on: new code.",
+          "tts": "Every 30 seconds or so, the clock moves on: new code.",
+          "highlight": "new code"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "That is why codes fail when your phone clock is far off.",
+          "tts": "That is why codes fail when your phone clock is far off.",
+          "highlight": "phone clock"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "No internet. Same secret, same clock, same code.",
+          "tts": "No internet. Same secret, same clock, same code.",
+          "highlight": "same code"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who thinks codes come from the website.",
+          "tts": "Send this to someone who thinks codes come from the website.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "TOTP: a one-time code made from a shared secret and the current time; 30 seconds is the recommended default time step",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6238"
+    },
+    {
+      "claim": "HOTP: the underlying one-time code algorithm, computed from a shared secret and a counter",
+      "url": "https://datatracker.ietf.org/doc/html/rfc4226"
+    }
+  ]
+}
