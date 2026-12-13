@@ -1,0 +1,432 @@
+{
+  "episodeId": "2026-12-13-authenticator-offline",
+  "tag": "HOW LOGIN WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "No internet needed",
+        "highlight": "No internet"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "New code every 30 s"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Asks the website?",
+        "highlight": "website?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "offline",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Airplane mode: still works",
+        "highlight": "still works"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Airplane mode",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "setup",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "One secret, shared once",
+        "highlight": "shared once"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "One shared secret",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "key",
+            "to": "you",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "key",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0,
+            "do": "show",
+            "node": "key"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.65,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipe",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Secret + clock = code",
+        "highlight": "clock"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Secret",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "key",
+            "to": "you",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "key",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "match",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Same secret, same time, same code",
+        "highlight": "same code"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Phone: secret + time",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website: secret + time",
+            "at": "bottom-right"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Secret",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "inactive",
+            "label": "nothing sent"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "state",
+            "node": "srv",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clock",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "Wrong clock, wrong code",
+        "highlight": "wrong code"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Phone clock off",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Same secret, same clock",
+        "highlight": "same clock"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Works with no internet",
+            "kind": "phone"
+          },
+          {
+            "text": "One secret shared at setup",
+            "kind": "key"
+          },
+          {
+            "text": "Secret + time = code"
+          },
+          {
+            "text": "Same clock, same code"
+          }
+        ],
+        "next": "How a website remembers you"
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "episodeId": "2026-12-13-password-manager-vault",
+  "title": "Your password manager cannot open your vault",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your password manager is designed so it can't open your vault.",
+          "tts": "Your password manager is designed so it can't open your vault.",
+          "highlight": "can't open your vault"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the company keeps your passwords and unlocks them.",
+          "tts": "Most people think the company keeps your passwords and unlocks them.",
+          "highlight": "unlocks them"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, your vault is locked on your own device first.",
+          "tts": "Actually, your vault is locked on your own device first.",
+          "highlight": "your own device"
+        },
+        {
+          "id": "p4",
+          "caption": "Only the locked copy goes to the company's computers.",
+          "tts": "Only the locked copy goes to the company's computers.",
+          "highlight": "locked copy"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a safe whose combination only you know.",
+          "tts": "Think of a safe whose combination only you know.",
+          "highlight": "only you know"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Bitwarden mixes your master password 600,000 times to make the key.",
+          "tts": "Bitwarden mixes your master password 600,000 times to make the key.",
+          "highlight": "600,000 times"
+        },
+        {
+          "id": "p7",
+          "caption": "The company stores the locked box, but not the key.",
+          "tts": "The company stores the locked box, but not the key.",
+          "highlight": "not the key"
+        },
+        {
+          "id": "p8",
+          "caption": "Log in on a new phone, and the box unlocks there.",
+          "tts": "Log in on a new phone, and the box unlocks there.",
+          "highlight": "unlocks there"
+        },
+        {
+          "id": "p9",
+          "caption": "Forget the master password? The company usually can't get you in.",
+          "tts": "Forget the master password? The company usually can't get you in.",
+          "highlight": "can't get you in"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "That is why they tell you to keep a recovery kit.",
+          "tts": "That is why they tell you to keep a recovery kit.",
+          "highlight": "recovery kit"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Locked here. Stored there. Opened only by you.",
+          "tts": "Locked here. Stored there. Opened only by you.",
+          "highlight": "only by you"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who reuses one password everywhere.",
+          "tts": "Send this to someone who reuses one password everywhere.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Bitwarden: vault data is encrypted on the device before it is sent; the key is derived from the master password with PBKDF2 (600,000 iterations by default); servers store and sync only encrypted vault data; a lost master password cannot be reset by Bitwarden",
+      "url": "https://bitwarden.com/help/bitwarden-security-white-paper/"
+    },
+    {
+      "claim": "1Password: the account is protected by keys derived on your devices, so 1Password cannot read your data",
+      "url": "https://1passwordstatic.com/files/security/1password-white-paper.pdf"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "episodeId": "2026-12-13-search-autocomplete",
+  "title": "Google's suggestions are other people's searches",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "About 15% of searches are brand new. Google still finishes yours.",
+          "tts": "About 15% of searches are brand new. Google still finishes yours.",
+          "highlight": "still finishes yours"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the suggestions are made just for you.",
+          "tts": "Most people think the suggestions are made just for you.",
+          "highlight": "just for you"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, they start from real searches people already made.",
+          "tts": "Actually, they start from real searches people already made.",
+          "highlight": "real searches"
+        },
+        {
+          "id": "p4",
+          "caption": "Google matches your letters against common and trending ones.",
+          "tts": "Google matches your letters against common and trending ones.",
+          "highlight": "common and trending"
+        },
+        {
+          "id": "p5",
+          "caption": "Each new letter you type changes the list.",
+          "tts": "Each new letter you type changes the list.",
+          "highlight": "changes the list"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Think of a crowd finishing your sentence.",
+          "tts": "Think of a crowd finishing your sentence.",
+          "highlight": "a crowd"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p7",
+          "caption": "Your language and location change which crowd it hears.",
+          "tts": "Your language and location change which crowd it hears.",
+          "highlight": "which crowd"
+        },
+        {
+          "id": "p8",
+          "caption": "Your own past searches can nudge the list too.",
+          "tts": "Your own past searches can nudge the list too, so two people see different lists.",
+          "highlight": "past searches"
+        },
+        {
+          "id": "p9",
+          "caption": "Trending fast? It can show even if not the most common.",
+          "tts": "Trending fast? It can show even if not the most common.",
+          "highlight": "Trending fast"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "So a suggestion shows what people search, not what is true.",
+          "tts": "So a suggestion shows what people search, not what is true.",
+          "highlight": "not what is true"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Suggestions are crowd habits, not answers.",
+          "tts": "Suggestions are crowd habits, not answers.",
+          "highlight": "crowd habits"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who trusts the first suggestion.",
+          "tts": "Send this to someone who trusts the first suggestion.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Autocomplete predictions reflect real searches done on Google, matched against common and trending queries; language, location, trending interest and past searches are factors",
+      "url": "https://support.google.com/websearch/answer/7368877"
+    },
+    {
+      "claim": "About 15 percent of daily queries are ones Google has never seen before (blog figure, older)",
+      "url": "https://blog.google/products/search/improving-search-next-20-years/"
+    },
+    {
+      "claim": "Predictions change as you type; trending predictions can appear even if not the most common; predictions are not search results",
+      "url": "https://blog.google/products/search/how-google-autocomplete-predictions-work/"
+    }
+  ]
+}
