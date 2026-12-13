@@ -1,0 +1,124 @@
+{
+  "episodeId": "2026-12-13-vpn-limits",
+  "title": "A VPN hides you from the café Wi-Fi, not from the VPN",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A VPN hides you from café Wi-Fi. It shows 1 company everything.",
+          "tts": "A VPN hides you from café Wi-Fi. It shows 1 company everything.",
+          "highlight": "1 company"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a VPN makes them invisible online.",
+          "tts": "Most people think a VPN makes them invisible online.",
+          "highlight": "invisible"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, a VPN just moves who can see your traffic.",
+          "tts": "Actually, a VPN just moves who can see your traffic.",
+          "highlight": "moves who"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like swapping your mail carrier for a private courier.",
+          "tts": "Like swapping your mail carrier for a private courier.",
+          "highlight": "private courier"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Without a VPN, the café Wi-Fi sits between you and the internet.",
+          "tts": "Without a VPN, the café Wi-Fi sits between you and the internet.",
+          "highlight": "café Wi-Fi"
+        },
+        {
+          "id": "p6",
+          "caption": "With one, your traffic is locked and sent to the VPN first.",
+          "tts": "With one, your traffic is locked and sent to the VPN first.",
+          "highlight": "locked"
+        },
+        {
+          "id": "p7",
+          "caption": "The café Wi-Fi can't read what's inside.",
+          "tts": "The café Wi-Fi can't read what's inside.",
+          "highlight": "can't read"
+        },
+        {
+          "id": "p8",
+          "caption": "But the VPN company can see all of it.",
+          "tts": "But the VPN company can see all of it.",
+          "highlight": "can see all of it"
+        },
+        {
+          "id": "p9",
+          "caption": "And sites still know what you type in, like your email.",
+          "tts": "And sites still know what you type in, like your email.",
+          "highlight": "like your email"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "So a VPN is not hiding. It is choosing who to trust.",
+          "tts": "So a VPN is not hiding. It is choosing who to trust.",
+          "highlight": "who to trust"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Trust moved, not removed.",
+          "tts": "Trust moved, not removed.",
+          "highlight": "not removed"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who thinks a VPN makes them invisible.",
+          "tts": "Send this to someone who thinks a VPN makes them invisible.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FTC: a VPN app typically obscures the content of your traffic from your ISP or public Wi-Fi, but does not make you anonymous; sites can still use identifying info you give them",
+      "url": "https://www.ftc.gov/business-guidance/blog/2018/02/market-vpn-app"
+    },
+    {
+      "claim": "EFF: a VPN hides your browsing from your ISP, but it is all visible to the VPN provider (1 company)",
+      "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you"
+    }
+  ]
+}

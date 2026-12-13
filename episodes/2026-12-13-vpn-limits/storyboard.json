@@ -1,0 +1,473 @@
+{
+  "episodeId": "2026-12-13-vpn-limits",
+  "tag": "HOW PRIVACY WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Not from the VPN",
+        "highlight": "Not from the VPN"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "laptop",
+        "label": "Hidden from café Wi-Fi"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Invisible online?",
+        "highlight": "Invisible"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "moves",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Who sees it changes",
+        "highlight": "changes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "wifi",
+            "kind": "wifi-router",
+            "label": "Café Wi-Fi",
+            "at": "top"
+          },
+          {
+            "id": "vpn",
+            "kind": "server",
+            "label": "VPN company",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "wifi",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "vpn",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "wifi"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "vpn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "courier",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A private courier",
+        "highlight": "courier"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "vpn",
+            "kind": "server",
+            "label": "Private courier",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "vpn",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "vpn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "without",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "No VPN: Wi-Fi in the middle",
+        "highlight": "Wi-Fi in the middle"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "wifi",
+            "kind": "wifi-router",
+            "label": "Café Wi-Fi",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "wifi",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "wifi",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.55,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "wifi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "with",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Locked before it leaves",
+        "highlight": "Locked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "wifi",
+            "kind": "wifi-router",
+            "label": "Café Wi-Fi",
+            "at": "top"
+          },
+          {
+            "id": "vpn",
+            "kind": "server",
+            "label": "VPN company",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "wifi",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "wifi",
+            "to": "vpn",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.55,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "wifi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sees",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "The VPN sees it all",
+        "highlight": "sees it all"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "vpn",
+            "kind": "server",
+            "label": "VPN company",
+            "at": "bottom-right"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Sites you visit",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "vpn",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "vpn",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "vpn"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "state",
+            "node": "vpn",
+            "state": "active"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "my email"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "net"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "Choosing who to trust",
+        "highlight": "who to trust"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "vpn",
+            "kind": "server",
+            "label": "VPN you trust?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "vpn",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "vpn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Trust moved, not removed",
+        "highlight": "not removed"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Hides content from café Wi-Fi",
+            "kind": "wifi-router"
+          },
+          {
+            "text": "The VPN can see it all",
+            "kind": "server"
+          },
+          {
+            "text": "Not anonymous"
+          },
+          {
+            "text": "You choose who to trust"
+          }
+        ],
+        "next": "How a QR code works"
+      }
+    }
+  ]
+}
