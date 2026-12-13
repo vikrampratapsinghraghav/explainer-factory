@@ -1,0 +1,475 @@
+{
+  "episodeId": "2026-12-13-cookies",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Forgets every click",
+        "highlight": "Forgets"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "Forgets who you are"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Remembers you?",
+        "highlight": "Remembers"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stranger",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Every click: a new visit",
+        "highlight": "new visit"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Who are you?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "wait",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ticket",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Like a coat-check ticket",
+        "highlight": "coat-check ticket"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Ticket",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "show",
+            "node": "note"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "note"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A small note: a cookie",
+        "highlight": "cookie"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Cookie",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "note",
+            "style": "reply"
+          },
+          {
+            "id": "l3",
+            "from": "note",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "show",
+            "node": "note"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "draw",
+            "link": "l3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "back",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Shown on every later click",
+        "highlight": "every later click"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Cookie",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "note",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "note"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "bubble",
+            "node": "srv",
+            "text": "hi again",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "cart",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Clear cookies, start over",
+        "highlight": "start over"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Cart: still there",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Cookie",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "note",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "state",
+            "node": "note",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "The note remembers",
+        "highlight": "note"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "The site forgets every click",
+            "kind": "server"
+          },
+          {
+            "text": "It hands you a cookie",
+            "kind": "tag"
+          },
+          {
+            "text": "Your browser shows it back"
+          },
+          {
+            "text": "Only to the site that gave it"
+          }
+        ],
+        "next": "Why the padlock proves little"
+      }
+    }
+  ]
+}
