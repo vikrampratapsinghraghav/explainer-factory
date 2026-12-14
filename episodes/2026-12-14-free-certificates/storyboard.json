@@ -1,0 +1,444 @@
+{
+  "episodeId": "2026-12-14-free-certificates",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A robot issues it",
+        "highlight": "robot"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Free certificate"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A person checks you?",
+        "highlight": "A person"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "own",
+            "kind": "person",
+            "label": "Site owner",
+            "at": "bottom-left"
+          },
+          {
+            "id": "co",
+            "kind": "server",
+            "label": "Company checks you?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "own",
+            "to": "co",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "co"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p3b"
+      ],
+      "title": {
+        "text": "One check. Free.",
+        "highlight": "Free"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Your site",
+            "at": "bottom-left"
+          },
+          {
+            "id": "le",
+            "kind": "server",
+            "label": "Let's Encrypt",
+            "at": "top"
+          },
+          {
+            "id": "cert",
+            "kind": "lock",
+            "label": "Certificate",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "le",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "le",
+            "to": "cert",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "le"
+          },
+          {
+            "phrase": "p3b",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3b",
+            "at": 0.6,
+            "do": "state",
+            "node": "cert",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bouncer",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A bouncer, one question",
+        "highlight": "one question"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bn",
+            "kind": "person",
+            "label": "Bouncer",
+            "at": "top"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Can you open it?",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Your site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bn",
+            "to": "site",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "bn"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "A robot runs the test",
+        "highlight": "robot"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Your site's software",
+            "at": "bottom-left"
+          },
+          {
+            "id": "le",
+            "kind": "server",
+            "label": "Let's Encrypt",
+            "at": "top"
+          },
+          {
+            "id": "cert",
+            "kind": "lock",
+            "label": "Certificate",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "le",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "le",
+            "to": "site",
+            "style": "reply",
+            "label": "task"
+          },
+          {
+            "id": "l3",
+            "from": "le",
+            "to": "cert",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "state",
+            "node": "site",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "state",
+            "node": "cert",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "renew",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "It renews itself",
+        "highlight": "renews"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Your site",
+            "at": "bottom-left"
+          },
+          {
+            "id": "le",
+            "kind": "server",
+            "label": "Let's Encrypt",
+            "at": "top"
+          },
+          {
+            "id": "cert",
+            "kind": "lock",
+            "label": "Certificate · 90 days",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "le",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "cert"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "padlock",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Address checked, not owner",
+        "highlight": "not owner"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Visitor's browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Padlock",
+            "at": "top"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Site · owner unknown",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "br",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A robot, a test, 90 days",
+        "highlight": "A robot"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Free, issued by a robot",
+            "kind": "lock"
+          },
+          {
+            "text": "One test: do you control the address?"
+          },
+          {
+            "text": "Valid 90 days, then renewed"
+          },
+          {
+            "text": "Padlock ≠ a good site"
+          }
+        ],
+        "next": "Why email can travel unlocked"
+      }
+    }
+  ]
+}

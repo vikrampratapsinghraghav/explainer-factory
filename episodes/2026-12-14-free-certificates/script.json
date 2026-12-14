@@ -1,0 +1,128 @@
+{
+  "episodeId": "2026-12-14-free-certificates",
+  "title": "A website's padlock certificate can be issued free, by a robot",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A website's padlock certificate can be free, issued by a robot.",
+          "tts": "A website's padlock certificate can be free, issued by a robot.",
+          "highlight": "by a robot"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a person vets you before issuing the certificate.",
+          "tts": "Most people think a person vets you before issuing the certificate.",
+          "highlight": "vets you"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, Let's Encrypt only checks that you control the website's address.",
+          "tts": "Actually, Let's Encrypt only checks that you control the website's address.",
+          "highlight": "control"
+        },
+        {
+          "id": "p3b",
+          "caption": "It stays valid for 90 days and costs nothing.",
+          "tts": "It stays valid for 90 days and costs nothing.",
+          "highlight": "costs nothing"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a bouncer who only asks: can you open this door?",
+          "tts": "Like a bouncer who only asks: can you open this door?",
+          "highlight": "open this door"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Your site's software asks Let's Encrypt for a certificate.",
+          "tts": "Your site's software asks Let's Encrypt for a certificate.",
+          "highlight": "asks"
+        },
+        {
+          "id": "p6",
+          "caption": "Let's Encrypt sets a small task to prove the site is yours.",
+          "tts": "Let's Encrypt sets a small task to prove the site is yours.",
+          "highlight": "small task"
+        },
+        {
+          "id": "p7",
+          "caption": "The software does it, and the certificate arrives. No human involved.",
+          "tts": "The software does it, and the certificate arrives. No human involved.",
+          "highlight": "No human involved"
+        },
+        {
+          "id": "p8",
+          "caption": "Before it runs out, the software simply asks again.",
+          "tts": "Before it runs out, the software simply asks again.",
+          "highlight": "asks again"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "So the padlock only shows the address was checked, not the owner.",
+          "tts": "So the padlock only shows the address was checked, not the owner.",
+          "highlight": "not the owner"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A robot, a test, 90 days.",
+          "tts": "A robot, a test, 90 days.",
+          "highlight": "A robot"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who trusts every padlock.",
+          "tts": "Send this to someone who trusts every padlock.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Let's Encrypt: automatic issuance of browser-trusted certificates with no human involvement; the client first proves to the CA that the server controls a domain",
+      "url": "https://letsencrypt.org/how-it-works/"
+    },
+    {
+      "claim": "Let's Encrypt FAQ: free of charge; default certificates valid for 90 days; only domain-validated certificates (no Organization or Extended Validation)",
+      "url": "https://letsencrypt.org/docs/faq/"
+    },
+    {
+      "claim": "RFC 8555 (ACME): the protocol for automated certificate issuance and domain control validation",
+      "url": "https://www.rfc-editor.org/rfc/rfc8555"
+    }
+  ]
+}
