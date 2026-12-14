@@ -1,0 +1,124 @@
+{
+  "episodeId": "2026-12-14-cdn-copies",
+  "title": "That website is probably served from a copy near you",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "That website isn't far away. 1 copy of it is probably nearby.",
+          "tts": "That website isn't far away. 1 copy of it is probably nearby.",
+          "highlight": "nearby"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a website lives on one computer, far away.",
+          "tts": "Most people think a website lives on one computer, far away.",
+          "highlight": "one computer"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, big sites keep copies in many cities, near you.",
+          "tts": "Actually, big sites keep copies in many cities, near you.",
+          "highlight": "copies in many cities"
+        },
+        {
+          "id": "p3b",
+          "caption": "Those copy-keeping computers are called a CDN.",
+          "tts": "Those copy-keeping computers are called a CDN.",
+          "highlight": "CDN"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a chain stocking every branch, not one far warehouse.",
+          "tts": "Like a chain stocking every branch, not one far warehouse.",
+          "highlight": "every branch"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "The first visitor asks the site's original computer.",
+          "tts": "The first visitor asks the site's original computer.",
+          "highlight": "original computer"
+        },
+        {
+          "id": "p6",
+          "caption": "A nearby computer keeps a copy of what comes back.",
+          "tts": "A nearby computer keeps a copy of what comes back.",
+          "highlight": "keeps a copy"
+        },
+        {
+          "id": "p7",
+          "caption": "Next visitor nearby? The copy answers at once.",
+          "tts": "Next visitor nearby? The copy answers at once.",
+          "highlight": "answers at once"
+        },
+        {
+          "id": "p8",
+          "caption": "Less distance for the data to travel means a faster page.",
+          "tts": "Less distance for the data to travel means a faster page.",
+          "highlight": "faster page"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why one site can load fast in London and Sydney.",
+          "tts": "That's why one site can load fast in London and Sydney.",
+          "highlight": "London and Sydney"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "The website was probably next door.",
+          "tts": "The website was probably next door.",
+          "highlight": "next door"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks websites live in one place.",
+          "tts": "Send this to someone who thinks websites live in one place.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Cloudflare: a CDN is a geographically distributed group of servers that speeds up delivery by caching content closer to users; the first request fetches from the origin and the CDN keeps a copy; each visitor is served by the nearest copy (1 of many)",
+      "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+    },
+    {
+      "claim": "MDN: a CDN is a group of geographically distributed servers that speed up delivery of content by being closer to users",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+    }
+  ]
+}

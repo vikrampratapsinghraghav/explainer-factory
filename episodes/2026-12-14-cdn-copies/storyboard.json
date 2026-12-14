@@ -1,0 +1,457 @@
+{
+  "episodeId": "2026-12-14-cdn-copies",
+  "tag": "HOW THE INTERNET WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A copy is nearby",
+        "highlight": "nearby"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "cache",
+        "label": "A copy, near you"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One far-off computer?",
+        "highlight": "One far-off"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The one computer",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copies",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p3b"
+      ],
+      "title": {
+        "text": "Copies in many cities",
+        "highlight": "Copies"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Original computer",
+            "at": "top"
+          },
+          {
+            "id": "c1",
+            "kind": "cache",
+            "label": "Copy · your city",
+            "at": "bottom-left"
+          },
+          {
+            "id": "c2",
+            "kind": "cache",
+            "label": "Copy · other city",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "c1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "c2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3b",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "c1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A shop in every branch",
+        "highlight": "every branch"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Far warehouse",
+            "at": "top"
+          },
+          {
+            "id": "c1",
+            "kind": "cache",
+            "label": "Branch · stocked",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "c1",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "c1",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "c1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "First visit fetches it",
+        "highlight": "fetches"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "First visitor",
+            "at": "bottom-left"
+          },
+          {
+            "id": "c1",
+            "kind": "cache",
+            "label": "Nearby server",
+            "at": "top"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Original computer",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "c1",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "c1",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "srv",
+            "to": "c1",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "state",
+            "node": "c1",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "next",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Next visit: the copy",
+        "highlight": "copy"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Next visitor",
+            "at": "bottom-left"
+          },
+          {
+            "id": "c1",
+            "kind": "cache",
+            "label": "Nearby copy",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "c1",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "c1",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "c1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cities",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Fast in London and Sydney",
+        "highlight": "London and Sydney"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "c1",
+            "kind": "cache",
+            "label": "Copies nearby",
+            "at": "top"
+          },
+          {
+            "id": "lon",
+            "kind": "person",
+            "label": "London",
+            "at": "bottom-left"
+          },
+          {
+            "id": "syd",
+            "kind": "person",
+            "label": "Sydney",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "c1",
+            "to": "lon",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "c1",
+            "to": "syd",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Next door, probably",
+        "highlight": "Next door"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Big sites keep copies in many cities",
+            "kind": "cache"
+          },
+          {
+            "text": "First visit fetches the original"
+          },
+          {
+            "text": "Next visits get the nearby copy"
+          },
+          {
+            "text": "Shorter trip, faster page"
+          }
+        ],
+        "next": "Why a DDoS isn't a hack"
+      }
+    }
+  ]
+}
