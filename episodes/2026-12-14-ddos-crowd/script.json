@@ -1,0 +1,128 @@
+{
+  "episodeId": "2026-12-14-ddos-crowd",
+  "title": "A DDoS attack isn't a hack, it's a crowd",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A DDoS attack doesn't break in. It crowds the door.",
+          "tts": "A DDoS attack doesn't break in. It crowds the door.",
+          "highlight": "crowds the door"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a DDoS means hackers broke into the website.",
+          "tts": "Most people think a DDoS means hackers broke into the website.",
+          "highlight": "broke into"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, no break-in is needed. The site is flooded with traffic.",
+          "tts": "Actually, no break-in is needed. The site is flooded with traffic.",
+          "highlight": "flooded"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a traffic jam blocking the road to a shop.",
+          "tts": "Like a traffic jam blocking the road to a shop.",
+          "highlight": "traffic jam"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "The attacker controls many infected devices, called a botnet.",
+          "tts": "The attacker controls many infected devices, called a botnet.",
+          "highlight": "botnet"
+        },
+        {
+          "id": "p6",
+          "caption": "In 2025, Cloudflare stopped a record flood: 31.4 terabits a second.",
+          "tts": "In 2025, Cloudflare stopped a record flood: thirty-one point four terabits a second.",
+          "highlight": "31.4 terabits"
+        },
+        {
+          "id": "p7",
+          "caption": "It came from a botnet of mostly infected Android TVs.",
+          "tts": "It came from a botnet of mostly infected Android TVs.",
+          "highlight": "infected Android TVs"
+        },
+        {
+          "id": "p8",
+          "caption": "Each bot looks like a real device, so blocking them is hard.",
+          "tts": "Each bot looks like a real device, so blocking them is hard.",
+          "highlight": "looks like a real device"
+        },
+        {
+          "id": "p8b",
+          "caption": "So the site can't easily tell the crowd from real visitors.",
+          "tts": "So the site can't easily tell the crowd from real visitors.",
+          "highlight": "can't easily tell"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Real visitors get stuck outside, and the site slows or goes offline.",
+          "tts": "Real visitors get stuck outside, and the site slows or goes offline.",
+          "highlight": "stuck outside"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A crowd, not a break-in.",
+          "tts": "A crowd, not a break-in.",
+          "highlight": "A crowd"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks DDoS means hacking.",
+          "tts": "Send this to someone who thinks DDoS means hacking.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Cloudflare: a DDoS attack is a malicious attempt to disrupt normal traffic by overwhelming a target with a flood of internet traffic; a botnet is machines infected with malware and controlled remotely; each bot looks like a real device",
+      "url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
+    },
+    {
+      "claim": "Cloudflare Q4 2025 DDoS threat report: a record 31.4 Tbps attack from the Aisuru-Kimwolf botnet, mostly infected Android TVs, automatically mitigated",
+      "url": "https://blog.cloudflare.com/ddos-threat-report-2025-q4/"
+    },
+    {
+      "claim": "CISA: DDoS attacks overwhelm a target with traffic, often through a botnet, until it cannot function",
+      "url": "https://www.cisa.gov/news-events/news/understanding-denial-service-attacks"
+    }
+  ]
+}

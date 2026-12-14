@@ -1,0 +1,472 @@
+{
+  "episodeId": "2026-12-14-ddos-crowd",
+  "tag": "HOW ATTACKS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A crowd, not a hack",
+        "highlight": "crowd"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "Flooded, not broken into"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Hackers broke in?",
+        "highlight": "broke in?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "hk",
+            "kind": "person",
+            "label": "Hacker?",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "hk",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flood",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "No break-in needed",
+        "highlight": "No break-in"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "d1",
+            "kind": "phone",
+            "label": "Device",
+            "at": "bottom-left"
+          },
+          {
+            "id": "d2",
+            "kind": "phone",
+            "label": "Device",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "d1",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "d2",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jam",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A traffic jam at the shop",
+        "highlight": "traffic jam"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Shop",
+            "at": "top"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Traffic jam",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Real visitor",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "q",
+            "to": "srv",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "q"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "botnet",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "A botnet of TVs",
+        "highlight": "botnet"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "atk",
+            "kind": "person",
+            "label": "Attacker",
+            "at": "top"
+          },
+          {
+            "id": "b1",
+            "kind": "phone",
+            "label": "Infected device",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b2",
+            "kind": "phone",
+            "label": "Infected device",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "atk",
+            "to": "b1",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "atk",
+            "to": "b2",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "state",
+            "node": "b1",
+            "state": "active"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "state",
+            "node": "b2",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "bubble",
+            "node": "b1",
+            "text": "I'm a TV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mix",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p8b"
+      ],
+      "title": {
+        "text": "Bots look real",
+        "highlight": "look real"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "bot",
+            "kind": "phone",
+            "label": "Bot",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Real visitor",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bot",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8b",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stuck",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Real visitors stuck outside",
+        "highlight": "stuck outside"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Real visitors waiting",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "q",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "srv",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A crowd, not a break-in",
+        "highlight": "A crowd"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "No break-in needed",
+            "kind": "server"
+          },
+          {
+            "text": "A flood of traffic"
+          },
+          {
+            "text": "A botnet of infected devices",
+            "kind": "phone"
+          },
+          {
+            "text": "Bots look like real visitors"
+          }
+        ],
+        "next": "How free website certificates work"
+      }
+    }
+  ]
+}
