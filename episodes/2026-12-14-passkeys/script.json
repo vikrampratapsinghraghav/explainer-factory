@@ -1,0 +1,134 @@
+{
+  "episodeId": "2026-12-14-passkeys",
+  "title": "A passkey leaves no secret on the website",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A hacked site can leak every password. Not your passkey's secret.",
+          "tts": "A hacked site can leak every password. Not your passkey's secret.",
+          "highlight": "passkey's secret"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a passkey is a fancy password the site stores.",
+          "tts": "Most people think a passkey is a fancy password the site stores.",
+          "highlight": "stores"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, a passkey is 2 keys. The site never gets the secret.",
+          "tts": "Actually, a passkey is 2 keys. The site never gets the secret.",
+          "highlight": "2 keys"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "A padlock the site keeps. Only you hold the key.",
+          "tts": "A padlock the site keeps. Only you hold the key.",
+          "highlight": "Only you hold the key"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Signing up, your phone makes that matching pair.",
+          "tts": "Signing up, your phone makes that matching pair.",
+          "highlight": "matching pair"
+        },
+        {
+          "id": "p6",
+          "caption": "The site keeps the public one. Your device keeps the private one.",
+          "tts": "The site keeps the public one. Your device keeps the private one.",
+          "highlight": "private one"
+        },
+        {
+          "id": "p7",
+          "caption": "Logging in, the site sends a random challenge.",
+          "tts": "Logging in, the site sends a random challenge.",
+          "highlight": "random challenge"
+        },
+        {
+          "id": "p8",
+          "caption": "Your device signs it, once you unlock it.",
+          "tts": "Your device signs it, once you unlock it.",
+          "highlight": "signs it"
+        },
+        {
+          "id": "p9",
+          "caption": "The site checks the signature. No secret ever travels.",
+          "tts": "The site checks the signature. No secret ever travels.",
+          "highlight": "No secret ever travels"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A stolen account list holds nothing that logs you in.",
+          "tts": "A stolen account list holds nothing that logs you in.",
+          "highlight": "nothing that logs you in"
+        },
+        {
+          "id": "p11",
+          "caption": "A fake site fails: the key is tied to the real address.",
+          "tts": "A fake site fails: the key is tied to the real address.",
+          "highlight": "tied to the real address"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "The site keeps a lock. You keep the key.",
+          "tts": "The site keeps a lock. You keep the key.",
+          "highlight": "You keep the key"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p13",
+          "caption": "Send this to someone who reuses one password everywhere.",
+          "tts": "Send this to someone who reuses one password everywhere.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FIDO: creates a key pair (2 keys); the device keeps the private key, the public key is registered with the service, and the service never sees or stores the private key",
+      "url": "https://fidoalliance.org/how-fido-works"
+    },
+    {
+      "claim": "FIDO: passkeys are phishing resistant and resistant to large-scale data breaches by design; the key pair is bound to the web service's domain",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "claim": "W3C WebAuthn: a public key credential is created for a relying party and can only be accessed by origins belonging to that relying party",
+      "url": "https://www.w3.org/TR/webauthn-3/"
+    }
+  ]
+}

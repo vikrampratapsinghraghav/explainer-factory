@@ -1,0 +1,454 @@
+{
+  "episodeId": "2026-12-14-passkeys",
+  "tag": "HOW LOGIN WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "No secret on the site",
+        "highlight": "No secret"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "key",
+        "label": "Your passkey"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A password the site stores?",
+        "highlight": "stores?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Your passkey?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.65,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fact",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Only a public key",
+        "highlight": "public key"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You · private key",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website · public key",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "padlock",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "The site keeps the padlock",
+        "highlight": "padlock"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "lock",
+            "label": "Padlock · site keeps it",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "key",
+            "label": "Key · only you",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.55,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signup",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "Sign-up makes a pair",
+        "highlight": "pair"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone · private key",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website · public key",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.75,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "login",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Prove it, don't send it",
+        "highlight": "Prove it"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request",
+            "label": "signature"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply",
+            "label": "challenge"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.35,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.25,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.65,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "breach",
+      "type": "diagram",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Nothing to steal or fake",
+        "highlight": "Nothing"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Stolen: public keys only",
+            "at": "top"
+          },
+          {
+            "id": "fake",
+            "kind": "browser",
+            "label": "Fake site",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fake",
+            "to": "you",
+            "style": "broken",
+            "label": "wrong address"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "db"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.6,
+            "do": "state",
+            "node": "db",
+            "state": "done"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.1,
+            "do": "show",
+            "node": "fake"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p11",
+            "at": 0.7,
+            "do": "state",
+            "node": "fake",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p12",
+        "p13"
+      ],
+      "title": {
+        "text": "You keep the key",
+        "highlight": "key"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Site keeps only a public key",
+            "kind": "lock"
+          },
+          {
+            "text": "Private key stays with you",
+            "kind": "key"
+          },
+          {
+            "text": "A stolen database logs no one in"
+          },
+          {
+            "text": "A fake site can't use it"
+          }
+        ],
+        "next": "Why websites load from nearby copies"
+      }
+    }
+  ]
+}
