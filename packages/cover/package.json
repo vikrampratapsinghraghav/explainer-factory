@@ -8,8 +8,8 @@
   "dependencies": {
     "@ef/core": "workspace:*",
     "@ef/studio": "workspace:*",
-    "@remotion/bundler": "4.0.548",
-    "@remotion/renderer": "4.0.548",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/renderer": "4.0.549",
     "zod": "4.6.7"
   }
 }
