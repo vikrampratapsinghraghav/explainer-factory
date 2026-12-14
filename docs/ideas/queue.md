@@ -51,14 +51,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [x] N8 · VPN limits — A VPN hides your traffic from the café Wi-Fi, not from the VPN. → 2026-12-13-vpn-limits
   - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [FTC: VPN apps tips (2018)](https://www.ftc.gov/business-guidance/blog/2018/02/market-vpn-app) · [EFF SSD: choosing a VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you). FTC: a VPN doesn't make you anonymous; it shifts trust to the provider.
 - [ ] N9 · QR codes — A QR code is just a web link drawn as a pattern.
+  - Dropped 2026-12-14: no official-domain source (Denso Wave / ISO) could be read or found in search; only press and vendor pages. Retry when qrcode.com or iso.org is reachable.
   - Kit: `phone`, `camera`, `browser`, `server`. Sources: [Denso Wave: about QR codes](https://www.qrcode.com/en/about/) · [ISO/IEC 18004 (QR code symbology)](https://www.iso.org/standard/62021.html)
-- [ ] N10 · Passkeys — A passkey leaves nothing on the website's server for a thief to steal.
+- [x] N10 · Passkeys — A passkey leaves nothing on the website's server for a thief to steal. → 2026-12-14-passkeys
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [FIDO Alliance: passkeys](https://fidoalliance.org/passkeys/) · [W3C WebAuthn Level 2](https://www.w3.org/TR/webauthn-2/)
-- [ ] N11 · CDN — A website you open is usually served from a copy near you.
+- [x] N11 · CDN — A website you open is usually served from a copy near you. → 2026-12-14-cdn-copies
   - Kit: `server`, `cache`, `internet`, `person`. Sources: [Cloudflare: what is a CDN](https://www.cloudflare.com/learning/cdn/what-is-a-cdn/) · [MDN: CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN)
-- [ ] N12 · DDoS — A DDoS attack isn't a hack, it's a crowd.
+- [x] N12 · DDoS — A DDoS attack isn't a hack, it's a crowd. → 2026-12-14-ddos-crowd
   - Kit: `phone` ×3, `server`, `load-balancer`, `queue`. Sources: [Cloudflare: what is a DDoS attack](https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/) · [CISA: understanding denial-of-service attacks](https://www.cisa.gov/news-events/news/understanding-denial-service-attacks)
-- [ ] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds.
+- [x] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds. → 2026-12-14-free-certificates
   - Kit: `browser`, `lock`, `server`, `key`. Sources: [Let's Encrypt: how it works](https://letsencrypt.org/how-it-works/) · [RFC 8555 (ACME)](https://www.rfc-editor.org/rfc/rfc8555). Check the current certificate count on letsencrypt.org/stats the day you write it.
 - [ ] N14 · Email is a postcard — Email between servers can travel unlocked.
   - Kit: `server` ×2, `laptop`, `lock`, `internet`. Sources: [RFC 3207 (SMTP STARTTLS)](https://www.rfc-editor.org/rfc/rfc3207) · [Google Transparency Report: Safer email](https://transparencyreport.google.com/safer-email). Use Google's current encrypted-share figure only after reading it that day.
@@ -70,3 +71,21 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `server`, `internet`, `cell-tower`. Sources: [NIST Internet Time Service](https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its) · [RFC 5905 (NTPv4)](https://www.rfc-editor.org/rfc/rfc5905)
 - [ ] N18 · One home address — Every device at home shares one address on the internet.
   - Kit: `wifi-router`, `laptop`, `phone`, `internet`. Sources: [RFC 3022 (traditional NAT)](https://www.rfc-editor.org/rfc/rfc3022) · [Cloudflare: what is NAT](https://www.cloudflare.com/learning/network-layer/what-is-nat/)
+- [ ] N19 · Forgot-password link — "Forgot password" can't email you your password.
+  - Kit: `laptop`, `server`, `person`, `key`, `lock`. Sources: [OWASP Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) · [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Ties to the password-hashing episode.
+- [ ] N20 · Email open tracking — A marketing email can know you opened it.
+  - Kit: `laptop`, `server`, `tag`, `person`. Sources: [Apple Newsroom: Mail Privacy Protection (2021)](https://www.apple.com/newsroom/2021/06/apple-advances-its-privacy-leadership-with-ios-15-ipados-15-macos-monterey-and-watchos-8/) · [Mailchimp: about open tracking](https://mailchimp.com/help/about-open-and-click-rates/). Say "can"; Apple's feature blocks it.
+- [ ] N21 · Same-name Wi-Fi — A free Wi-Fi with a familiar name can be a copy.
+  - Kit: `laptop`, `wifi-router` ×2, `person`. Sources: [FTC: tips for using public Wi-Fi](https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know) · [CISA: security tip on public Wi-Fi](https://www.cisa.gov/news-events/news/holiday-traveling-sensible-cybersecurity).
+- [ ] N22 · Real website name — The real website is the part just before the first slash.
+  - Kit: `browser`, `person`, `server`. Sources: [MDN: What is a URL?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL) · [MDN: What is a domain name?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name).
+- [ ] N23 · Video quality changes — Your video gets blurry because your phone asked for it.
+  - Kit: `phone`, `server`, `cache`, `internet`. Sources: [Apple: HTTP Live Streaming](https://developer.apple.com/streaming/) · [MDN: Adaptive streaming](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adaptive_streaming).
+- [ ] N24 · Approximate location — "Approximate location" shares an area, not your spot.
+  - Kit: `phone`, `map-pin`, `server`, `person`. Sources: [Android Developers: location permissions](https://developer.android.com/develop/sensors-and-location/location/permissions) · [Apple Support: location services](https://support.apple.com/en-us/102647). Don't state the area size unless read that day.
+- [ ] N25 · Deleted isn't erased — Deleting a file removes its name, not its data.
+  - Kit: `laptop`, `database`, `lock`, `person`. Sources: [NIST SP 800-88 Rev. 1: media sanitization](https://csrc.nist.gov/pubs/sp/800/88/r1/final) · [EFF SSD: how to delete your data securely](https://ssd.eff.org/module/how-to-delete-your-data-securely-on-windows).
+- [ ] N26 · Short links — A short link is a sticky note pointing to the real address.
+  - Kit: `browser`, `server` ×2, `person`. Sources: [MDN: HTTP redirections](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections) · [RFC 9110, section 15.4 (redirection)](https://www.rfc-editor.org/rfc/rfc9110#section-15.4).
+- [ ] N27 · What the network sees — Wi-Fi owners can see which site you visit, not which page.
+  - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [Cloudflare: what is SNI](https://www.cloudflare.com/learning/ssl/what-is-sni/) · [EFF: HTTPS Everywhere / what HTTPS hides](https://www.eff.org/pages/https-everywhere). Check the claim against current SNI/ECH status first.
