@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-15-free-certificates",
+  "title": "The padlock's certificate can come free, from a robot",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your padlock may come from a robot. It lasts 90 days.",
+          "tts": "Your padlock may come from a robot. It lasts 90 days.",
+          "highlight": "a robot"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a company checks each site and charges for it.",
+          "tts": "Most people think a company checks each site and charges for it.",
+          "highlight": "charges for it"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, Let's Encrypt gives certificates free to sites that prove control.",
+          "tts": "Actually, Let's Encrypt gives certificates free to sites that prove control.",
+          "highlight": "free"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Think of a kiosk printing day passes, not a clerk.",
+          "tts": "Think of a kiosk printing day passes, not a clerk.",
+          "highlight": "kiosk"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "The website's software asks Let's Encrypt for a certificate.",
+          "tts": "The website's software asks Let's Encrypt for a certificate.",
+          "highlight": "asks"
+        },
+        {
+          "id": "p6",
+          "caption": "To prove the site is theirs, it places a file.",
+          "tts": "To prove the site is theirs, it places a file at a set address.",
+          "highlight": "a file"
+        },
+        {
+          "id": "p7",
+          "caption": "Let's Encrypt finds the file, then hands over the certificate.",
+          "tts": "Let's Encrypt finds the file, then hands over the certificate.",
+          "highlight": "hands over"
+        },
+        {
+          "id": "p8",
+          "caption": "It expires in 90 days, so the robot renews it by itself.",
+          "tts": "It expires in 90 days, so the robot renews it by itself.",
+          "highlight": "renews it by itself"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why a padlock means a private connection, not a trusted site.",
+          "tts": "That's why a padlock means a private connection, not a trusted site.",
+          "highlight": "not a trusted site"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A free robot, every 90 days.",
+          "tts": "A free robot, every 90 days.",
+          "highlight": "free robot"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who trusts every site with a padlock.",
+          "tts": "Send this to someone who trusts every site with a padlock.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Let's Encrypt: the client proves control of the domain, for example by placing a file at a specified path on the site, and then receives an issued certificate; no human involvement is needed",
+      "url": "https://letsencrypt.org/how-it-works/"
+    },
+    {
+      "claim": "Let's Encrypt: certificates have had 90-day lifetimes since 2015 and the vast majority issued still do; 90 days was chosen to encourage automation",
+      "url": "https://letsencrypt.org/docs/cert-lifetimes/"
+    },
+    {
+      "claim": "Let's Encrypt was set up as a free certificate authority with software that automates deployment (ACME, RFC 8555)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8555"
+    },
+    {
+      "claim": "FBI/IC3: the lock icon only means the connection to the site is encrypted, it does not mean the site is trustworthy",
+      "url": "https://www.ic3.gov/PSA/2019/PSA190610"
+    }
+  ]
+}

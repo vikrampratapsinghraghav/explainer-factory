@@ -1,0 +1,10 @@
+{
+  "title": "A robot issued your padlock",
+  "highlight": "robot",
+  "tag": "HOW THE PADLOCK WORKS",
+  "nodes": [
+    "lock",
+    "key",
+    "browser"
+  ]
+}
