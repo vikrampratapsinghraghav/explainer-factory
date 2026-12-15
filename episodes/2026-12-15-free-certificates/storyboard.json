@@ -1,0 +1,470 @@
+{
+  "episodeId": "2026-12-15-free-certificates",
+  "tag": "HOW THE PADLOCK WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Issued by a robot",
+        "highlight": "a robot"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Free, renewed every 90 days"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A company checks and charges?",
+        "highlight": "charges"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Your site",
+            "at": "bottom-left"
+          },
+          {
+            "id": "clerk",
+            "kind": "person",
+            "label": "A company",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Padlock: paid?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "clerk",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "clerk",
+            "to": "lk",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "lk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "free",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Free, if you prove it",
+        "highlight": "Free"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Your site",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ca",
+            "kind": "key",
+            "label": "Let's Encrypt",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Free certificate",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "ca",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ca",
+            "to": "lk",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.9,
+            "do": "state",
+            "node": "lk",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kiosk",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A kiosk, not a clerk",
+        "highlight": "kiosk"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ca",
+            "kind": "server",
+            "label": "Kiosk: prints passes",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Day pass",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ca",
+            "to": "lk",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "ca"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flow",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Ask, prove, receive",
+        "highlight": "prove"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Website software",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ca",
+            "kind": "key",
+            "label": "Let's Encrypt",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Certificate",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "ca",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ca",
+            "to": "site",
+            "style": "request",
+            "label": "check the file"
+          },
+          {
+            "id": "l3",
+            "from": "ca",
+            "to": "lk",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.9,
+            "do": "state",
+            "node": "lk",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "renew",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "90 days, then renewed",
+        "highlight": "90 days"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Website software",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Certificate: 90 days",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "site",
+            "to": "lk",
+            "style": "live",
+            "label": "renews"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "wait",
+            "node": "lk"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "state",
+            "node": "lk",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Private, not trusted",
+        "highlight": "not trusted"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Private connection",
+            "at": "top"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Site: unknown",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "br",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A free robot",
+        "highlight": "free robot"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Certificates can be free",
+            "kind": "lock"
+          },
+          {
+            "text": "A robot asks, proves, receives",
+            "kind": "server"
+          },
+          {
+            "text": "Renewed every 90 days"
+          },
+          {
+            "text": "Padlock: private, not trusted",
+            "kind": "browser"
+          }
+        ]
+      }
+    }
+  ]
+}

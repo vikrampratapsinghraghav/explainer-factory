@@ -50,15 +50,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `server`, `person`, `database`. Sources: [Google Search Help: how autocomplete predictions work](https://support.google.com/websearch/answer/7368877) · [Google blog: how autocomplete works](https://blog.google/products/search/how-google-autocomplete-predictions-work/)
 - [x] N8 · VPN limits — A VPN hides your traffic from the café Wi-Fi, not from the VPN. → 2026-12-13-vpn-limits
   - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [FTC: VPN apps tips (2018)](https://www.ftc.gov/business-guidance/blog/2018/02/market-vpn-app) · [EFF SSD: choosing a VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you). FTC: a VPN doesn't make you anonymous; it shifts trust to the provider.
-- [ ] N9 · QR codes — A QR code is just a web link drawn as a pattern.
+- [x] N9 · QR codes — A QR code is just a web link drawn as a pattern. → 2026-12-15-qr-codes
   - Kit: `phone`, `camera`, `browser`, `server`. Sources: [Denso Wave: about QR codes](https://www.qrcode.com/en/about/) · [ISO/IEC 18004 (QR code symbology)](https://www.iso.org/standard/62021.html)
-- [ ] N10 · Passkeys — A passkey leaves nothing on the website's server for a thief to steal.
+- [x] N10 · Passkeys — A passkey leaves nothing on the website's server for a thief to steal. → 2026-12-15-passkeys
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [FIDO Alliance: passkeys](https://fidoalliance.org/passkeys/) · [W3C WebAuthn Level 2](https://www.w3.org/TR/webauthn-2/)
-- [ ] N11 · CDN — A website you open is usually served from a copy near you.
+- [x] N11 · CDN — A website you open is usually served from a copy near you. → 2026-12-15-cdn
   - Kit: `server`, `cache`, `internet`, `person`. Sources: [Cloudflare: what is a CDN](https://www.cloudflare.com/learning/cdn/what-is-a-cdn/) · [MDN: CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN)
-- [ ] N12 · DDoS — A DDoS attack isn't a hack, it's a crowd.
+- [x] N12 · DDoS — A DDoS attack isn't a hack, it's a crowd. → 2026-12-15-ddos
   - Kit: `phone` ×3, `server`, `load-balancer`, `queue`. Sources: [Cloudflare: what is a DDoS attack](https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/) · [CISA: understanding denial-of-service attacks](https://www.cisa.gov/news-events/news/understanding-denial-service-attacks)
-- [ ] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds.
+- [x] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds. → 2026-12-15-free-certificates
   - Kit: `browser`, `lock`, `server`, `key`. Sources: [Let's Encrypt: how it works](https://letsencrypt.org/how-it-works/) · [RFC 8555 (ACME)](https://www.rfc-editor.org/rfc/rfc8555). Check the current certificate count on letsencrypt.org/stats the day you write it.
 - [ ] N14 · Email is a postcard — Email between servers can travel unlocked.
   - Kit: `server` ×2, `laptop`, `lock`, `internet`. Sources: [RFC 3207 (SMTP STARTTLS)](https://www.rfc-editor.org/rfc/rfc3207) · [Google Transparency Report: Safer email](https://transparencyreport.google.com/safer-email). Use Google's current encrypted-share figure only after reading it that day.
@@ -70,3 +70,23 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `server`, `internet`, `cell-tower`. Sources: [NIST Internet Time Service](https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its) · [RFC 5905 (NTPv4)](https://www.rfc-editor.org/rfc/rfc5905)
 - [ ] N18 · One home address — Every device at home shares one address on the internet.
   - Kit: `wifi-router`, `laptop`, `phone`, `internet`. Sources: [RFC 3022 (traditional NAT)](https://www.rfc-editor.org/rfc/rfc3022) · [Cloudflare: what is NAT](https://www.cloudflare.com/learning/network-layer/what-is-nat/)
+- [ ] N19 · Wi-Fi password — A Wi-Fi password is also the key that scrambles your traffic.
+  - Kit: `wifi-router`, `laptop`, `lock`, `key`. Sources: [Wi-Fi Alliance: security](https://www.wi-fi.org/discover-wi-fi/security) · [CISA: securing wireless networks](https://www.cisa.gov/news-events/news/securing-wireless-networks)
+- [ ] N20 · Evil twin Wi-Fi — Any phone can broadcast a Wi-Fi name that looks just like the café's.
+  - Kit: `wifi-router`, `laptop`, `phone`, `person`. Sources: [FTC: using public Wi-Fi networks](https://consumer.ftc.gov/articles/tips-using-public-wi-fi-networks) · [CISA: avoiding risks of public Wi-Fi](https://www.cisa.gov/news-events/news/holiday-traveling-sensible-cybersecurity)
+- [ ] N21 · HTTPS hides the page, not the site — Your provider can't read the page you open, but can often see which site.
+  - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [EFF: how HTTPS works](https://www.eff.org/pages/how-https-works) · [Cloudflare: what is SNI](https://www.cloudflare.com/learning/ssl/what-is-sni/). Say "often"; encrypted SNI is not universal.
+- [ ] N22 · Email tracking pixel — An email can tell the sender when you opened it.
+  - Kit: `laptop`, `server`, `camera`, `person`. Sources: [Apple: Mail Privacy Protection](https://support.apple.com/en-us/102420) · [EFF: email tracking](https://ssd.eff.org/glossary/tracking-pixel)
+- [ ] N23 · Load balancer — A big site is many computers behind one name.
+  - Kit: `load-balancer`, `server`, `person`, `internet`. Sources: [Cloudflare: what is load balancing](https://www.cloudflare.com/learning/performance/what-is-load-balancing/) · [MDN: load balancing](https://developer.mozilla.org/en-US/docs/Glossary/Load_balancing)
+- [ ] N24 · Vague login errors — "Wrong username or password" is vague on purpose.
+  - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [OWASP: testing for account enumeration](https://owasp.org/www-project-web-security-testing-guide/)
+- [ ] N25 · Cell tower location — Your phone company knows roughly where you are without GPS.
+  - Kit: `phone`, `cell-tower`, `server`, `map-pin`. Sources: [FCC: wireless E911 location accuracy](https://www.fcc.gov/general/wireless-e911-location-accuracy-requirements) · [FCC: 911 wireless services](https://www.fcc.gov/consumers/guides/911-wireless-services)
+- [ ] N26 · Updates fix known holes — Many software updates fix holes attackers already use.
+  - Kit: `phone`, `server`, `lock`, `person`. Sources: [CISA: Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [CISA: understanding patches and software updates](https://www.cisa.gov/news-events/news/understanding-patches-and-software-updates)
+- [ ] N27 · Ad auction — An ad is auctioned in milliseconds while the page loads.
+  - Kit: `browser`, `server` ×2, `person`. Sources: [IAB Tech Lab: OpenRTB](https://iabtechlab.com/standards/openrtb/) · [Google Ad Manager: how auctions work](https://support.google.com/admanager/answer/6321605). Find a sourced time figure or skip the number.
+- [ ] N28 · Adaptive streaming — Your video quality changes because your phone keeps asking for smaller pieces.
+  - Kit: `phone`, `server`, `cache`, `internet`. Sources: [MDN: adaptive streaming](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adaptive_streaming) · [Netflix Tech Blog](https://netflixtechblog.com/)

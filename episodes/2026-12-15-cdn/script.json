@@ -1,0 +1,116 @@
+{
+  "episodeId": "2026-12-15-cdn",
+  "title": "The website you open is often a nearby copy",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A site has 1 original. Your page may be a copy.",
+          "tts": "A site has 1 original. Your page may be a copy.",
+          "highlight": "a copy"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think every site comes from one faraway computer.",
+          "tts": "Most people think every site comes from one faraway computer.",
+          "highlight": "one faraway computer"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, copies of pages sit on computers around the world.",
+          "tts": "Actually, copies of pages sit on computers around the world.",
+          "highlight": "copies of pages"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Think of a local shop stocking goods from one faraway warehouse.",
+          "tts": "Think of a local shop stocking goods from one faraway warehouse.",
+          "highlight": "local shop"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "You ask for a page. Your request goes to the nearest copy.",
+          "tts": "You ask for a page. Your request goes to the nearest copy.",
+          "highlight": "nearest copy"
+        },
+        {
+          "id": "p6",
+          "caption": "No copy yet? It fetches the page once from the original site.",
+          "tts": "No copy there yet? It fetches the page just once from the original site.",
+          "highlight": "once"
+        },
+        {
+          "id": "p7",
+          "caption": "Then it keeps that copy for the next person who asks.",
+          "tts": "Then it keeps that copy, ready for the next person who asks.",
+          "highlight": "keeps that copy"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why a shorter trip means a faster page for you.",
+          "tts": "That's why a shorter trip means a faster page for you.",
+          "highlight": "shorter trip"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "1 original. Copies close to you.",
+          "tts": "One original. And copies, close to you, everywhere.",
+          "highlight": "Copies close to you"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks every site lives in one place.",
+          "tts": "Send this to someone who thinks every site lives in one place.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "A CDN (content delivery network) is a geographically distributed group of servers that speeds up delivery of web content by caching it closer to users",
+      "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+    },
+    {
+      "claim": "When content is not cached yet, the CDN fetches it from the 1 origin server and saves a copy for future requests",
+      "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+    },
+    {
+      "claim": "MDN: a CDN is a group of geographically distributed servers that speed up delivery of content",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+    }
+  ]
+}

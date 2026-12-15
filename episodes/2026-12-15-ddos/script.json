@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-15-ddos",
+  "title": "A DDoS attack isn't a hack, it's a crowd",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A DDoS isn't a hack. It's many devices crowding 1 site.",
+          "tts": "A DDoS isn't a hack. It's many devices crowding 1 site.",
+          "highlight": "crowding 1 site"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a DDoS means hackers broke into the site.",
+          "tts": "Most people think a DDoS means hackers broke into the site.",
+          "highlight": "broke into"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, hijacked devices all ask the site for pages at once.",
+          "tts": "Actually, hijacked devices all ask the site for pages at once.",
+          "highlight": "at once"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "It's a crowd blocking a shop door, so real customers can't enter.",
+          "tts": "It's a crowd blocking a shop door, so real customers can't enter.",
+          "highlight": "blocking a shop door"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Attackers take over devices with malware. That's a botnet.",
+          "tts": "Attackers take over devices with malware. That's a botnet.",
+          "highlight": "botnet"
+        },
+        {
+          "id": "p6",
+          "caption": "Each device sends requests. The server computer tries to answer every one.",
+          "tts": "Each device sends requests. The server computer tries to answer every one.",
+          "highlight": "every one"
+        },
+        {
+          "id": "p7",
+          "caption": "Real visitors wait in line behind the flood.",
+          "tts": "Real visitors wait in line behind the flood.",
+          "highlight": "behind the flood"
+        },
+        {
+          "id": "p8",
+          "caption": "The server runs out of room, and the site stops answering.",
+          "tts": "The server runs out of room, and the site stops answering.",
+          "highlight": "stops answering"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why a site can go down even if nobody got in.",
+          "tts": "That's why a site can go down even if nobody got in.",
+          "highlight": "nobody got in"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Many devices. 1 site. A crowd.",
+          "tts": "Many devices. 1 site. A crowd.",
+          "highlight": "A crowd"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks every outage is a hack.",
+          "tts": "Send this to someone who thinks every outage is a hack.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "CISA: a distributed denial-of-service (DDoS) attack is multiple machines operating together to attack 1 target",
+      "url": "https://www.cisa.gov/news-events/news/understanding-denial-service-attacks"
+    },
+    {
+      "claim": "CISA: attackers often use a botnet to send so much traffic that the target is unable to function",
+      "url": "https://www.cisa.gov/news-events/alerts/2020/06/03/mitigating-ddos-attacks"
+    },
+    {
+      "claim": "Cloudflare: a DDoS attack is a malicious attempt to disrupt normal traffic by overwhelming the target with a flood of Internet traffic; attackers use compromised devices (a botnet)",
+      "url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
+    }
+  ]
+}

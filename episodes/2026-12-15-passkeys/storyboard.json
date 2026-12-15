@@ -1,0 +1,389 @@
+{
+  "episodeId": "2026-12-15-passkeys",
+  "tag": "HOW PASSKEYS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "2 keys, 1 shared",
+        "highlight": "1 shared"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "key",
+        "label": "The site gets only 1"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Your login, on their server?",
+        "highlight": "server"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Your login?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "The site holds a lock",
+        "highlight": "lock"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone · private key",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website · public key only",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lock",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A lock, and your key",
+        "highlight": "key"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Your key",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Site's lock",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "key",
+            "to": "lk",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Challenge, sign, check",
+        "highlight": "sign"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone · private key",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Public key",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "request",
+            "label": "challenge"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "srv",
+            "style": "reply",
+            "label": "signature"
+          },
+          {
+            "id": "l3",
+            "from": "srv",
+            "to": "lk",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leak",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "A leak shows only locks",
+        "highlight": "locks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website · hacked",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Public key",
+            "at": "bottom-right"
+          },
+          {
+            "id": "key",
+            "kind": "key",
+            "label": "Your key · safe",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "lk",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "2 keys. The site gets 1.",
+        "highlight": "gets 1"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Site keeps a public key",
+            "kind": "lock"
+          },
+          {
+            "text": "Private key stays with you",
+            "kind": "key"
+          },
+          {
+            "text": "You sign a challenge",
+            "kind": "phone"
+          },
+          {
+            "text": "A leak shows only locks",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}

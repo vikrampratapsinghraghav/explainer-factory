@@ -1,0 +1,407 @@
+{
+  "episodeId": "2026-12-15-ddos",
+  "tag": "HOW ATTACKS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A crowd, not a hack",
+        "highlight": "crowd"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "Many devices, 1 target"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A break-in?",
+        "highlight": "break-in"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "hk",
+            "kind": "person",
+            "label": "Hacker",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The site",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Locked door",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "hk",
+            "to": "lk",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "lk",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "lk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowd",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Everyone asks at once",
+        "highlight": "at once"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bot",
+            "kind": "phone",
+            "label": "Hijacked devices",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The site",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bot",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A crowd at the door",
+        "highlight": "crowd"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bot",
+            "kind": "phone",
+            "label": "Crowd",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Shop door",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Real customer",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bot",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "srv",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "bot"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flood",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Hijack, flood, wait",
+        "highlight": "flood"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "bot",
+            "kind": "phone",
+            "label": "Hijacked devices",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The site",
+            "at": "top"
+          },
+          {
+            "id": "q",
+            "kind": "queue",
+            "label": "Line of requests",
+            "at": "right"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Real visitor",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bot",
+            "to": "q",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "q",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "you",
+            "to": "q",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "bot"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "wait",
+            "node": "you"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "down",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Down, not broken into",
+        "highlight": "Down"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Site: offline",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Nobody got in",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "lk",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "lk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A crowd, not a hack",
+        "highlight": "crowd"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Hijacked devices: a botnet",
+            "kind": "phone"
+          },
+          {
+            "text": "All ask the site at once",
+            "kind": "server"
+          },
+          {
+            "text": "Real visitors wait",
+            "kind": "person"
+          },
+          {
+            "text": "Down, though nobody got in",
+            "kind": "lock"
+          }
+        ]
+      }
+    }
+  ]
+}

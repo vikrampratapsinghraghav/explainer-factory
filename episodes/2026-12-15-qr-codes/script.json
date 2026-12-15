@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-15-qr-codes",
+  "title": "A QR code is a link drawn in squares",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Since 1994, a QR code has been just a link in squares.",
+          "tts": "Since 1994, a QR code has been just a link in squares.",
+          "highlight": "a link"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a QR code has the whole website packed inside.",
+          "tts": "Most people think a QR code has the whole website packed inside.",
+          "highlight": "packed inside"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, the squares spell out text. Often, a web address.",
+          "tts": "Actually, the squares spell out text. Often, a web address.",
+          "highlight": "web address"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Think of it as a web address written for cameras.",
+          "tts": "Think of it as a web address written for cameras.",
+          "highlight": "for cameras"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Your camera sees black and white squares, nothing else.",
+          "tts": "Your camera sees black and white squares, nothing else.",
+          "highlight": "squares"
+        },
+        {
+          "id": "p6",
+          "caption": "Your phone turns that pattern back into text: the address.",
+          "tts": "Your phone turns that pattern back into text: the address.",
+          "highlight": "back into text"
+        },
+        {
+          "id": "p7",
+          "caption": "Then your browser opens it, like any link you tap on.",
+          "tts": "Then your browser opens it, like any link you tap on.",
+          "highlight": "like any link"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why a QR code can lead anywhere a link can.",
+          "tts": "That's why a QR code can lead anywhere a link can.",
+          "highlight": "anywhere"
+        },
+        {
+          "id": "p8b",
+          "caption": "So check the address before you open it, every time.",
+          "tts": "So check the address before you open it, every time.",
+          "highlight": "check"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "A link, drawn in squares.",
+          "tts": "A link, drawn in squares.",
+          "highlight": "drawn in squares"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks QR codes are magic.",
+          "tts": "Send this to someone who thinks QR codes are magic.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "QR Code was announced in 1994 by Denso Wave (then a division of Denso); anyone may use it by following the JIS/ISO standard",
+      "url": "https://www.qrcode.com/en/history/"
+    },
+    {
+      "claim": "Denso Wave: to display a URL, you enter the address into a generator to create a code",
+      "url": "https://www.qrcode.com/en/faq.html"
+    },
+    {
+      "claim": "QR Code is standardised as ISO/IEC 18004 (data modes: numeric, alphanumeric, byte, kanji)",
+      "url": "https://www.iso.org/standard/62021.html"
+    },
+    {
+      "claim": "Japan Patent Office: QR codes were developed at a DENSO division, later Denso Wave",
+      "url": "https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html"
+    }
+  ]
+}
