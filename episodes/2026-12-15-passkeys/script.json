@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-15-passkeys",
+  "title": "A passkey leaves no secret on the website",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A passkey is 2 keys. The website only ever gets 1.",
+          "tts": "A passkey is 2 keys. The website only ever gets 1.",
+          "highlight": "only ever gets 1"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a website stores your login, like a password.",
+          "tts": "Most people think a website stores your login, like a password.",
+          "highlight": "stores your login"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, the site keeps a public key. It can't sign you in.",
+          "tts": "Actually, the site keeps a public key. It can't sign you in.",
+          "highlight": "public key"
+        },
+        {
+          "id": "p4",
+          "caption": "The private key stays with you. It never goes to the site.",
+          "tts": "The private key stays with you. It never goes to the site.",
+          "highlight": "stays with you"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "The site owns a lock. Only your key opens it.",
+          "tts": "The site owns a lock. Only your key opens it.",
+          "highlight": "Only your key"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "You sign in. The site sends a random challenge.",
+          "tts": "You sign in. The site sends a random challenge.",
+          "highlight": "challenge"
+        },
+        {
+          "id": "p7",
+          "caption": "Your device signs it, after your face or fingerprint.",
+          "tts": "Your device signs it, after your face or fingerprint.",
+          "highlight": "signs it"
+        },
+        {
+          "id": "p8",
+          "caption": "The site checks that signature with the public key. You're in.",
+          "tts": "The site checks that signature with the public key. You're in.",
+          "highlight": "You're in"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "So if the site leaks, thieves get a lock, not your key.",
+          "tts": "So if the site leaks, thieves get a lock, not your key.",
+          "highlight": "a lock, not your key"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "2 keys. The site gets 1.",
+          "tts": "2 keys. The site gets 1.",
+          "highlight": "The site gets 1"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who reuses one password everywhere.",
+          "tts": "Send this to someone who reuses one password everywhere.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "A passkey uses a pair of 2 keys: the device keeps the private key and registers only the public key (1 of the 2) with the service; the service never sees or stores the private key",
+      "url": "https://fidoalliance.org/how-fido-works"
+    },
+    {
+      "claim": "FIDO Alliance on passkeys: sign-in is a challenge-response between the user's device and the online service; biometric data, if used, never leaves the device",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "claim": "W3C WebAuthn: a public key credential is created and stored by an authenticator at the request of a Relying Party; the server receives the public key and a signed assertion",
+      "url": "https://www.w3.org/TR/webauthn-3/"
+    }
+  ]
+}
