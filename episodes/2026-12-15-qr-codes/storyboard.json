@@ -1,0 +1,481 @@
+{
+  "episodeId": "2026-12-15-qr-codes",
+  "tag": "HOW QR CODES WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A link in squares",
+        "highlight": "link"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "tag",
+        "label": "A QR code"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Website inside?",
+        "highlight": "inside"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "QR code",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You scan",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The whole site?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tag",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "tag",
+            "to": "site",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Just text inside",
+        "highlight": "text"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Text: a web address",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You scan",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Nothing here",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tag",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "tag",
+            "to": "site",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "site",
+            "state": "error"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "tag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "addr",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "An address for cameras",
+        "highlight": "cameras"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Written in squares",
+            "at": "top"
+          },
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Your camera",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Browser",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "tag",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "tag"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "show",
+            "node": "cam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "read",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "Squares back to text",
+        "highlight": "text"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Black and white squares",
+            "at": "top"
+          },
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Your camera",
+            "at": "bottom-left"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Decodes",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "tag",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "cam",
+            "to": "you",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "tag"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Opens like a link",
+        "highlight": "link"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Web address",
+            "at": "top"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "tag",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "br",
+            "to": "site",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "site",
+            "to": "br",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.55,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p8b"
+      ],
+      "title": {
+        "text": "Check before you open",
+        "highlight": "Check"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tag",
+            "kind": "tag",
+            "label": "Any link",
+            "at": "top"
+          },
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Where to?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tag",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "tag",
+            "to": "br",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "br"
+          },
+          {
+            "phrase": "p8b",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "tag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Drawn in squares",
+        "highlight": "squares"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not a website: a link",
+            "kind": "tag"
+          },
+          {
+            "text": "Squares spell text"
+          },
+          {
+            "text": "Camera reads, phone decodes",
+            "kind": "camera"
+          },
+          {
+            "text": "Browser opens it",
+            "kind": "browser"
+          }
+        ]
+      }
+    }
+  ]
+}

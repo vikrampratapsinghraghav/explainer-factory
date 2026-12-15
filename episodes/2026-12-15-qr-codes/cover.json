@@ -1,0 +1,10 @@
+{
+  "title": "A QR code is a link",
+  "highlight": "a link",
+  "tag": "HOW QR CODES WORK",
+  "nodes": [
+    "tag",
+    "camera",
+    "browser"
+  ]
+}
