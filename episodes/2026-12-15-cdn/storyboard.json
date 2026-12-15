@@ -1,0 +1,387 @@
+{
+  "episodeId": "2026-12-15-cdn",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A copy, near you",
+        "highlight": "near you"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "cache",
+        "label": "1 original, many copies"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One faraway computer?",
+        "highlight": "faraway"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "orig",
+            "kind": "server",
+            "label": "The only computer",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "orig",
+            "style": "request",
+            "label": "far away"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "orig"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copies",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Copies around the world",
+        "highlight": "Copies"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "orig",
+            "kind": "server",
+            "label": "Original",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Nearby copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "orig",
+            "to": "cp",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "cp"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A shop near you",
+        "highlight": "shop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "orig",
+            "kind": "server",
+            "label": "Faraway warehouse",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Local shop",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "orig",
+            "to": "cp",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "path",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Nearest copy first",
+        "highlight": "Nearest"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Nearby copy",
+            "at": "bottom-right"
+          },
+          {
+            "id": "orig",
+            "kind": "server",
+            "label": "Original",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "cp",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "cp",
+            "to": "orig",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "orig",
+            "to": "cp",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "cp"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "state",
+            "node": "cp",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fast",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Shorter trip, faster page",
+        "highlight": "faster"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Nearby copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cp",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Copies close to you",
+        "highlight": "close to you"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not one faraway computer",
+            "kind": "server"
+          },
+          {
+            "text": "Copies sit around the world",
+            "kind": "cache"
+          },
+          {
+            "text": "Nearest copy answers",
+            "kind": "person"
+          },
+          {
+            "text": "Shorter trip, faster page"
+          }
+        ]
+      }
+    }
+  ]
+}
