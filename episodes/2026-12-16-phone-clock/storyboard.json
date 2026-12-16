@@ -1,0 +1,439 @@
+{
+  "episodeId": "2026-12-16-phone-clock",
+  "tag": "HOW CLOCKS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "80 billion questions a day",
+        "highlight": "80 billion"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "NIST time server"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A clock that counts alone?",
+        "highlight": "alone?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "dev"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "state",
+            "node": "dev",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "It checks with a server",
+        "highlight": "checks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Time server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "net",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "state",
+            "node": "dev",
+            "state": "normal"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "show",
+            "node": "net"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.35,
+            "do": "show",
+            "node": "srv"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Your watch vs the station clock",
+        "highlight": "station clock"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Station clock",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "net",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "holds",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "One official time",
+        "highlight": "official"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Time server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "net",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "active"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Ask, reply, correct",
+        "highlight": "correct"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "phone",
+            "label": "Your device",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Time server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l5",
+            "from": "dev",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "srv",
+            "to": "dev",
+            "style": "reply",
+            "label": "the time"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "dev",
+            "text": "what time is it?"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "send",
+            "link": "l5",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "send",
+            "link": "l3",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.15,
+            "do": "state",
+            "node": "dev",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "dev"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "All clocks in step",
+        "highlight": "in step"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "phone",
+            "label": "Phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Laptop · TV · watch",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Time server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "net",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "state",
+            "node": "net",
+            "state": "done"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.8,
+            "do": "state",
+            "node": "dev",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Your clock asks too",
+        "highlight": "asks too"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not counting alone: it checks",
+            "kind": "phone"
+          },
+          {
+            "text": "Time server holds the official time",
+            "kind": "server"
+          },
+          {
+            "text": "Ask, reply, correct"
+          }
+        ]
+      }
+    }
+  ]
+}

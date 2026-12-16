@@ -1,0 +1,10 @@
+{
+  "title": "Your clock keeps asking the internet",
+  "highlight": "asking",
+  "tag": "HOW CLOCKS WORK",
+  "nodes": [
+    "phone",
+    "server",
+    "internet"
+  ]
+}
