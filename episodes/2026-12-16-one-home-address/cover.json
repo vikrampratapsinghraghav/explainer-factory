@@ -1,0 +1,10 @@
+{
+  "title": "Your devices share one address",
+  "highlight": "one address",
+  "tag": "HOW THE INTERNET WORKS",
+  "nodes": [
+    "wifi-router",
+    "laptop",
+    "phone"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "episodeId": "2026-12-16-one-home-address",
+  "title": "Your phone and laptop often share one internet address",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "At home, your phone and laptop often share 1 internet address.",
+          "tts": "At home, your phone and laptop often share 1 internet address.",
+          "highlight": "1 internet address"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think every device has its own address online.",
+          "tts": "Most people think every device has its own address online.",
+          "highlight": "own address"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, your Wi-Fi box, the router, swaps in one shared address.",
+          "tts": "Actually, your Wi-Fi box, the router, swaps in one shared address.",
+          "highlight": "one shared address"
+        },
+        {
+          "id": "p4",
+          "caption": "It also changes the port number, so replies find the right device.",
+          "tts": "It also changes the port number, so replies find the right device.",
+          "highlight": "port number"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a block of flats with one street address.",
+          "tts": "Think of a block of flats with one street address.",
+          "highlight": "one street address"
+        },
+        {
+          "id": "p6",
+          "caption": "The router is the front desk that sorts the mail.",
+          "tts": "The router is the front desk that sorts the mail.",
+          "highlight": "front desk"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p7",
+          "caption": "Your laptop asks. The router sends it out as the shared address.",
+          "tts": "Your laptop asks. The router sends it out as the shared address.",
+          "highlight": "shared address"
+        },
+        {
+          "id": "p8",
+          "caption": "The website replies to that shared address.",
+          "tts": "The website replies to that shared address.",
+          "highlight": "replies"
+        },
+        {
+          "id": "p9",
+          "caption": "The router checks its notes and hands the reply to your laptop.",
+          "tts": "The router checks its notes and hands the reply to your laptop.",
+          "highlight": "its notes"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "That's why a website sees your home, not each device.",
+          "tts": "That's why a website sees your home, not each device.",
+          "highlight": "your home"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Many devices. One address.",
+          "tts": "Many devices. One address.",
+          "highlight": "One address"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who thinks their phone has its own address.",
+          "tts": "Send this to someone who thinks their phone has its own address.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "NAPT maps many network addresses and their TCP/UDP ports into 1 single address and its ports; private-network nodes use the single registered address",
+      "url": "https://www.rfc-editor.org/rfc/rfc3022"
+    },
+    {
+      "claim": "Network address translation is common in home routers",
+      "url": "https://www.cloudflare.com/learning/network-layer/what-is-nat/"
+    },
+    {
+      "claim": "NAT sessions are outbound from the private network; Basic NAT without ports is limited by the addresses available",
+      "url": "https://www.rfc-editor.org/rfc/rfc3022"
+    }
+  ]
+}
