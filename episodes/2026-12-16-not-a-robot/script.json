@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-16-not-a-robot",
+  "title": "Some robot checks score you without a click",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Some \"I'm not a robot\" checks give you a score. Silently.",
+          "tts": "Some \"I'm not a robot\" checks give you a score. Silently.",
+          "highlight": "a score"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the test is the box you tick.",
+          "tts": "Most people think the test is the box you tick.",
+          "highlight": "the box"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, Google's reCAPTCHA v3 can judge you with no click at all.",
+          "tts": "Actually, Google's reCAPTCHA v3 can judge you with no click at all.",
+          "highlight": "no click"
+        },
+        {
+          "id": "p4",
+          "caption": "A score: 0.0 is very likely a bot, 1.0 a person.",
+          "tts": "A score: 0.0 is very likely a bot, 1.0 a person.",
+          "highlight": "0.0"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a bouncer who sizes you up in the queue.",
+          "tts": "Think of a bouncer who sizes you up in the queue.",
+          "highlight": "bouncer"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Google says it weighs signals, like behavior and device.",
+          "tts": "Google says it weighs signals, like behavior and device.",
+          "highlight": "signals"
+        },
+        {
+          "id": "p7",
+          "caption": "The website's own computer gets the score and decides what happens.",
+          "tts": "The website's own computer gets the score and decides what happens.",
+          "highlight": "decides"
+        },
+        {
+          "id": "p8",
+          "caption": "Looks fine? You pass unseen. Looks odd? The site chooses.",
+          "tts": "Looks fine? You pass unseen. Looks odd? The site chooses.",
+          "highlight": "unseen"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why robot checks differ: each site sets its own cut-off.",
+          "tts": "That's why robot checks differ: each site sets its own cut-off.",
+          "highlight": "own cut-off"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "The real test can run before you click.",
+          "tts": "The real test can run before you click.",
+          "highlight": "before you click"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who hates proving they're human.",
+          "tts": "Send this to someone who hates proving they're human.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "reCAPTCHA v3 returns a score without user friction: 1.0 is very likely a good interaction, 0.0 very likely a bot",
+      "url": "https://developers.google.com/recaptcha/docs/v3"
+    },
+    {
+      "claim": "The score is checked on the site's server; sites start from a 0.5 threshold and adjust it to their own traffic and risk",
+      "url": "https://developers.google.com/recaptcha/docs/v3"
+    },
+    {
+      "claim": "reCAPTCHA detects abusive traffic without user interaction",
+      "url": "https://developers.google.com/recaptcha/"
+    },
+    {
+      "claim": "Google's risk engine analyzes signals including user behavior, device information, IP addresses and historical interaction patterns",
+      "url": "https://cloud.google.com/security/products/recaptcha"
+    }
+  ]
+}
