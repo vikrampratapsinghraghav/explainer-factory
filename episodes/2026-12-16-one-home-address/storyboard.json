@@ -1,0 +1,458 @@
+{
+  "episodeId": "2026-12-16-one-home-address",
+  "tag": "HOW THE INTERNET WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "One shared address",
+        "highlight": "One shared"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "wifi-router",
+        "label": "One address, many devices"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One address each?",
+        "highlight": "each?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Laptop · address A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Phone · address B",
+            "at": "left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "show",
+            "node": "lap"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.35,
+            "do": "show",
+            "node": "ph"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "lap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Swapped for one shared",
+        "highlight": "one shared"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Phone",
+            "at": "left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Router · one address",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "rt",
+            "to": "net",
+            "style": "live",
+            "label": "shared address"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.05,
+            "do": "show",
+            "node": "rt"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.45,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "rt"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flats",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "Flats, one street address",
+        "highlight": "one street address"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Flat 1",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Flat 2",
+            "at": "left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Front desk",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "lap"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "rt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Out and back",
+        "highlight": "back"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Router · one address",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "rt",
+            "to": "net",
+            "style": "request",
+            "label": "shared address"
+          },
+          {
+            "id": "l4",
+            "from": "net",
+            "to": "rt",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l3",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l4",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notes",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "The router keeps notes",
+        "highlight": "notes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Router · notes",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "reply"
+          },
+          {
+            "id": "l4",
+            "from": "net",
+            "to": "rt",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "rt"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.85,
+            "do": "state",
+            "node": "lap",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "type": "diagram",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "The site sees your home",
+        "highlight": "home"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Your home",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l3",
+            "from": "rt",
+            "to": "net",
+            "style": "live",
+            "label": "shared address"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p10",
+            "at": 0.2,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "net"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "Many devices, one address",
+        "highlight": "one address"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Router swaps in a shared address",
+            "kind": "wifi-router"
+          },
+          {
+            "text": "Port numbers match replies"
+          },
+          {
+            "text": "Websites see your home",
+            "kind": "internet"
+          }
+        ]
+      }
+    }
+  ]
+}

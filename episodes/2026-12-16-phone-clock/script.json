@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-16-phone-clock",
+  "title": "Your clock keeps asking the internet for the time",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "NIST's clock answers over 80 billion questions a day.",
+          "tts": "NIST's clock answers over 80 billion questions a day.",
+          "highlight": "80 billion"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a phone's clock just counts seconds alone.",
+          "tts": "Most people think a phone's clock just counts seconds alone.",
+          "highlight": "alone"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, many devices check the time with a time-server computer online.",
+          "tts": "Actually, many devices check the time with a time-server computer online.",
+          "highlight": "check the time"
+        },
+        {
+          "id": "p4",
+          "caption": "NIST says its service sets clocks in computers and other devices.",
+          "tts": "NIST says its service sets clocks in computers and other devices.",
+          "highlight": "sets clocks"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Like checking your watch against the station clock.",
+          "tts": "Like checking your watch against the station clock.",
+          "highlight": "station clock"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "A time-server computer, like NIST's, holds the official time.",
+          "tts": "A time-server computer, like NIST's, holds the official time.",
+          "highlight": "official time"
+        },
+        {
+          "id": "p7",
+          "caption": "Your device asks, and the server replies with the time.",
+          "tts": "Your device asks, and the server replies with the time.",
+          "highlight": "replies"
+        },
+        {
+          "id": "p8",
+          "caption": "Your device then corrects its own clock. No password needed.",
+          "tts": "Your device then corrects its own clock. No password needed.",
+          "highlight": "No password"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why clocks stay in step without you ever touching them.",
+          "tts": "That's why clocks stay in step without you ever touching them.",
+          "highlight": "without you"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Eighty billion checks a day. Your clock asks too.",
+          "tts": "Over eighty billion checks a day. Your clock asks too.",
+          "highlight": "asks too"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who still sets their clock by hand.",
+          "tts": "Send this to someone who still sets their clock by hand.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "NIST distributes official U.S. time over the internet, using NTP and other formats to automatically synchronize clocks in computers and network devices",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its"
+    },
+    {
+      "claim": "Use of the NIST Internet Time Service has grown to well over 80 billion requests per day (about one million per second)",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its"
+    },
+    {
+      "claim": "Most NIST time servers need no authentication to give the time in NTP format; no keys or passwords are needed",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its"
+    },
+    {
+      "claim": "NTP carries timekeeping information from primary servers to clients across networks and the public internet",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905"
+    }
+  ]
+}

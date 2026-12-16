@@ -61,14 +61,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [x] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds. → 2026-12-15-free-certificates
   - Kit: `browser`, `lock`, `server`, `key`. Sources: [Let's Encrypt: how it works](https://letsencrypt.org/how-it-works/) · [RFC 8555 (ACME)](https://www.rfc-editor.org/rfc/rfc8555). Check the current certificate count on letsencrypt.org/stats the day you write it.
 - [ ] N14 · Email is a postcard — Email between servers can travel unlocked.
+  - Dropped 2026-12-16: could not open RFC 3207 or Google's Safer email page; the "travels unlocked" claim and the current encrypted-share figure are unsourced. Retry when the pages open.
   - Kit: `server` ×2, `laptop`, `lock`, `internet`. Sources: [RFC 3207 (SMTP STARTTLS)](https://www.rfc-editor.org/rfc/rfc3207) · [Google Transparency Report: Safer email](https://transparencyreport.google.com/safer-email). Use Google's current encrypted-share figure only after reading it that day.
-- [ ] N15 · "I'm not a robot" — The checkbox watches how you move, not what you tick.
+- [x] N15 · "I'm not a robot" — The checkbox watches how you move, not what you tick. → 2026-12-16-not-a-robot
   - Kit: `browser`, `person`, `server`, `ai-chip`. Sources: [Google reCAPTCHA v3 docs](https://developers.google.com/recaptcha/docs/v3) · [Google reCAPTCHA overview](https://developers.google.com/recaptcha). Say "Google says it uses signals"; no accuracy claims.
-- [ ] N16 · Browser cache — The second visit is faster because your browser kept a copy.
+- [x] N16 · Browser cache — The second visit is faster because your browser kept a copy. → 2026-12-16-browser-cache
   - Kit: `browser`, `cache`, `server`, `person`. Sources: [MDN: HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching) · [RFC 9111 (HTTP caching)](https://www.rfc-editor.org/rfc/rfc9111)
-- [ ] N17 · Phone clock — Your phone doesn't keep time. It asks.
+- [x] N17 · Phone clock — Your phone doesn't keep time. It asks. → 2026-12-16-phone-clock
   - Kit: `phone`, `server`, `internet`, `cell-tower`. Sources: [NIST Internet Time Service](https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its) · [RFC 5905 (NTPv4)](https://www.rfc-editor.org/rfc/rfc5905)
-- [ ] N18 · One home address — Every device at home shares one address on the internet.
+- [x] N18 · One home address — Every device at home shares one address on the internet. → 2026-12-16-one-home-address
   - Kit: `wifi-router`, `laptop`, `phone`, `internet`. Sources: [RFC 3022 (traditional NAT)](https://www.rfc-editor.org/rfc/rfc3022) · [Cloudflare: what is NAT](https://www.cloudflare.com/learning/network-layer/what-is-nat/)
 - [ ] N19 · Wi-Fi password — A Wi-Fi password is also the key that scrambles your traffic.
   - Kit: `wifi-router`, `laptop`, `lock`, `key`. Sources: [Wi-Fi Alliance: security](https://www.wi-fi.org/discover-wi-fi/security) · [CISA: securing wireless networks](https://www.cisa.gov/news-events/news/securing-wireless-networks)

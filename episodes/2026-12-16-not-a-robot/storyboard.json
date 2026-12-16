@@ -1,0 +1,466 @@
+{
+  "episodeId": "2026-12-16-not-a-robot",
+  "tag": "HOW WEBSITES WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A score, silently",
+        "highlight": "score"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "ai-chip",
+        "label": "Score: 0.0 to 1.0"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "The box is the test?",
+        "highlight": "test?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "I'm not a robot ☐",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.35,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "web"
+          }
+        ]
+      }
+    },
+    {
+      "id": "silent",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Scored with no click",
+        "highlight": "no click"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "chip",
+            "kind": "ai-chip",
+            "label": "Risk score",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "web",
+            "to": "chip",
+            "style": "live",
+            "label": "signals"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "show",
+            "node": "chip"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "chip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bouncer",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A bouncer, not a puzzle",
+        "highlight": "bouncer"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "chip",
+            "kind": "ai-chip",
+            "label": "Bouncer · sizes you up",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "web",
+            "to": "chip",
+            "style": "live",
+            "label": "signals"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "chip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Watching the signals",
+        "highlight": "signals"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "Behavior · device",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "chip",
+            "kind": "ai-chip",
+            "label": "Risk score",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "web",
+            "to": "chip",
+            "style": "live",
+            "label": "signals"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "chip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "server",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "The site decides",
+        "highlight": "decides"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "chip",
+            "kind": "ai-chip",
+            "label": "Score",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Site's server",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "chip",
+            "to": "srv",
+            "style": "reply",
+            "label": "score"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.55,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cutoff",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Each site sets its cut-off",
+        "highlight": "cut-off"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Own cut-off",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "live"
+          },
+          {
+            "id": "l4",
+            "from": "web",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l4",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Before you click",
+        "highlight": "click"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not the box: a score",
+            "kind": "ai-chip"
+          },
+          {
+            "text": "0.0 bot · 1.0 person"
+          },
+          {
+            "text": "The site decides",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}

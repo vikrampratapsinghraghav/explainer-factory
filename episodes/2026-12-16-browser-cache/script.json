@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-16-browser-cache",
+  "title": "Websites load faster the second time because you saved a copy",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Why does a website load faster the second time?",
+          "tts": "Why does a website load faster the second time?",
+          "highlight": "second time"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the website itself just got quicker.",
+          "tts": "Most people think the website itself just got quicker.",
+          "highlight": "got quicker"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, your browser kept a copy of the heavy parts.",
+          "tts": "Actually, your browser kept a copy of the heavy parts.",
+          "highlight": "kept a copy"
+        },
+        {
+          "id": "p4",
+          "caption": "Pictures and page designs now come from your own phone.",
+          "tts": "Pictures and page designs now come from your own phone.",
+          "highlight": "your own phone"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of it as a fridge: leftovers beat ordering again.",
+          "tts": "Think of it as a fridge: leftovers beat ordering again.",
+          "highlight": "leftovers"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "The website stamps each file with a freshness time.",
+          "tts": "The website stamps each file with a freshness time.",
+          "highlight": "freshness time"
+        },
+        {
+          "id": "p7",
+          "caption": "While it's fresh, your browser reuses its copy. No trip at all.",
+          "tts": "While it's fresh, your browser reuses its copy. No trip at all.",
+          "highlight": "No trip at all"
+        },
+        {
+          "id": "p8",
+          "caption": "Gone stale? It asks. Reply 304 means: no change, keep yours.",
+          "tts": "Gone stale? It asks if anything changed. Reply three oh four: keep yours.",
+          "highlight": "304"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why a page can look old for a while.",
+          "tts": "That's why a page can look old for a while.",
+          "highlight": "look old"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Faster the second time, because it's a copy.",
+          "tts": "Faster the second time, because it's a copy.",
+          "highlight": "a copy"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks websites just got faster.",
+          "tts": "Send this to someone who thinks websites just got faster.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "A cache stores a response and reuses it for later requests; fresh responses can be reused, stale ones must be validated",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+    },
+    {
+      "claim": "max-age: the response stays fresh until N seconds after it was generated",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+    },
+    {
+      "claim": "304 Not Modified: no need to retransmit the requested resource",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/304"
+    }
+  ]
+}

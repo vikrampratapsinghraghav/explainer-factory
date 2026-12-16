@@ -1,0 +1,473 @@
+{
+  "episodeId": "2026-12-16-browser-cache",
+  "tag": "HOW BROWSERS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Faster the second time",
+        "highlight": "second time"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "browser",
+        "label": "Second visit: faster"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "The site got faster?",
+        "highlight": "faster?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copy",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "A copy, kept on your phone",
+        "highlight": "kept"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "cp",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "cp"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "cp"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.75,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fridge",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Leftovers beat a new order",
+        "highlight": "Leftovers"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Fridge · saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "cp",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fresh",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Fresh? Reuse it",
+        "highlight": "Reuse it"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l2",
+            "from": "cp",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "state",
+            "node": "cp",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.25,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Stale? Reply 304: keep yours",
+        "highlight": "304"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "you",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "srv",
+            "to": "you",
+            "style": "reply",
+            "label": "no change"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "send",
+            "link": "l3",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "old",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Can look old for a while",
+        "highlight": "old"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website · updated",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "cache",
+            "label": "Saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l2",
+            "from": "cp",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "state",
+            "node": "cp",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A saved copy",
+        "highlight": "copy"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not faster: a saved copy",
+            "kind": "cache"
+          },
+          {
+            "text": "Fresh: no trip at all"
+          },
+          {
+            "text": "Stale: ask, then reuse",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}
