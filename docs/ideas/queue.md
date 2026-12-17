@@ -60,8 +60,7 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone` ×3, `server`, `load-balancer`, `queue`. Sources: [Cloudflare: what is a DDoS attack](https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/) · [CISA: understanding denial-of-service attacks](https://www.cisa.gov/news-events/news/understanding-denial-service-attacks)
 - [x] N13 · Free certificates — The padlock's certificate is issued free, by a robot, in seconds. → 2026-12-15-free-certificates
   - Kit: `browser`, `lock`, `server`, `key`. Sources: [Let's Encrypt: how it works](https://letsencrypt.org/how-it-works/) · [RFC 8555 (ACME)](https://www.rfc-editor.org/rfc/rfc8555). Check the current certificate count on letsencrypt.org/stats the day you write it.
-- [ ] N14 · Email is a postcard — Email between servers can travel unlocked.
-  - Dropped 2026-12-16: could not open RFC 3207 or Google's Safer email page; the "travels unlocked" claim and the current encrypted-share figure are unsourced. Retry when the pages open.
+- [x] N14 · Email is a postcard — Email between servers can travel unlocked. → 2026-12-17-email-postcard
   - Kit: `server` ×2, `laptop`, `lock`, `internet`. Sources: [RFC 3207 (SMTP STARTTLS)](https://www.rfc-editor.org/rfc/rfc3207) · [Google Transparency Report: Safer email](https://transparencyreport.google.com/safer-email). Use Google's current encrypted-share figure only after reading it that day.
 - [x] N15 · "I'm not a robot" — The checkbox watches how you move, not what you tick. → 2026-12-16-not-a-robot
   - Kit: `browser`, `person`, `server`, `ai-chip`. Sources: [Google reCAPTCHA v3 docs](https://developers.google.com/recaptcha/docs/v3) · [Google reCAPTCHA overview](https://developers.google.com/recaptcha). Say "Google says it uses signals"; no accuracy claims.
@@ -71,13 +70,13 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `server`, `internet`, `cell-tower`. Sources: [NIST Internet Time Service](https://www.nist.gov/pml/time-and-frequency-division/time-services/internet-time-service-its) · [RFC 5905 (NTPv4)](https://www.rfc-editor.org/rfc/rfc5905)
 - [x] N18 · One home address — Every device at home shares one address on the internet. → 2026-12-16-one-home-address
   - Kit: `wifi-router`, `laptop`, `phone`, `internet`. Sources: [RFC 3022 (traditional NAT)](https://www.rfc-editor.org/rfc/rfc3022) · [Cloudflare: what is NAT](https://www.cloudflare.com/learning/network-layer/what-is-nat/)
-- [ ] N19 · Wi-Fi password — A Wi-Fi password is also the key that scrambles your traffic.
+- [x] N19 · Wi-Fi password — A Wi-Fi password is also the key that scrambles your traffic. → 2026-12-17-wifi-password
   - Kit: `wifi-router`, `laptop`, `lock`, `key`. Sources: [Wi-Fi Alliance: security](https://www.wi-fi.org/discover-wi-fi/security) · [CISA: securing wireless networks](https://www.cisa.gov/news-events/news/securing-wireless-networks)
-- [ ] N20 · Evil twin Wi-Fi — Any phone can broadcast a Wi-Fi name that looks just like the café's.
+- [x] N20 · Evil twin Wi-Fi — Any phone can broadcast a Wi-Fi name that looks just like the café's. → 2026-12-17-evil-twin-wifi
   - Kit: `wifi-router`, `laptop`, `phone`, `person`. Sources: [FTC: using public Wi-Fi networks](https://consumer.ftc.gov/articles/tips-using-public-wi-fi-networks) · [CISA: avoiding risks of public Wi-Fi](https://www.cisa.gov/news-events/news/holiday-traveling-sensible-cybersecurity)
-- [ ] N21 · HTTPS hides the page, not the site — Your provider can't read the page you open, but can often see which site.
+- [x] N21 · HTTPS hides the page, not the site — Your provider can't read the page you open, but can often see which site. → 2026-12-17-https-site-name
   - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [EFF: how HTTPS works](https://www.eff.org/pages/how-https-works) · [Cloudflare: what is SNI](https://www.cloudflare.com/learning/ssl/what-is-sni/). Say "often"; encrypted SNI is not universal.
-- [ ] N22 · Email tracking pixel — An email can tell the sender when you opened it.
+- [x] N22 · Email tracking pixel — An email can tell the sender when you opened it. → 2026-12-17-email-open-tracking
   - Kit: `laptop`, `server`, `camera`, `person`. Sources: [Apple: Mail Privacy Protection](https://support.apple.com/en-us/102420) · [EFF: email tracking](https://ssd.eff.org/glossary/tracking-pixel)
 - [ ] N23 · Load balancer — A big site is many computers behind one name.
   - Kit: `load-balancer`, `server`, `person`, `internet`. Sources: [Cloudflare: what is load balancing](https://www.cloudflare.com/learning/performance/what-is-load-balancing/) · [MDN: load balancing](https://developer.mozilla.org/en-US/docs/Glossary/Load_balancing)
@@ -91,3 +90,21 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `browser`, `server` ×2, `person`. Sources: [IAB Tech Lab: OpenRTB](https://iabtechlab.com/standards/openrtb/) · [Google Ad Manager: how auctions work](https://support.google.com/admanager/answer/6321605). Find a sourced time figure or skip the number.
 - [ ] N28 · Adaptive streaming — Your video quality changes because your phone keeps asking for smaller pieces.
   - Kit: `phone`, `server`, `cache`, `internet`. Sources: [MDN: adaptive streaming](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adaptive_streaming) · [Netflix Tech Blog](https://netflixtechblog.com/)
+- [ ] N29 · Bluetooth pairing — Your earbuds and phone agree on a secret before the music starts.
+  - Kit: `phone`, `laptop`, `key`, `lock`. Sources: [Bluetooth SIG: tech overview](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/) · [Bluetooth Core Specification](https://www.bluetooth.com/specifications/specs/core-specification/). Say "designed to"; find a sourced number or skip it.
+- [ ] N30 · Forgot-password link — "Forgot password" sends you a link because the site never kept your password.
+  - Kit: `laptop`, `server`, `key`, `person`. Sources: [OWASP Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html). Say "should not"; sites differ.
+- [ ] N31 · Short links — A short link is a forwarding note, not the page.
+  - Kit: `browser`, `server` ×2, `person`. Sources: [MDN: HTTP redirections](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections) · [RFC 9110 (HTTP semantics)](https://www.rfc-editor.org/rfc/rfc9110).
+- [ ] N32 · Café Wi-Fi login page — Why a café Wi-Fi shows a login page before it lets you online.
+  - Kit: `phone`, `wifi-router`, `browser`, `internet`. Sources: [RFC 8952 (captive portal architecture)](https://www.rfc-editor.org/rfc/rfc8952) · [RFC 7710 (captive portal identification)](https://www.rfc-editor.org/rfc/rfc7710).
+- [ ] N33 · robots.txt — robots.txt is a polite request, not a lock.
+  - Kit: `server`, `browser`, `lock`, `person`. Sources: [Google Search Central: robots.txt intro](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [RFC 9309 (robots exclusion protocol)](https://www.rfc-editor.org/rfc/rfc9309).
+- [ ] N34 · Bcc — Bcc hides names from other readers, not from the mail computers.
+  - Kit: `laptop`, `server`, `person` ×2. Sources: [RFC 5322 (internet message format)](https://www.rfc-editor.org/rfc/rfc5322) · [RFC 5321 (SMTP)](https://www.rfc-editor.org/rfc/rfc5321).
+- [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
+  - Kit: `wifi-router`, `phone`, `laptop`. Sources: [Wi-Fi Alliance: Wi-Fi bands](https://www.wi-fi.org/discover-wi-fi) · [FCC: Wi-Fi bands](https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47). Find a sourced number the day you write it.
+- [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
+  - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
+- [ ] N37 · Signed updates — Your phone checks an update's signature before it installs.
+  - Kit: `phone`, `server`, `key`, `lock`. Sources: [Android: APK signing](https://source.android.com/docs/security/features/apksigning) · [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web).

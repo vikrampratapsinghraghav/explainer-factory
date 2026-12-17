@@ -1,0 +1,525 @@
+{
+  "episodeId": "2026-12-17-https-site-name",
+  "tag": "HOW HTTPS WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "The site name still shows",
+        "highlight": "still shows"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Whole visit hidden?",
+        "highlight": "hidden?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi owner",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "rt",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.55,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parts",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Name open, page locked",
+        "highlight": "Name open"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi owner",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "rt",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "lap",
+            "text": "site name"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "rt"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Sealed letter, address outside",
+        "highlight": "address outside"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Post office · sees address",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "rt",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "rt"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "idcard",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Name first, then the ID card",
+        "highlight": "Name first"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The site",
+            "at": "top"
+          },
+          {
+            "id": "id",
+            "kind": "key",
+            "label": "Right ID card",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "show",
+            "node": "id"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "watch",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "A watcher can read the name",
+        "highlight": "read the name"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Anyone watching",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "rt",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "rt"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ech",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "ECH hides the name too",
+        "highlight": "ECH"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi owner",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Name locked · ECH",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "show",
+            "node": "lk"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.35,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "lk",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dest",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Page hidden, destination not",
+        "highlight": "destination"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi owner",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "rt",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "net"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.45,
+            "do": "highlight",
+            "node": "rt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Page hidden, site name often not",
+        "highlight": "often not"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Page: locked",
+            "kind": "lock"
+          },
+          {
+            "text": "Site name: often in the open"
+          },
+          {
+            "text": "ECH can hide it",
+            "kind": "lock"
+          }
+        ]
+      }
+    }
+  ]
+}

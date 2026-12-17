@@ -1,0 +1,10 @@
+{
+  "title": "Two Wi-Fi networks, one name",
+  "highlight": "one name",
+  "tag": "WI-FI TRAPS",
+  "nodes": [
+    "wifi-router",
+    "phone",
+    "person"
+  ]
+}

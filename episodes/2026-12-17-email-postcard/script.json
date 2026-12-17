@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-17-email-postcard",
+  "title": "Email can travel like a postcard",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Email got a lock in 2002. Mail can still travel without it.",
+          "tts": "Email got a lock in 2002. Mail can still travel without it.",
+          "highlight": "without it"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think every email travels locked, like a sealed letter.",
+          "tts": "Most people think every email travels locked, like a sealed letter.",
+          "highlight": "sealed letter"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, mail computers lock it only if both sides agree.",
+          "tts": "Actually, mail computers lock it only if both sides agree to.",
+          "highlight": "both sides agree"
+        },
+        {
+          "id": "p4",
+          "caption": "By default, delivery beats locking: the mail still goes out plain.",
+          "tts": "By default, delivery beats locking: the mail still goes out plain.",
+          "highlight": "goes out plain"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of it as a postcard that sometimes gets an envelope.",
+          "tts": "Think of it as a postcard that sometimes gets an envelope.",
+          "highlight": "postcard"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your laptop hands the mail to your provider's computer.",
+          "tts": "Your laptop hands the mail to your provider's computer.",
+          "highlight": "provider's computer"
+        },
+        {
+          "id": "p7",
+          "caption": "That computer hands it on. Each hop tries the lock again.",
+          "tts": "That computer hands it on. Each hop tries the lock again.",
+          "highlight": "Each hop"
+        },
+        {
+          "id": "p8",
+          "caption": "Each hop agrees on its own lock, or sends it plain.",
+          "tts": "Each hop agrees on its own lock, or sends it plain.",
+          "highlight": "its own lock"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "So the lock protects each hop, not the message itself.",
+          "tts": "So the lock protects each hop, not the message itself.",
+          "highlight": "not the message itself"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A postcard with a maybe-envelope.",
+          "tts": "A postcard with a maybe-envelope.",
+          "highlight": "maybe-envelope"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks email is always sealed.",
+          "tts": "Send this to someone who thinks email is always sealed.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Email servers can advertise STARTTLS; the client starts TLS before other SMTP commands; the standard is dated February 2002 (2002)",
+      "url": "https://www.rfc-editor.org/rfc/rfc3207"
+    },
+    {
+      "claim": "SMTP TLS is opportunistic by default, so delivery can take priority over encryption, which enables on-the-wire attacks between mail servers (RFC 8689, 2019)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8689"
+    }
+  ]
+}

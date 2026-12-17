@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-17-https-site-name",
+  "title": "HTTPS hides the page, not the site",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "HTTPS hides every page you open. It can still show the site.",
+          "tts": "HTTPS hides every page you open. It can still show the site.",
+          "highlight": "still show the site"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think HTTPS hides which site you visit.",
+          "tts": "Most people think HTTPS hides which site you visit.",
+          "highlight": "which site"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, a visit has 2 parts. The site's name goes out unlocked.",
+          "tts": "Actually, a visit has 2 parts. The site's name goes out unlocked, at the start.",
+          "highlight": "goes out unlocked"
+        },
+        {
+          "id": "p4",
+          "caption": "The rest, including the page you open, stays unreadable to onlookers.",
+          "tts": "The rest, including the page you open, stays unreadable to onlookers.",
+          "highlight": "stays unreadable"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a sealed letter with the address written outside.",
+          "tts": "Think of a sealed letter with the address written outside.",
+          "highlight": "address written outside"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your laptop names the site first, so the right ID shows.",
+          "tts": "Your laptop names the site first, so the right ID shows.",
+          "highlight": "names the site"
+        },
+        {
+          "id": "p7",
+          "caption": "Often, anyone watching the connection can read that name.",
+          "tts": "Often, anyone watching the connection can read that name.",
+          "highlight": "read that name"
+        },
+        {
+          "id": "p8",
+          "caption": "Newer ECH hides it too, where a site supports it.",
+          "tts": "Newer ECH hides it too, where a site supports it.",
+          "highlight": "where a site supports it"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why HTTPS hides your page, not your destination.",
+          "tts": "That's why HTTPS hides your page, not your destination.",
+          "highlight": "not your destination"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Page hidden. Site name, often not.",
+          "tts": "Page hidden. Site name, often not.",
+          "highlight": "often not"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks HTTPS hides everything.",
+          "tts": "Send this to someone who thinks HTTPS hides everything.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "SNI sends the site's name unencrypted at the start of the TLS handshake, so someone monitoring the connection can see which website a client connects to, while the rest of the session is unreadable (2 parts: name in the open, rest locked)",
+      "url": "https://www.cloudflare.com/learning/ssl/what-is-sni/"
+    },
+    {
+      "claim": "Without SNI the client cannot tell the server which hostname it wants, so the server may show the certificate for the wrong hostname",
+      "url": "https://www.cloudflare.com/learning/ssl/what-is-sni/"
+    },
+    {
+      "claim": "Encrypted Client Hello (ECH) encrypts part of the handshake and masks the SNI, where a site supports it",
+      "url": "https://developers.cloudflare.com/ssl/edge-certificates/ech/"
+    }
+  ]
+}
