@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-17-evil-twin-wifi",
+  "title": "Two Wi-Fi networks can share one name",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Two Wi-Fi networks can share 1 name. Your phone may pick wrong.",
+          "tts": "Two Wi-Fi networks can share 1 name. Your phone may pick wrong.",
+          "highlight": "share 1 name"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a Wi-Fi name proves whose network it is.",
+          "tts": "Most people think a Wi-Fi name proves whose network it is.",
+          "highlight": "proves"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, anyone can broadcast a network with the café's exact name.",
+          "tts": "Actually, anyone can broadcast a network with the café's exact name.",
+          "highlight": "exact name"
+        },
+        {
+          "id": "p4",
+          "caption": "A stronger signal can make your phone join the fake one.",
+          "tts": "A stronger signal can make your phone join the fake one.",
+          "highlight": "stronger signal"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a fake sign hung on a real café door.",
+          "tts": "Think of a fake sign hung on a real café door.",
+          "highlight": "fake sign"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Once you join, the fake network can watch what you do.",
+          "tts": "Once you join, the fake network can watch what you do.",
+          "highlight": "watch"
+        },
+        {
+          "id": "p7",
+          "caption": "It can also send you to a fake login page.",
+          "tts": "It can also send you to a fake login page.",
+          "highlight": "fake login page"
+        },
+        {
+          "id": "p8",
+          "caption": "Ask staff for the official name before you join.",
+          "tts": "Ask staff for the official name before you join.",
+          "highlight": "official name"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why you confirm the name, not just trust it.",
+          "tts": "That's why you confirm the name, not just trust it.",
+          "highlight": "confirm the name"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "One name. Two networks.",
+          "tts": "One name. Two networks.",
+          "highlight": "Two networks"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who always joins free café Wi-Fi.",
+          "tts": "Send this to someone who always joins free café Wi-Fi.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "An attacker's access point can answer with the same network name (SSID) as a trusted one, so 1 name can belong to 2 networks; once joined, the attacker may monitor activity or show a fake login page",
+      "url": "https://www.cisa.gov/eviction-strategies-tool/info-attack/T1557.004"
+    },
+    {
+      "claim": "The attacker uses a broadcast signal stronger than the real access point, so unsuspecting users connect to the bogus one",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Wireless-Security.pdf"
+    },
+    {
+      "claim": "Evil twin access points are set up where public Wi-Fi is offered; verify the official network name before connecting",
+      "url": "https://www.nist.gov/system/files/documents/2021/09/10/HHS-Awareness-Newsletter%20-%20Kimberly%20Hemby%20%28508%20Compliant%29.pdf"
+    }
+  ]
+}

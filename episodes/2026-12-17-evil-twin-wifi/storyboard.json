@@ -1,0 +1,466 @@
+{
+  "episodeId": "2026-12-17-evil-twin-wifi",
+  "tag": "WI-FI TRAPS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "One name, two networks",
+        "highlight": "One name"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "wifi-router",
+        "label": "Café Wi-Fi?"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A name proves it?",
+        "highlight": "proves it?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Café_Free",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ph",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "rt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "twin",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Same name, fake network",
+        "highlight": "fake network"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Café_Free · real",
+            "at": "top-left"
+          },
+          {
+            "id": "fk",
+            "kind": "wifi-router",
+            "label": "Café_Free · fake",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ph",
+            "to": "rt",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "fk",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "fk"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "state",
+            "node": "fk",
+            "state": "error"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "fk"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A fake sign on a real door",
+        "highlight": "fake sign"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Café_Free · real",
+            "at": "top-left"
+          },
+          {
+            "id": "fk",
+            "kind": "wifi-router",
+            "label": "Café_Free · fake",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ph",
+            "to": "rt",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "fk",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "fk"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.55,
+            "do": "state",
+            "node": "rt",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "watch",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Watching, and a fake login",
+        "highlight": "fake login"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "fk",
+            "kind": "wifi-router",
+            "label": "Fake Wi-Fi",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lg",
+            "kind": "browser",
+            "label": "Fake login page",
+            "at": "left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ph",
+            "to": "fk",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "fk",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "fk"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "show",
+            "node": "lg"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "state",
+            "node": "lg",
+            "state": "error"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "lg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Ask for the official name",
+        "highlight": "official name"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Official name",
+            "at": "top"
+          },
+          {
+            "id": "st",
+            "kind": "person",
+            "label": "Staff",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ph",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "show",
+            "node": "st"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "st"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "draw",
+            "link": "l1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Confirm, don't trust",
+        "highlight": "Confirm"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Name confirmed",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "ph",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "rt",
+            "state": "done"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "rt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "One name, two networks",
+        "highlight": "two networks"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Anyone can copy a Wi-Fi name",
+            "kind": "wifi-router"
+          },
+          {
+            "text": "A stronger signal can win your phone"
+          },
+          {
+            "text": "It can watch or show a fake login",
+            "kind": "browser"
+          },
+          {
+            "text": "Confirm the official name",
+            "kind": "person"
+          }
+        ]
+      }
+    }
+  ]
+}
