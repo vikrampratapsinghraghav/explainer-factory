@@ -1,0 +1,435 @@
+{
+  "episodeId": "2026-12-17-email-postcard",
+  "tag": "HOW EMAIL WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A lock since 2002",
+        "highlight": "2002"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Email · lock added 2002"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Always sealed?",
+        "highlight": "sealed?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Mail computer A",
+            "at": "top"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Mail computer B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "a",
+            "to": "b",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agree",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Locked only if both agree",
+        "highlight": "both agree"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Mail computer A",
+            "at": "top"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Mail computer B",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Lock?",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l2",
+            "from": "a",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "lk"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "state",
+            "node": "b",
+            "state": "offline"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.45,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "postcard",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A postcard, sometimes an envelope",
+        "highlight": "postcard"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Mail A · postcard",
+            "at": "top"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Mail computer B",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Envelope?",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l2",
+            "from": "a",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "state",
+            "node": "b",
+            "state": "normal"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.25,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hops",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Each hop, its own lock",
+        "highlight": "Each hop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Provider",
+            "at": "top"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Next mail computer",
+            "at": "right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "a",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "whole",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Locked per hop only",
+        "highlight": "per hop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Hop 1 · lock",
+            "at": "top"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Hop 2 · lock",
+            "at": "right"
+          },
+          {
+            "id": "fr",
+            "kind": "person",
+            "label": "Friend",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "a",
+            "to": "b",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "b",
+            "to": "fr",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.05,
+            "do": "show",
+            "node": "fr"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A postcard with a maybe-envelope",
+        "highlight": "maybe-envelope"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Lock added in 2002",
+            "kind": "lock"
+          },
+          {
+            "text": "Used only if both sides agree"
+          },
+          {
+            "text": "Delivery beats locking"
+          },
+          {
+            "text": "Locks each hop, not the message",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}
