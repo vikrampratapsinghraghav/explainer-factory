@@ -1,0 +1,470 @@
+{
+  "episodeId": "2026-12-17-wifi-password",
+  "tag": "HOW WI-FI WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A scrambler, not a lock",
+        "highlight": "scrambler"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Wi-Fi password"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Only keeps guests out?",
+        "highlight": "guests out?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi box",
+            "at": "top"
+          },
+          {
+            "id": "nb",
+            "kind": "person",
+            "label": "Neighbour",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "nb",
+            "to": "rt",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.3,
+            "do": "show",
+            "node": "nb"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "nb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scramble",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Scrambled after you join",
+        "highlight": "Scrambled"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi box",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Scrambled",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "lk"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.35,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "state",
+            "node": "rt",
+            "state": "error"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "handshake",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A secret handshake",
+        "highlight": "handshake"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi box",
+            "at": "top"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Shared password",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "state",
+            "node": "rt",
+            "state": "normal"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "show",
+            "node": "k"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Join, then scramble",
+        "highlight": "scramble"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi box",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Scrambled",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "show",
+            "node": "lk"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.65,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earlier",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Earlier traffic stays scrambled",
+        "highlight": "Earlier"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Wi-Fi box",
+            "at": "top"
+          },
+          {
+            "id": "st",
+            "kind": "person",
+            "label": "Knows the password",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "st",
+            "to": "rt",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.05,
+            "do": "show",
+            "node": "st"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "st",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cafe",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "No password, no scrambling",
+        "highlight": "No password"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "rt",
+            "kind": "wifi-router",
+            "label": "Café Wi-Fi · open",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "rt",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "state",
+            "node": "rt",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.35,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "rt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "The password is the scrambler",
+        "highlight": "scrambler"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Password starts the scrambling",
+            "kind": "key"
+          },
+          {
+            "text": "No password: nothing reliably scrambled"
+          },
+          {
+            "text": "WPA3: earlier traffic stays safe",
+            "kind": "lock"
+          }
+        ]
+      }
+    }
+  ]
+}

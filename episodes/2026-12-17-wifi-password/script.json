@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-17-wifi-password",
+  "title": "Your Wi-Fi password is a scrambler",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your Wi-Fi password isn't a door lock. It's a scrambler.",
+          "tts": "Your Wi-Fi password isn't a door lock. It's a scrambler.",
+          "highlight": "scrambler"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think it only keeps neighbours off their internet.",
+          "tts": "Most people think it only keeps neighbours off their internet.",
+          "highlight": "only keeps neighbours off"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, WPA2 and WPA3 Wi-Fi scramble your traffic after you join.",
+          "tts": "Actually, WPA2 and WPA3 Wi-Fi scramble your traffic after you join.",
+          "highlight": "scramble your traffic"
+        },
+        {
+          "id": "p4",
+          "caption": "No password? Then nothing is reliably scrambled.",
+          "tts": "No password? Then nothing is reliably scrambled.",
+          "highlight": "nothing is reliably scrambled"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of it as a secret handshake that starts a private language.",
+          "tts": "Think of it as a secret handshake that starts a private language.",
+          "highlight": "private language"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your phone and the Wi-Fi box use the password to join.",
+          "tts": "Your phone and the Wi-Fi box use the password to join.",
+          "highlight": "password"
+        },
+        {
+          "id": "p7",
+          "caption": "Then they scramble everything they send each other.",
+          "tts": "Then they scramble everything they send each other.",
+          "highlight": "scramble"
+        },
+        {
+          "id": "p8",
+          "caption": "With WPA3, a leaked password can't unscramble your earlier traffic.",
+          "tts": "With WPA3, a leaked password can't unscramble your earlier traffic.",
+          "highlight": "earlier traffic"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why open café Wi-Fi is the one to treat with care.",
+          "tts": "That's why open café Wi-Fi is the one to treat with care.",
+          "highlight": "open café Wi-Fi"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "The password isn't a door. It's the scrambler.",
+          "tts": "The password isn't a door. It's the scrambler.",
+          "highlight": "scrambler"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks Wi-Fi passwords only keep guests out.",
+          "tts": "Send this to someone who thinks Wi-Fi passwords only keep guests out.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "A network is only reliably encrypted if it asks for a WPA or WPA2 password; if unsure, treat the network as insecure (WPA2)",
+      "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+    },
+    {
+      "claim": "WPA3 networks include forward secrecy: even if someone guesses the correct network password, they cannot observe a user's earlier interactions on the network (WPA3)",
+      "url": "https://www.wi-fi.org/system/files/Wi-Fi_CERTIFIED_WPA3_Technology_Overview_202101.pdf"
+    }
+  ]
+}
