@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-17-email-open-tracking",
+  "title": "One picture can tell a sender you opened it",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "1 picture in an email can tell the sender you opened it.",
+          "tts": "1 picture in an email can tell the sender you opened it.",
+          "highlight": "you opened it"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a sender can't know you opened their email.",
+          "tts": "Most people think a sender can't know you opened their email.",
+          "highlight": "can't know"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, loading that picture asks the sender's computer for it.",
+          "tts": "Actually, loading that picture asks the sender's computer for it.",
+          "highlight": "asks the sender's computer"
+        },
+        {
+          "id": "p4",
+          "caption": "So the sender's computer learns you opened it, and when.",
+          "tts": "So the sender's computer learns you opened it, and when.",
+          "highlight": "and when"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a letter that rings a doorbell when you open it.",
+          "tts": "Think of a letter that rings a doorbell when you open it.",
+          "highlight": "rings a doorbell"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Your email app asks for the picture when it shows the message.",
+          "tts": "Your email app asks for the picture when it shows the message.",
+          "highlight": "asks for the picture"
+        },
+        {
+          "id": "p7",
+          "caption": "The request itself is the signal. Nothing needs a click.",
+          "tts": "The request itself is the signal. Nothing needs a click.",
+          "highlight": "Nothing needs a click"
+        },
+        {
+          "id": "p8",
+          "caption": "Apple's Mail Privacy Protection stops senders seeing if you opened it.",
+          "tts": "Apple's Mail Privacy Protection stops senders seeing if you opened it.",
+          "highlight": "stops senders seeing"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "That's why mail apps can ask before loading pictures.",
+          "tts": "That's why mail apps can ask before loading pictures.",
+          "highlight": "ask before loading pictures"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "One picture, and the sender knows.",
+          "tts": "One picture, and the sender knows.",
+          "highlight": "the sender knows"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks opening an email is private.",
+          "tts": "Send this to someone who thinks opening an email is private.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Images inside an email can be used to track who opened an email and when; 1 image request is enough; changing the email app to ask before loading external images defends against it",
+      "url": "https://ssd.eff.org/module/%D8%AF%D9%84%D9%8A%D9%84-%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%AA%D8%AC%D9%86%D8%A8-%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B5%D9%8A%D8%AF-phishing"
+    },
+    {
+      "claim": "Mail Privacy Protection hides the IP address from senders and stops them from seeing if the user opened the email",
+      "url": "https://support.apple.com/en-euro/guide/iphone/iphf084865c7/ios"
+    }
+  ]
+}

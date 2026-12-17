@@ -1,0 +1,430 @@
+{
+  "episodeId": "2026-12-17-email-open-tracking",
+  "tag": "HOW EMAIL WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "1 picture tells the sender",
+        "highlight": "1 picture"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "camera",
+        "label": "1 picture · opened?"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Sender can't know?",
+        "highlight": "can't know?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "snd",
+            "kind": "server",
+            "label": "Sender",
+            "at": "top"
+          },
+          {
+            "id": "em",
+            "kind": "person",
+            "label": "Email, opened",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "snd",
+            "to": "me",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "The picture asks the sender",
+        "highlight": "asks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "snd",
+            "kind": "server",
+            "label": "Sender's computer",
+            "at": "top"
+          },
+          {
+            "id": "pic",
+            "kind": "camera",
+            "label": "1 picture",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "snd",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "pic"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.45,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "snd"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.4,
+            "do": "bubble",
+            "node": "snd",
+            "text": "opened, 9:41",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "bell",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A letter that rings a doorbell",
+        "highlight": "doorbell"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "laptop",
+            "label": "You open it",
+            "at": "bottom-left"
+          },
+          {
+            "id": "snd",
+            "kind": "server",
+            "label": "Sender · bell rings",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "snd",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.15,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "snd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signal",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "The request is the signal",
+        "highlight": "request"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "laptop",
+            "label": "Your email app",
+            "at": "bottom-left"
+          },
+          {
+            "id": "snd",
+            "kind": "server",
+            "label": "Sender",
+            "at": "top"
+          },
+          {
+            "id": "pic",
+            "kind": "camera",
+            "label": "Picture",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "snd",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "snd",
+            "to": "pic",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "state",
+            "node": "snd",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "snd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Mail Privacy Protection",
+        "highlight": "Privacy"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "snd",
+            "kind": "server",
+            "label": "Sender",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Open status hidden",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "snd",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "show",
+            "node": "lk"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.75,
+            "do": "state",
+            "node": "lk",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask-first",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Ask before loading",
+        "highlight": "Ask"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "laptop",
+            "label": "Your email app",
+            "at": "bottom-left"
+          },
+          {
+            "id": "pic",
+            "kind": "camera",
+            "label": "Picture · not loaded",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "pic",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "me"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.55,
+            "do": "state",
+            "node": "pic",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "One picture, and the sender knows",
+        "highlight": "sender knows"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "A picture loads from the sender",
+            "kind": "camera"
+          },
+          {
+            "text": "That request says you opened it"
+          },
+          {
+            "text": "Mail Privacy Protection hides it",
+            "kind": "lock"
+          },
+          {
+            "text": "Apps can ask before loading"
+          }
+        ]
+      }
+    }
+  ]
+}
