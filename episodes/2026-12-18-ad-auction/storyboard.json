@@ -1,0 +1,360 @@
+{
+  "episodeId": "2026-12-18-ad-auction",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "An ad auction, live",
+        "highlight": "live"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "browser",
+        "label": "One ad slot, many bidders"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p2b"
+      ],
+      "title": {
+        "text": "The site just picks an ad?",
+        "highlight": "just picks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "page",
+            "kind": "browser",
+            "label": "Web page",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ad",
+            "kind": "server",
+            "label": "Ad",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "page",
+            "to": "ad",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "ad"
+          },
+          {
+            "phrase": "p2b",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "offer",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "A tiny auction house",
+        "highlight": "auction house"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "page",
+            "kind": "browser",
+            "label": "Ad slot",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ex",
+            "kind": "server",
+            "label": "Ad exchange",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Advertiser A",
+            "at": "bottom"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Advertiser B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "page",
+            "to": "ex",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ex",
+            "to": "a",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "ex",
+            "to": "b",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.45,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "ex"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bids",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Bid fast or miss out",
+        "highlight": "miss out"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "ex",
+            "kind": "server",
+            "label": "Ad exchange",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Bids high",
+            "at": "bottom"
+          },
+          {
+            "id": "b",
+            "kind": "server",
+            "label": "Too slow",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l2",
+            "from": "ex",
+            "to": "a",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "ex",
+            "to": "b",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "wait",
+            "node": "ex"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "b",
+            "state": "offline"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "a",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Every slot, a tiny market",
+        "highlight": "tiny market"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "page",
+            "kind": "browser",
+            "label": "Ad slot",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ex",
+            "kind": "server",
+            "label": "Ad exchange",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "server",
+            "label": "Winning ad",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "page",
+            "to": "ex",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "ex",
+            "to": "a",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10"
+      ],
+      "title": {
+        "text": "Not just picked",
+        "highlight": "picked"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "The slot is offered to bidders",
+            "kind": "browser"
+          },
+          {
+            "text": "Bids come back as prices",
+            "kind": "server"
+          },
+          {
+            "text": "Strict time limit in milliseconds"
+          }
+        ]
+      }
+    }
+  ]
+}

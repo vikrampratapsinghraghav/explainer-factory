@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-18-updates-fix-holes",
+  "title": "Many updates fix holes attackers already use",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "1 update can close a hole attackers already use.",
+          "tts": "1 update can close a hole attackers already use.",
+          "highlight": "attackers already use"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think updates just add emojis and menus.",
+          "tts": "Most people think updates just add emojis and menus.",
+          "highlight": "emojis"
+        },
+        {
+          "id": "p2b",
+          "caption": "Makes sense, since that is what the notice shows.",
+          "tts": "Makes sense, since that's what the notice usually shows.",
+          "highlight": "the notice"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, some fix flaws that attackers already exploit.",
+          "tts": "Actually, some fix flaws that attackers already exploit.",
+          "highlight": "already exploit"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "It is like changing a lock after thieves copied the key.",
+          "tts": "It's like changing a lock after thieves copied the key.",
+          "highlight": "changing a lock"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "CISA keeps a public list of flaws attackers really exploit.",
+          "tts": "CISA keeps a public list of flaws attackers really exploit.",
+          "highlight": "public list"
+        },
+        {
+          "id": "p6",
+          "caption": "Its entries often point to one fix: apply the update.",
+          "tts": "Its entries often point to one fix: apply the update.",
+          "highlight": "apply the update"
+        },
+        {
+          "id": "p7",
+          "caption": "Skip it, and that hole stays open on your phone.",
+          "tts": "Skip it, and that hole stays open on your phone.",
+          "highlight": "stays open"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That is why CISA says: turn on automatic updates.",
+          "tts": "That's why CISA says: turn on automatic updates.",
+          "highlight": "automatic updates"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Not just new emojis. Closed holes.",
+          "tts": "Not just new emojis. Closed holes.",
+          "highlight": "Closed holes"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who always taps \"Later\".",
+          "tts": "Send this to someone who always taps \"Later\".",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "CISA Known Exploited Vulnerabilities catalog: 1 update can fix a flaw already exploited; lists flaws with evidence of active exploitation; entries commonly say to apply updates per vendor instructions",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "claim": "CISA: turn on automatic updates and install critical updates as soon as possible",
+      "url": "https://www.cisa.gov/secure-our-world/update-software"
+    }
+  ]
+}

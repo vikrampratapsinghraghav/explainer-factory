@@ -1,0 +1,130 @@
+{
+  "episodeId": "2026-12-18-load-balancer",
+  "title": "A big website is many computers behind one name",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "1 name, secretly many computers behind every big website.",
+          "tts": "1 name, secretly many computers behind every big website.",
+          "highlight": "many computers"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a website is one giant computer.",
+          "tts": "Most people think a website is one giant computer.",
+          "highlight": "one giant computer"
+        },
+        {
+          "id": "p2b",
+          "caption": "Makes sense: you only ever type one name.",
+          "tts": "Makes sense: you only ever type one name.",
+          "highlight": "one name"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, a pile of identical server computers stands behind it.",
+          "tts": "Actually, a pile of identical server computers stands behind it.",
+          "highlight": "identical server"
+        },
+        {
+          "id": "p3b",
+          "caption": "Same site, many copies, all ready to answer.",
+          "tts": "Same site, many copies, all ready to answer.",
+          "highlight": "many copies"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "So a load balancer is a traffic cop for visitors.",
+          "tts": "So a load balancer is a traffic cop for visitors.",
+          "highlight": "traffic cop"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Your request reaches the load balancer first.",
+          "tts": "Your request reaches the load balancer first.",
+          "highlight": "first"
+        },
+        {
+          "id": "p6",
+          "caption": "It hands you to whichever server has room.",
+          "tts": "It hands you to whichever server has room.",
+          "highlight": "has room"
+        },
+        {
+          "id": "p7",
+          "caption": "A server breaks? The balancer stops sending visitors there.",
+          "tts": "A server breaks? The balancer stops sending visitors there.",
+          "highlight": "stops sending"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That is why one broken machine usually will not sink the site.",
+          "tts": "That's why one broken machine usually won't sink the whole site.",
+          "highlight": "usually"
+        },
+        {
+          "id": "p8b",
+          "caption": "You never notice the swap. The name stays the same.",
+          "tts": "You never notice the swap. The name stays the same.",
+          "highlight": "never notice"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "One name. Many computers. One traffic cop.",
+          "tts": "One name. Many computers. One traffic cop.",
+          "highlight": "traffic cop"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks a website is one computer.",
+          "tts": "Send this to someone who thinks a website is one computer.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "1 website name can front many servers: load balancing spreads traffic across multiple servers so none is overloaded; the device doing it is a load balancer",
+      "url": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/"
+    },
+    {
+      "claim": "When a server stops working, a load balancer sends its work to other servers (failover)",
+      "url": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/"
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "episodeId": "2026-12-18-load-balancer",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "One name, many computers",
+        "highlight": "many computers"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "load-balancer",
+        "label": "One name, many computers"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p2b"
+      ],
+      "title": {
+        "text": "One giant computer?",
+        "highlight": "One giant"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "big",
+            "kind": "server",
+            "label": "One giant computer?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "big",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "big"
+          },
+          {
+            "phrase": "p2b",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pile",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p3b",
+        "p4"
+      ],
+      "title": {
+        "text": "A traffic cop for visitors",
+        "highlight": "traffic cop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lb",
+            "kind": "load-balancer",
+            "label": "Load balancer",
+            "at": "top"
+          },
+          {
+            "id": "s1",
+            "kind": "server",
+            "label": "Server 1",
+            "at": "bottom"
+          },
+          {
+            "id": "s2",
+            "kind": "server",
+            "label": "Server 2",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "lb",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "lb",
+            "to": "s1",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "lb",
+            "to": "s2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "s2"
+          },
+          {
+            "phrase": "p3b",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "s1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "lb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "route",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "First stop: the balancer",
+        "highlight": "balancer"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lb",
+            "kind": "load-balancer",
+            "label": "Load balancer",
+            "at": "top"
+          },
+          {
+            "id": "s1",
+            "kind": "server",
+            "label": "Busy",
+            "at": "bottom"
+          },
+          {
+            "id": "s2",
+            "kind": "server",
+            "label": "Has room",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "lb",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "lb",
+            "to": "s1",
+            "style": "live"
+          },
+          {
+            "id": "l3",
+            "from": "lb",
+            "to": "s2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "lb"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "s1",
+            "state": "active"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "s2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fail",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8",
+        "p8b"
+      ],
+      "title": {
+        "text": "One breaks, the rest carry on",
+        "highlight": "the rest carry on"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "lb",
+            "kind": "load-balancer",
+            "label": "Load balancer",
+            "at": "top"
+          },
+          {
+            "id": "s1",
+            "kind": "server",
+            "label": "Broken",
+            "at": "bottom"
+          },
+          {
+            "id": "s2",
+            "kind": "server",
+            "label": "Still serving",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "lb",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "lb",
+            "to": "s1",
+            "style": "broken"
+          },
+          {
+            "id": "l3",
+            "from": "lb",
+            "to": "s2",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0,
+            "do": "state",
+            "node": "s1",
+            "state": "error"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "s2",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p8b",
+            "at": 0.3,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "One traffic cop",
+        "highlight": "traffic cop"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Not one giant computer",
+            "kind": "server"
+          },
+          {
+            "text": "Many identical servers"
+          },
+          {
+            "text": "A load balancer routes you",
+            "kind": "load-balancer"
+          },
+          {
+            "text": "A broken server is skipped"
+          }
+        ]
+      }
+    }
+  ]
+}

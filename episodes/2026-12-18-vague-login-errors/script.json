@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-18-vague-login-errors",
+  "title": "Why login errors are vague on purpose",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "2 different mistakes, 1 identical error message.",
+          "tts": "2 different mistakes, 1 identical error message.",
+          "highlight": "1 identical error message"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the site is just being lazy.",
+          "tts": "Most people think the site is just being lazy.",
+          "highlight": "being lazy"
+        },
+        {
+          "id": "p2b",
+          "caption": "\"Wrong username or password\" feels like a shrug.",
+          "tts": "\"Wrong username or password\" feels like a shrug.",
+          "highlight": "a shrug"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, saying which one is wrong would help a stranger, too.",
+          "tts": "Actually, saying which one is wrong would help a stranger, too.",
+          "highlight": "a stranger"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "A clear error turns the login box into a guest list.",
+          "tts": "A clear error turns the login box into a guest list.",
+          "highlight": "guest list"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "A thief types a name. \"Wrong password\" means the account exists.",
+          "tts": "A thief types a name. \"Wrong password\" means the account exists.",
+          "highlight": "the account exists"
+        },
+        {
+          "id": "p6",
+          "caption": "Use the same words for both mistakes, and the thief learns nothing.",
+          "tts": "Use the same words for both mistakes, and the thief learns nothing.",
+          "highlight": "learns nothing"
+        },
+        {
+          "id": "p7",
+          "caption": "Even the reply time should look the same, security guides say.",
+          "tts": "Even the reply time should look the same, security guides say.",
+          "highlight": "reply time"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That is why it feels unhelpful. It protects everyone's accounts.",
+          "tts": "That's why it feels unhelpful. It protects everyone's accounts.",
+          "highlight": "protects"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Vague error. Safer login.",
+          "tts": "Vague error. Safer login.",
+          "highlight": "Safer login"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who hates that error message.",
+          "tts": "Send this to someone who hates that error message.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "OWASP: 1 message for 2 different mistakes: login and recovery responses should be the same whichever input was wrong (\"Invalid username or password.\")",
+      "url": "https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/"
+    },
+    {
+      "claim": "OWASP testing guide: account enumeration test expects the same error message for different incorrect requests; response timing can also reveal the difference",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account.html"
+    }
+  ]
+}

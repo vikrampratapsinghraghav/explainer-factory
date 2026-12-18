@@ -1,0 +1,318 @@
+{
+  "episodeId": "2026-12-18-vague-login-errors",
+  "tag": "HOW LOGINS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Vague on purpose",
+        "highlight": "on purpose"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Wrong username or password"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p2b"
+      ],
+      "title": {
+        "text": "Just a lazy error?",
+        "highlight": "lazy"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.05,
+            "do": "bubble",
+            "node": "you",
+            "text": "login"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p2b",
+            "at": 0.3,
+            "do": "bubble",
+            "node": "srv",
+            "text": "wrong password",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "guest",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "A clear error = a guest list",
+        "highlight": "guest list"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "thief",
+            "kind": "person",
+            "label": "Stranger",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Login box",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "thief",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thief",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Same words, nothing learned",
+        "highlight": "nothing learned"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "thief",
+            "kind": "person",
+            "label": "Thief",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Login box",
+            "at": "top"
+          },
+          {
+            "id": "lock",
+            "kind": "lock",
+            "label": "Same message both times",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "thief",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "lock",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "active"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "lock"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "wait",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Annoying, but protective",
+        "highlight": "protective"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "lock",
+            "kind": "lock",
+            "label": "Accounts stay private",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "lock",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "state",
+            "node": "lock",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Vague = safer",
+        "highlight": "safer"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Same message for every mistake",
+            "kind": "lock"
+          },
+          {
+            "text": "No guest list for strangers"
+          },
+          {
+            "text": "Even reply time should match"
+          }
+        ]
+      }
+    }
+  ]
+}

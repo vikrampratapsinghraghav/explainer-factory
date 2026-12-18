@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-18-cell-tower-location",
+  "title": "A cell tower gives a rough location without GPS",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "GPS off? Your 911 call still tells responders your tower.",
+          "tts": "GPS off? Your 911 call still tells responders your tower.",
+          "highlight": "your tower"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think no GPS means nobody knows where you are.",
+          "tts": "Most people think no GPS means nobody knows where you are.",
+          "highlight": "nobody knows"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, your phone uses a cell tower to make any call.",
+          "tts": "Actually, your phone uses a cell tower to make any call.",
+          "highlight": "cell tower"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Think of a tower as a lighthouse covering its own patch.",
+          "tts": "Think of a tower as a lighthouse covering its own patch.",
+          "highlight": "lighthouse"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "US rules make carriers pass the tower's location on 911 calls.",
+          "tts": "US rules make carriers pass on the tower's location with 911 calls.",
+          "highlight": "tower's location"
+        },
+        {
+          "id": "p6",
+          "caption": "That gives a rough area, not your exact spot.",
+          "tts": "That gives a rough area, not your exact spot.",
+          "highlight": "rough area"
+        },
+        {
+          "id": "p7",
+          "caption": "Other clues then sharpen that guess.",
+          "tts": "Other clues then sharpen that guess.",
+          "highlight": "sharpen"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That is why the tower is the first clue in an emergency.",
+          "tts": "That's why the tower is the first clue in an emergency.",
+          "highlight": "first clue"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "No GPS needed for a rough location: the tower.",
+          "tts": "No GPS needed for a rough location: the tower.",
+          "highlight": "the tower"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks GPS off means no location.",
+          "tts": "Send this to someone who thinks GPS off means no location.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FCC: basic 911 rules require wireless carriers to transmit the caller's number and the location of the cell site or base station handling the call",
+      "url": "https://www.fcc.gov/consumers/guides/911-wireless-services"
+    },
+    {
+      "claim": "FCC: Phase I gives cell site location; Phase II adds the caller's coordinates; carriers may use best available location (device-based or tower-based)",
+      "url": "https://www.fcc.gov/general/wireless-e911-location-accuracy-requirements"
+    }
+  ]
+}
