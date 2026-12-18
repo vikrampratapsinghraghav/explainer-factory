@@ -1,0 +1,10 @@
+{
+  "title": "A website is not one computer",
+  "highlight": "not one computer",
+  "tag": "HOW THE WEB WORKS",
+  "nodes": [
+    "load-balancer",
+    "server",
+    "person"
+  ]
+}
