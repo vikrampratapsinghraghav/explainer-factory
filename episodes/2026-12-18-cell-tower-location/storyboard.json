@@ -1,0 +1,317 @@
+{
+  "episodeId": "2026-12-18-cell-tower-location",
+  "tag": "HOW PHONES WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "GPS off, tower on",
+        "highlight": "tower on"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "cell-tower",
+        "label": "911 call → your tower"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "No GPS, no location?",
+        "highlight": "no location?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "GPS off",
+            "at": "bottom-left"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Where is it?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "pin",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "offline"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "pin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tower",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "A lighthouse for phones",
+        "highlight": "lighthouse"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tower",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "you",
+            "state": "normal"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "tower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rules",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Tower location, passed on",
+        "highlight": "passed on"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "911 call",
+            "at": "bottom-left"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Phone company",
+            "at": "bottom-right"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Rough area",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tower",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tower",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "pin"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "state",
+            "node": "pin",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "The tower is the first clue",
+        "highlight": "first clue"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "tower",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "pin",
+            "kind": "map-pin",
+            "label": "Help sent here",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tower",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tower",
+            "to": "pin",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.85,
+            "do": "state",
+            "node": "pin",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "The tower knows",
+        "highlight": "tower"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Calls go through a cell tower",
+            "kind": "cell-tower"
+          },
+          {
+            "text": "911 rules pass on its location",
+            "kind": "map-pin"
+          },
+          {
+            "text": "Rough area, then sharper clues"
+          }
+        ]
+      }
+    }
+  ]
+}
