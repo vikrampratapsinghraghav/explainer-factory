@@ -78,15 +78,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `wifi-router`, `internet`, `lock`. Sources: [EFF: how HTTPS works](https://www.eff.org/pages/how-https-works) · [Cloudflare: what is SNI](https://www.cloudflare.com/learning/ssl/what-is-sni/). Say "often"; encrypted SNI is not universal.
 - [x] N22 · Email tracking pixel — An email can tell the sender when you opened it. → 2026-12-17-email-open-tracking
   - Kit: `laptop`, `server`, `camera`, `person`. Sources: [Apple: Mail Privacy Protection](https://support.apple.com/en-us/102420) · [EFF: email tracking](https://ssd.eff.org/glossary/tracking-pixel)
-- [ ] N23 · Load balancer — A big site is many computers behind one name.
+- [x] N23 · Load balancer — A big site is many computers behind one name. → 2026-12-18-load-balancer
   - Kit: `load-balancer`, `server`, `person`, `internet`. Sources: [Cloudflare: what is load balancing](https://www.cloudflare.com/learning/performance/what-is-load-balancing/) · [MDN: load balancing](https://developer.mozilla.org/en-US/docs/Glossary/Load_balancing)
-- [ ] N24 · Vague login errors — "Wrong username or password" is vague on purpose.
+- [x] N24 · Vague login errors — "Wrong username or password" is vague on purpose. → 2026-12-18-vague-login-errors
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [OWASP: testing for account enumeration](https://owasp.org/www-project-web-security-testing-guide/)
-- [ ] N25 · Cell tower location — Your phone company knows roughly where you are without GPS.
+- [x] N25 · Cell tower location — Your phone company knows roughly where you are without GPS. → 2026-12-18-cell-tower-location
   - Kit: `phone`, `cell-tower`, `server`, `map-pin`. Sources: [FCC: wireless E911 location accuracy](https://www.fcc.gov/general/wireless-e911-location-accuracy-requirements) · [FCC: 911 wireless services](https://www.fcc.gov/consumers/guides/911-wireless-services)
-- [ ] N26 · Updates fix known holes — Many software updates fix holes attackers already use.
+- [x] N26 · Updates fix known holes — Many software updates fix holes attackers already use. → 2026-12-18-updates-fix-holes
   - Kit: `phone`, `server`, `lock`, `person`. Sources: [CISA: Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [CISA: understanding patches and software updates](https://www.cisa.gov/news-events/news/understanding-patches-and-software-updates)
-- [ ] N27 · Ad auction — An ad is auctioned in milliseconds while the page loads.
+- [x] N27 · Ad auction — An ad is auctioned in milliseconds while the page loads. → 2026-12-18-ad-auction
   - Kit: `browser`, `server` ×2, `person`. Sources: [IAB Tech Lab: OpenRTB](https://iabtechlab.com/standards/openrtb/) · [Google Ad Manager: how auctions work](https://support.google.com/admanager/answer/6321605). Find a sourced time figure or skip the number.
 - [ ] N28 · Adaptive streaming — Your video quality changes because your phone keeps asking for smaller pieces.
   - Kit: `phone`, `server`, `cache`, `internet`. Sources: [MDN: adaptive streaming](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adaptive_streaming) · [Netflix Tech Blog](https://netflixtechblog.com/)
