@@ -1,0 +1,306 @@
+{
+  "episodeId": "2026-12-18-updates-fix-holes",
+  "tag": "STAY SAFE ONLINE",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Updates fix real holes",
+        "highlight": "real holes"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "Update available"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p2b"
+      ],
+      "title": {
+        "text": "Just new emojis?",
+        "highlight": "emojis?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "vendor",
+            "kind": "server",
+            "label": "Update",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "vendor",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "bubble",
+            "node": "you",
+            "text": "new emojis!"
+          },
+          {
+            "phrase": "p2b",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hole",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Change the lock",
+        "highlight": "lock"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "bad",
+            "kind": "person",
+            "label": "Attacker",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lock",
+            "kind": "lock",
+            "label": "Known hole",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "bad",
+            "to": "lock",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "lock",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "state",
+            "node": "lock",
+            "state": "error"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "lock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "A public list of real attacks",
+        "highlight": "real attacks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cisa",
+            "kind": "database",
+            "label": "CISA list",
+            "at": "top"
+          },
+          {
+            "id": "vendor",
+            "kind": "server",
+            "label": "Vendor update",
+            "at": "bottom-right"
+          },
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cisa",
+            "to": "vendor",
+            "style": "reply"
+          },
+          {
+            "id": "l2",
+            "from": "vendor",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "cisa"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.3,
+            "do": "state",
+            "node": "you",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Turn on automatic updates",
+        "highlight": "automatic"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "vendor",
+            "kind": "server",
+            "label": "Vendor update",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "vendor",
+            "to": "you",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "you",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Closed holes",
+        "highlight": "holes"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Updates are not just emojis"
+          },
+          {
+            "text": "Some close holes attackers use",
+            "kind": "lock"
+          },
+          {
+            "text": "Turn on automatic updates",
+            "kind": "phone"
+          }
+        ]
+      }
+    }
+  ]
+}
