@@ -1,0 +1,113 @@
+{
+  "episodeId": "2026-12-18-ad-auction",
+  "title": "Some ads are auctioned in real time",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "1 ad slot, many bidders, and a clock running.",
+          "tts": "1 ad slot, many bidders, and a clock running.",
+          "highlight": "many bidders"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a website just picks an ad.",
+          "tts": "Most people think a website just picks an ad.",
+          "highlight": "just picks"
+        },
+        {
+          "id": "p2b",
+          "caption": "Makes sense: you only ever see the winner.",
+          "tts": "Makes sense: you only ever see the winner.",
+          "highlight": "the winner"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, the ad slot is offered to advertisers' computers to bid on.",
+          "tts": "Actually, the ad slot is offered to advertisers' computers to bid on.",
+          "highlight": "bid on"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Think of a tiny auction house for one ad slot.",
+          "tts": "Think of a tiny auction house for one ad slot.",
+          "highlight": "auction house"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "A bid request describes the slot being auctioned.",
+          "tts": "A bid request describes the slot being auctioned.",
+          "highlight": "bid request"
+        },
+        {
+          "id": "p6",
+          "caption": "Advertisers' computers answer with a price.",
+          "tts": "Advertisers' computers answer with a price.",
+          "highlight": "a price"
+        },
+        {
+          "id": "p7",
+          "caption": "There is a strict time limit, counted in milliseconds.",
+          "tts": "There's a strict time limit, counted in milliseconds.",
+          "highlight": "milliseconds"
+        },
+        {
+          "id": "p8",
+          "caption": "Reply too slowly and your bid misses out.",
+          "tts": "Reply too slowly and your bid misses out.",
+          "highlight": "misses out"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Every ad slot can be its own tiny market.",
+          "tts": "Every ad slot can be its own tiny market.",
+          "highlight": "tiny market"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks ads are just picked.",
+          "tts": "Send this to someone who thinks ads are just picked.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Google Authorized Buyers: bid requests are sent to bidders over HTTP in OpenRTB format; a request carries an auction ID and at least 1 impression (ad slot)",
+      "url": "https://developers.google.com/authorized-buyers/rtb/openrtb-guide"
+    },
+    {
+      "claim": "OpenRTB bid request has a maximum time (tmax, in milliseconds) to submit a bid before timing out",
+      "url": "https://developers.google.com/authorized-buyers/rtb/openrtb-guide"
+    }
+  ]
+}
