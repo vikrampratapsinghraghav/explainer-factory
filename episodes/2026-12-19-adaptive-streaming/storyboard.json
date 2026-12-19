@@ -1,0 +1,324 @@
+{
+  "episodeId": "2026-12-19-adaptive-streaming",
+  "tag": "HOW VIDEO STREAMING WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A choice your phone made",
+        "highlight": "phone made"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "Blurry = your phone choosing"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "One big file?",
+        "highlight": "One big file?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Video app",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "packs",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Small packs, many sizes",
+        "highlight": "Small packs"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Packs · many qualities",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.55,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "The phone picks the next pack",
+        "highlight": "picks"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Packs",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Network",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.0,
+            "do": "state",
+            "node": "net",
+            "state": "error"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "smaller please"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.75,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.0,
+            "do": "state",
+            "node": "net",
+            "state": "done"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Your phone is choosing",
+        "highlight": "choosing"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You · decides",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Packs",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "state",
+            "node": "you",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Blurry is a choice",
+        "highlight": "choice"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Video cut into small packs",
+            "kind": "server"
+          },
+          {
+            "text": "Each saved in several qualities"
+          },
+          {
+            "text": "Phone picks the next pack",
+            "kind": "phone"
+          }
+        ]
+      }
+    }
+  ]
+}

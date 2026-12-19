@@ -1,0 +1,116 @@
+{
+  "episodeId": "2026-12-19-adaptive-streaming",
+  "title": "Why video quality changes on its own",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your video went blurry. Your phone asked for that.",
+          "tts": "Your video went blurry. Your phone asked for that.",
+          "highlight": "Your phone asked for that."
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the app squeezes one big file down.",
+          "tts": "Most people think the app squeezes one big file down.",
+          "highlight": "one big file"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, it is cut into segments. Apple suggests 6 seconds each.",
+          "tts": "Actually, it is cut into segments. Apple suggests six seconds each.",
+          "highlight": "6 seconds"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Each segment is saved in several qualities, like small packs.",
+          "tts": "Each segment is saved in several qualities, like small packs.",
+          "highlight": "small packs"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Your phone watches how fast each pack arrives.",
+          "tts": "Your phone watches how fast each pack arrives.",
+          "highlight": "how fast"
+        },
+        {
+          "id": "p6",
+          "caption": "Network slowing? It asks for a smaller, blurrier pack next.",
+          "tts": "Network slowing? It asks for a smaller, blurrier pack next.",
+          "highlight": "smaller, blurrier"
+        },
+        {
+          "id": "p7",
+          "caption": "Network recovers? It can ask for a sharper one again.",
+          "tts": "Network recovers? It can ask for a sharper one again.",
+          "highlight": "sharper"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That is why quality changes mid-video. Your phone is choosing.",
+          "tts": "That is why quality changes mid-video. Your phone is choosing.",
+          "highlight": "choosing"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Not a glitch. A choice your phone made.",
+          "tts": "Not a glitch. A choice your phone made.",
+          "highlight": "A choice"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who blames the app when video blurs.",
+          "tts": "Send this to someone who blames the app when video blurs.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Apple HLS authoring specification: segment durations should nominally be 6 seconds",
+      "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices"
+    },
+    {
+      "claim": "MDN: streams are broken into small segments offered at different qualities and bit rates; the player drops to a lower-quality stream if the network cannot keep up",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Live_streaming_web_audio_and_video"
+    },
+    {
+      "claim": "Mozilla Hacks: with small files the client can use heuristics to pick the preferred next segment",
+      "url": "https://hacks.mozilla.org/2015/07/streaming-media-on-demand-with-media-source-extensions/"
+    }
+  ]
+}
