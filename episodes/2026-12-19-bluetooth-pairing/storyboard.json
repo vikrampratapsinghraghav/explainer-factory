@@ -1,0 +1,307 @@
+{
+  "episodeId": "2026-12-19-bluetooth-pairing",
+  "tag": "HOW BLUETOOTH WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Same six digits",
+        "highlight": "six digits"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Same number on both screens"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Just tap yes?",
+        "highlight": "tap yes?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "laptop",
+            "label": "Other device",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "b",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.45,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digits",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "Compare the digits",
+        "highlight": "Compare"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Your phone · 482 913",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "laptop",
+            "label": "Other device · 482 913",
+            "at": "bottom-right"
+          },
+          {
+            "id": "k",
+            "kind": "lock",
+            "label": "Match? Yes / No",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "bubble",
+            "node": "a",
+            "text": "482 913"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "b",
+            "text": "482 913",
+            "mine": false
+          },
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "b"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "state",
+            "node": "k",
+            "state": "error"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.3,
+            "do": "state",
+            "node": "b",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "warn",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Never copy the number across",
+        "highlight": "Never copy"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "laptop",
+            "label": "Other device",
+            "at": "bottom-right"
+          },
+          {
+            "id": "k",
+            "kind": "lock",
+            "label": "Number from one screen",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "k",
+            "to": "b",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "state",
+            "node": "b",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "A real check",
+        "highlight": "real check"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "You read it",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "lock",
+            "label": "Match = go",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "a",
+            "to": "k",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "a"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "state",
+            "node": "k",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Same digits, or stop",
+        "highlight": "or stop"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Both screens show 6 digits",
+            "kind": "lock"
+          },
+          {
+            "text": "You confirm they match",
+            "kind": "phone"
+          },
+          {
+            "text": "Mismatch: pairing stops"
+          },
+          {
+            "text": "Never type one into another"
+          }
+        ]
+      }
+    }
+  ]
+}
