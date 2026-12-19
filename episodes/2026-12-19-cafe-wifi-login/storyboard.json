@@ -1,0 +1,267 @@
+{
+  "episodeId": "2026-12-19-cafe-wifi-login",
+  "tag": "HOW WI-FI WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "The network opened it",
+        "highlight": "network opened"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "wifi-router",
+        "label": "Not a site you chose"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Just a website?",
+        "highlight": "Just a website?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Login page?",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "web",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "web"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catch",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "The network redirects you",
+        "highlight": "redirects"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "wifi",
+            "kind": "wifi-router",
+            "label": "Café Wi-Fi",
+            "at": "top"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Internet",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "wifi",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "wifi",
+            "to": "net",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "wifi",
+            "text": "log in first",
+            "mine": false
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "state",
+            "node": "net",
+            "state": "offline"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "wifi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "told",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "The network tells your phone",
+        "highlight": "tells"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "wifi",
+            "kind": "wifi-router",
+            "label": "Café Wi-Fi",
+            "at": "top"
+          },
+          {
+            "id": "web",
+            "kind": "browser",
+            "label": "Login page",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "wifi",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "web",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "wifi"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "you",
+            "text": "log in first"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "web"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "The network tells you",
+        "highlight": "tells"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Network redirects your request",
+            "kind": "wifi-router"
+          },
+          {
+            "text": "Newer ones tell your phone",
+            "kind": "phone"
+          },
+          {
+            "text": "You log in first"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Who opens that Wi-Fi login page",
+  "highlight": "Wi-Fi login",
+  "tag": "HOW WI-FI WORKS",
+  "nodes": [
+    "wifi-router",
+    "phone",
+    "browser"
+  ]
+}

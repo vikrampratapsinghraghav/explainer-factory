@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-19-cafe-wifi-login",
+  "title": "Who really opens the café Wi-Fi login page",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "You never opened that Wi-Fi login page. The network did.",
+          "tts": "You never opened that Wi-Fi login page. The network did.",
+          "highlight": "The network did."
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the café's login page is just a website.",
+          "tts": "Most people think the café's login page is just a website.",
+          "highlight": "just a website"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, the network catches your request and redirects you.",
+          "tts": "Actually, the network catches your request and redirects you.",
+          "highlight": "redirects you"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a doorman sending you to the desk first.",
+          "tts": "Like a doorman sending you to the desk first.",
+          "highlight": "doorman"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Since 2015, networks can tell your phone about the login page.",
+          "tts": "Since twenty fifteen, networks can tell your phone about the login page.",
+          "highlight": "Since 2015"
+        },
+        {
+          "id": "p6",
+          "caption": "They hand over its address as you join.",
+          "tts": "They hand over its address as you join.",
+          "highlight": "as you join"
+        },
+        {
+          "id": "p7",
+          "caption": "So your phone learns it must log in first.",
+          "tts": "So your phone learns it must log in first.",
+          "highlight": "must log in"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That is why it is called a captive portal.",
+          "tts": "That is why it is called a captive portal.",
+          "highlight": "captive portal"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "The network redirects. The phone gets told.",
+          "tts": "The network redirects. The phone gets told.",
+          "highlight": "The phone gets told"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who works from cafés.",
+          "tts": "Send this to someone who works from cafés.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "RFC 7710 (December 2015): captive portals normally intercept connections and redirect the user; a DHCP or router-advertisement option tells clients they are behind a captive portal and need to authenticate",
+      "url": "https://www.rfc-editor.org/rfc/rfc7710"
+    },
+    {
+      "claim": "RFC 8952: the captive portal architecture provisions the portal API address through DHCP or Router Advertisements",
+      "url": "https://www.rfc-editor.org/rfc/rfc8952"
+    }
+  ]
+}
