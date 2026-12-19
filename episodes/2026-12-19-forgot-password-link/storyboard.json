@@ -1,0 +1,283 @@
+{
+  "episodeId": "2026-12-19-forgot-password-link",
+  "tag": "HOW LOGINS WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Can't email your password",
+        "highlight": "email your"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "Forgot password?"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Looked up and sent?",
+        "highlight": "Looked up"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Your password?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "db",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hash",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "title": {
+        "text": "A one-way scramble",
+        "highlight": "one-way"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "db",
+            "kind": "database",
+            "label": "Scrambled only",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "db",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "show",
+            "node": "db"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "db"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "bubble",
+            "node": "srv",
+            "text": "no password"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "wait",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "link",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "A key, not your password",
+        "highlight": "A key"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "One-time link",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "srv",
+            "to": "k",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "state",
+            "node": "k",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "k",
+            "state": "offline"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "A key, not a password",
+        "highlight": "key"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Sites keep a scramble",
+            "kind": "database"
+          },
+          {
+            "text": "Can't read it back"
+          },
+          {
+            "text": "You get a one-time link",
+            "kind": "key"
+          },
+          {
+            "text": "Link works once, then expires"
+          }
+        ]
+      }
+    }
+  ]
+}

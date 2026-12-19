@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-19-bluetooth-pairing",
+  "title": "Why Bluetooth shows the same six digits",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Two Bluetooth screens show the same 6 digits. Why?",
+          "tts": "Two Bluetooth screens show the same six digits. Why?",
+          "highlight": "the same 6 digits"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think pairing just means tapping yes.",
+          "tts": "Most people think pairing just means tapping yes.",
+          "highlight": "tapping yes"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, some pairings make both devices show a 6-digit number.",
+          "tts": "Actually, some pairings make both devices show a six-digit number.",
+          "highlight": "6-digit number"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "It is a handshake you check with your own eyes.",
+          "tts": "It is a handshake you check with your own eyes.",
+          "highlight": "your own eyes"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "You compare the two numbers and confirm they match.",
+          "tts": "You compare the two numbers and confirm they match.",
+          "highlight": "confirm they match"
+        },
+        {
+          "id": "p6",
+          "caption": "If they do not match, pairing stops.",
+          "tts": "If they don't match, pairing stops.",
+          "highlight": "pairing stops"
+        },
+        {
+          "id": "p7",
+          "caption": "Bluetooth's makers warn: never type one screen's number into another device.",
+          "tts": "Bluetooth's makers warn: never type one screen's number into another device.",
+          "highlight": "never type"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So a pairing prompt is a real check. Read it first.",
+          "tts": "So a pairing prompt is a real check. Read it first.",
+          "highlight": "real check"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Same 6 digits, or stop.",
+          "tts": "Same 6 digits, or stop.",
+          "highlight": "Same 6 digits"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who taps Pair without looking.",
+          "tts": "Send this to someone who taps Pair without looking.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Bluetooth SIG: with numeric comparison each device shows a 6-digit (six-digit) value, the user confirms they match, and if they do not match pairing aborts",
+      "url": "https://bluetooth.com/blog/bluetooth-pairing-part-4"
+    },
+    {
+      "claim": "Bluetooth SIG security notice: a man-in-the-middle can exploit a user typing the numeric-comparison value into a passkey prompt; the SIG recommends warning users not to do this",
+      "url": "https://www.bluetooth.com/?p=65558"
+    }
+  ]
+}

@@ -88,15 +88,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `server`, `lock`, `person`. Sources: [CISA: Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [CISA: understanding patches and software updates](https://www.cisa.gov/news-events/news/understanding-patches-and-software-updates)
 - [x] N27 · Ad auction — An ad is auctioned in milliseconds while the page loads. → 2026-12-18-ad-auction
   - Kit: `browser`, `server` ×2, `person`. Sources: [IAB Tech Lab: OpenRTB](https://iabtechlab.com/standards/openrtb/) · [Google Ad Manager: how auctions work](https://support.google.com/admanager/answer/6321605). Find a sourced time figure or skip the number.
-- [ ] N28 · Adaptive streaming — Your video quality changes because your phone keeps asking for smaller pieces.
+- [x] N28 · Adaptive streaming — Your video quality changes because your phone keeps asking for smaller pieces. → 2026-12-19-adaptive-streaming
   - Kit: `phone`, `server`, `cache`, `internet`. Sources: [MDN: adaptive streaming](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adaptive_streaming) · [Netflix Tech Blog](https://netflixtechblog.com/)
-- [ ] N29 · Bluetooth pairing — Your earbuds and phone agree on a secret before the music starts.
+- [x] N29 · Bluetooth pairing — Your earbuds and phone agree on a secret before the music starts. → 2026-12-19-bluetooth-pairing
   - Kit: `phone`, `laptop`, `key`, `lock`. Sources: [Bluetooth SIG: tech overview](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/) · [Bluetooth Core Specification](https://www.bluetooth.com/specifications/specs/core-specification/). Say "designed to"; find a sourced number or skip it.
-- [ ] N30 · Forgot-password link — "Forgot password" sends you a link because the site never kept your password.
+- [x] N30 · Forgot-password link — "Forgot password" sends you a link because the site never kept your password. → 2026-12-19-forgot-password-link
   - Kit: `laptop`, `server`, `key`, `person`. Sources: [OWASP Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html). Say "should not"; sites differ.
-- [ ] N31 · Short links — A short link is a forwarding note, not the page.
+- [x] N31 · Short links — A short link is a forwarding note, not the page. → 2026-12-19-short-links
   - Kit: `browser`, `server` ×2, `person`. Sources: [MDN: HTTP redirections](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections) · [RFC 9110 (HTTP semantics)](https://www.rfc-editor.org/rfc/rfc9110).
-- [ ] N32 · Café Wi-Fi login page — Why a café Wi-Fi shows a login page before it lets you online.
+- [x] N32 · Café Wi-Fi login page — Why a café Wi-Fi shows a login page before it lets you online. → 2026-12-19-cafe-wifi-login
   - Kit: `phone`, `wifi-router`, `browser`, `internet`. Sources: [RFC 8952 (captive portal architecture)](https://www.rfc-editor.org/rfc/rfc8952) · [RFC 7710 (captive portal identification)](https://www.rfc-editor.org/rfc/rfc7710).
 - [ ] N33 · robots.txt — robots.txt is a polite request, not a lock.
   - Kit: `server`, `browser`, `lock`, `person`. Sources: [Google Search Central: robots.txt intro](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [RFC 9309 (robots exclusion protocol)](https://www.rfc-editor.org/rfc/rfc9309).
@@ -108,3 +108,23 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
 - [ ] N37 · Signed updates — Your phone checks an update's signature before it installs.
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [Android: APK signing](https://source.android.com/docs/security/features/apksigning) · [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web).
+- [ ] N38 · 404 is an answer — A "404 not found" page means the site answered, not that it broke.
+  - Kit: `browser`, `server`, `person`. Sources: [MDN: 404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404) · [RFC 9110 (HTTP semantics)](https://www.rfc-editor.org/rfc/rfc9110).
+- [ ] N39 · DNS caching — A new website takes time to show up because everyone keeps an old copy of its address.
+  - Kit: `laptop`, `internet`, `database`, `server`. Sources: [Cloudflare: what is DNS TTL](https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/) · [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035).
+- [ ] N40 · Link text lies — The words of a link and the address behind it can be different.
+  - Kit: `browser`, `person`, `server`, `lock`. Sources: [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks) · [FTC: how to recognize and avoid phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams).
+- [ ] N41 · Speed vs lag — A fast internet plan can still lag, because speed and delay are two different things.
+  - Kit: `laptop`, `wifi-router`, `internet`, `server`. Sources: [Cloudflare: what is latency](https://www.cloudflare.com/learning/performance/glossary/what-is-latency/) · [FCC: broadband speed guide](https://www.fcc.gov/consumers/guides/broadband-speed-guide).
+- [ ] N42 · Caller ID can be faked — The name on an incoming call is a claim, and phone networks now sign calls to check it.
+  - Kit: `phone` ×2, `cell-tower`, `server`, `lock`. Sources: [FCC: call authentication (STIR/SHAKEN)](https://www.fcc.gov/call-authentication) · [FCC: stop unwanted robocalls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts). Say "designed to"; find a sourced number or skip it.
+- [ ] N43 · Charging slows near 100% — Your phone charges slower near full on purpose.
+  - Kit: `phone`, `battery`, `person`. Sources: [Apple: maximizing battery performance](https://www.apple.com/batteries/maximizing-performance/) · [Battery University: charging lithium-ion](https://batteryuniversity.com/article/bu-409-charging-lithium-ion). Say "often"; designs differ.
+- [ ] N44 · Live stream delay — A live stream is always a few seconds behind, because it is cut into pieces first.
+  - Kit: `camera`, `server`, `cache`, `phone`. Sources: [MDN: livestreaming web audio and video](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Live_streaming_web_audio_and_video) · [Apple: HLS authoring specification](https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices).
+- [ ] N45 · Cookie banners — Cookie banners exist because of a law, not because websites want them.
+  - Kit: `browser`, `person`, `server`, `tag`. Sources: [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en) · [MDN: HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies). Say "in the EU"; check the law's year the day you write it.
+- [ ] N46 · DNS is a separate question — HTTPS locks the page, but the address lookup can still be seen unless it is locked too.
+  - Kit: `laptop`, `internet`, `lock`, `server`. Sources: [Cloudflare: DNS over HTTPS](https://www.cloudflare.com/learning/dns/dns-over-https/) · [RFC 8484 (DNS over HTTPS)](https://www.rfc-editor.org/rfc/rfc8484). Say "often".
+- [ ] N47 · Spam text links — A text from a "bank" can fake the sender name, so check the sender, not the name.
+  - Kit: `phone`, `person`, `server`, `lock`. Sources: [FTC: how to recognize and report spam text messages](https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages) · [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks). Check each claim against these pages that day; drop it if not stated.

@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-19-forgot-password-link",
+  "title": "Why Forgot Password sends a link",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A well-built site can't email you your old password.",
+          "tts": "A well-built site can't email you your old password.",
+          "highlight": "can't email you"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the site just looks it up and sends it.",
+          "tts": "Most people think the site just looks it up and sends it.",
+          "highlight": "looks it up"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, sites should store only a scrambled version of it.",
+          "tts": "Actually, sites should store only a scrambled version of it.",
+          "highlight": "scrambled version"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "It is a one-way scramble, like a blender.",
+          "tts": "It is a one-way scramble, like a blender.",
+          "highlight": "one-way scramble"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "So the site can't read your password back to you.",
+          "tts": "So the site can't read your password back to you.",
+          "highlight": "can't read"
+        },
+        {
+          "id": "p6",
+          "caption": "Instead, it emails a 1-time link. A key, not your password.",
+          "tts": "Instead, it emails a one-time link. A key, not your password.",
+          "highlight": "1-time link"
+        },
+        {
+          "id": "p7",
+          "caption": "Security guides say that link should work once, then expire.",
+          "tts": "Security guides say that link should work once, then expire.",
+          "highlight": "work once"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So an old reset email should be a dead key.",
+          "tts": "So an old reset email should be a dead key.",
+          "highlight": "dead key"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "No password sent. Just a short-lived key.",
+          "tts": "No password sent. Just a short-lived key.",
+          "highlight": "short-lived key"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who forgets passwords every week.",
+          "tts": "Send this to someone who forgets passwords every week.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "NIST SP 800-63B: verifiers store memorized secrets salted and hashed with a one-way key derivation function",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+    },
+    {
+      "claim": "OWASP Forgot Password Cheat Sheet: the reset token should be single use (1 time) and expire after an appropriate period",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "episodeId": "2026-12-19-short-links",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A forwarding note",
+        "highlight": "forwarding note"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "browser",
+        "label": "Short link = a note"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Is the page here?",
+        "highlight": "page here"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "short",
+            "kind": "server",
+            "label": "Short link",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "short",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.75,
+            "do": "highlight",
+            "node": "short"
+          }
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "type": "diagram",
+      "phraseIds": [
+        "p3",
+        "p4"
+      ],
+      "title": {
+        "text": "Moved: go here",
+        "highlight": "go here"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "short",
+            "kind": "server",
+            "label": "Short link",
+            "at": "top"
+          },
+          {
+            "id": "real",
+            "kind": "server",
+            "label": "Real page",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "short",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "short",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "bubble",
+            "node": "short",
+            "text": "moved, go here",
+            "mine": false
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "short"
+          }
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Ask, get a note, follow it",
+        "highlight": "get a note"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "short",
+            "kind": "server",
+            "label": "Short link",
+            "at": "top"
+          },
+          {
+            "id": "real",
+            "kind": "server",
+            "label": "Real page",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "short",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "short",
+            "to": "you",
+            "style": "reply"
+          },
+          {
+            "id": "l3",
+            "from": "you",
+            "to": "real",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "you"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "send",
+            "link": "l3",
+            "packet": "data"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.8,
+            "do": "state",
+            "node": "real",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.3,
+            "do": "highlight",
+            "node": "short"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "The address is in the reply",
+        "highlight": "in the reply"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "short",
+            "kind": "server",
+            "label": "Short link · reply",
+            "at": "top"
+          },
+          {
+            "id": "real",
+            "kind": "server",
+            "label": "Real address",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "short",
+            "to": "real",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "short"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Just a note",
+        "highlight": "note"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Short link = a forwarding note",
+            "kind": "server"
+          },
+          {
+            "text": "Server replies: moved, go here"
+          },
+          {
+            "text": "Browser follows it",
+            "kind": "browser"
+          }
+        ]
+      }
+    }
+  ]
+}
