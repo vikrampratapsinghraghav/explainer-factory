@@ -1,0 +1,118 @@
+{
+  "episodeId": "2026-12-19-short-links",
+  "title": "A short link is a forwarding note",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A short link isn't a page. It's a forwarding note.",
+          "tts": "A short link isn't a page. It's a forwarding note.",
+          "highlight": "forwarding note"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the short link is where the page lives.",
+          "tts": "Most people think the short link is where the page lives.",
+          "highlight": "where the page lives"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, its computer only replies: moved, go to this address.",
+          "tts": "Actually, its computer only replies: moved, go to this address.",
+          "highlight": "go to this address"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a sticky note on a door: we are next door.",
+          "tts": "Like a sticky note on a door: we are next door.",
+          "highlight": "sticky note"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Your browser asks the short address first.",
+          "tts": "Your browser asks the short address first.",
+          "highlight": "short address"
+        },
+        {
+          "id": "p6",
+          "caption": "The reply is a redirect, with the real address inside.",
+          "tts": "The reply is a redirect, with the real address inside.",
+          "highlight": "real address inside"
+        },
+        {
+          "id": "p7",
+          "caption": "Your browser can then follow it automatically.",
+          "tts": "Your browser can then follow it automatically.",
+          "highlight": "automatically"
+        },
+        {
+          "id": "p8",
+          "caption": "Code 301 means moved for good. Code 302 means for now.",
+          "tts": "Code three oh one means moved for good. Code three oh two means for now.",
+          "highlight": "Code 301"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "So the destination is in the reply, not in the link itself.",
+          "tts": "So the destination is in the reply, not in the link itself.",
+          "highlight": "in the reply"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Short link: just a note.",
+          "tts": "Short link: just a note.",
+          "highlight": "just a note"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who taps short links without a thought.",
+          "tts": "Send this to someone who taps short links without a thought.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "MDN: a redirect is a 3xx response with a Location header holding the URL to go to",
+      "url": "https://developer.mozilla.org/docs/Web/HTTP/Guides/Redirections"
+    },
+    {
+      "claim": "RFC 9110: 301 (Moved Permanently) is a permanent move, 302 (Found) a temporary one; both carry a Location header, which user agents may follow automatically",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110"
+    }
+  ]
+}
