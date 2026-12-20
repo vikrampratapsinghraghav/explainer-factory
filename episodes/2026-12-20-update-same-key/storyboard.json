@@ -1,0 +1,428 @@
+{
+  "episodeId": "2026-12-20-update-same-key",
+  "tag": "HOW PHONES WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A signature check",
+        "highlight": "signature"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "key",
+        "label": "Signed updates"
+      }
+    },
+    {
+      "id": "file",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Just a new file?",
+        "highlight": "new file?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "server",
+            "label": "App maker",
+            "at": "top"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "ph",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "ph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signed",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Every app is signed",
+        "highlight": "signed"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "server",
+            "label": "App maker",
+            "at": "top"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Maker's certificate",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "dev",
+            "to": "k",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "encrypted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seal",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A wax seal",
+        "highlight": "wax seal"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "server",
+            "label": "App maker",
+            "at": "top"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Seal",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "dev",
+            "to": "k",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "match",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Same seal as the old app",
+        "highlight": "Same seal"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "server",
+            "label": "App maker",
+            "at": "top"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Seal on the update",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Seal on your app",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "dev",
+            "to": "k",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "state",
+            "node": "k",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verdict",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Match, or refused",
+        "highlight": "refused"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "dev",
+            "kind": "server",
+            "label": "App maker",
+            "at": "top"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Seal checked",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "dev",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "dev",
+            "to": "k",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "state",
+            "node": "ph",
+            "state": "done"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.8,
+            "do": "state",
+            "node": "k",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copycat",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "A copycat is refused",
+        "highlight": "refused"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "fake",
+            "kind": "server",
+            "label": "Copycat",
+            "at": "top"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom-left"
+          },
+          {
+            "id": "k",
+            "kind": "key",
+            "label": "Its own key",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "fake",
+            "to": "ph",
+            "style": "broken"
+          },
+          {
+            "id": "l2",
+            "from": "fake",
+            "to": "k",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "k"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "state",
+            "node": "fake",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Same seal, or no update",
+        "highlight": "no update"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Every Android app is signed",
+            "kind": "key"
+          },
+          {
+            "text": "Update needs the same seal",
+            "kind": "lock"
+          },
+          {
+            "text": "No match, no install"
+          }
+        ]
+      }
+    }
+  ]
+}
