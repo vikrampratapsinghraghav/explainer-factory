@@ -1,0 +1,457 @@
+{
+  "episodeId": "2026-12-20-404-answer",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It is working",
+        "highlight": "working"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "404 Not Found"
+      }
+    },
+    {
+      "id": "broke",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "The site broke?",
+        "highlight": "broke?"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reply",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "A reply: not found",
+        "highlight": "not found"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "srv",
+            "state": "normal"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.3,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.7,
+            "do": "bubble",
+            "node": "srv",
+            "text": "404: not found"
+          }
+        ]
+      }
+    },
+    {
+      "id": "librarian",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "We don't have that book",
+        "highlight": "that book"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Librarian",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "answered",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "It answered you",
+        "highlight": "answered"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.85,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "causes",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Mistyped, moved or deleted",
+        "highlight": "Mistyped"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "tg",
+            "kind": "tag",
+            "label": "Link",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tg",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "tg",
+            "to": "srv",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "tg"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "state",
+            "node": "tg",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forever",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Gone for good? Unknown",
+        "highlight": "Unknown"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "browser",
+            "label": "Your browser",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "you",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "srv",
+            "text": "404: not found"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Check the address",
+        "highlight": "address"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "tg",
+            "kind": "tag",
+            "label": "Address",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "tg",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tg",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "tg"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "404: the site answered",
+        "highlight": "answered"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "404 = the server replied",
+            "kind": "server"
+          },
+          {
+            "text": "Page not found, not site broken"
+          },
+          {
+            "text": "Check the address first",
+            "kind": "tag"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-20-404-answer",
+  "title": "A 404 means the site answered",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A 404 page means the website is working.",
+          "tts": "A 404 page means the website is working.",
+          "highlight": "is working"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a 404 means the site broke.",
+          "tts": "Most people think a 404 means the site broke.",
+          "highlight": "broke"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, 404 is the server's reply: I can't find that page.",
+          "tts": "Actually, 404 is the server's reply: I can't find that page.",
+          "highlight": "can't find that page"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a librarian saying: we don't have that book.",
+          "tts": "Like a librarian saying: we don't have that book.",
+          "highlight": "don't have that book"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Your browser asked, and the website answered you.",
+          "tts": "Your browser asked, and the website answered you.",
+          "highlight": "answered"
+        },
+        {
+          "id": "p6",
+          "caption": "Usual causes: a mistyped link, or a page moved or deleted.",
+          "tts": "Usual causes: a mistyped link, or a page moved or deleted.",
+          "highlight": "mistyped"
+        },
+        {
+          "id": "p7",
+          "caption": "A 404 doesn't say whether the page is gone for good.",
+          "tts": "A 404 doesn't say whether the page is gone for good.",
+          "highlight": "for good"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So check the address first. The site is probably fine.",
+          "tts": "So check the address first. The site is probably fine.",
+          "highlight": "check the address"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "404: the site answered.",
+          "tts": "404: the site answered.",
+          "highlight": "answered"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks a 404 means the site's down.",
+          "tts": "Send this to someone who thinks a 404 means the site's down.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "404 Not Found means the server cannot find the requested resource; it does not say if the absence is temporary or permanent",
+      "url": "https://developer.mozilla.org/docs/Web/HTTP/Reference/Status/404"
+    },
+    {
+      "claim": "Common causes of 404 are mistyped URLs or pages moved or deleted without redirection",
+      "url": "https://developer.mozilla.org/docs/Glossary/404"
+    }
+  ]
+}
