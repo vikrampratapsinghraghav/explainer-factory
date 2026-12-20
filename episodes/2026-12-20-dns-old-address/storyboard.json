@@ -1,0 +1,491 @@
+{
+  "episodeId": "2026-12-20-dns-old-address",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "An old copy",
+        "highlight": "old copy"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "database",
+        "label": "Saved address"
+      }
+    },
+    {
+      "id": "instant",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Instant for everyone?",
+        "highlight": "Instant"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "Address book",
+            "at": "top"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "New site",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "dns",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "dns",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.8,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cached",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Answers are remembered",
+        "highlight": "remembered"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "Address book",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "database",
+            "label": "Saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "dns",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "cp",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "cp"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.8,
+            "do": "state",
+            "node": "cp",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A saved contact",
+        "highlight": "saved contact"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "Address book",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "database",
+            "label": "Saved contact",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "cp",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timer",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Every record has a timer",
+        "highlight": "timer"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "Address book",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "database",
+            "label": "Copy + timer",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "dns",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "cp",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "cp"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "wait",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reuse",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Reused until it ends",
+        "highlight": "Reused"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "Address book",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "database",
+            "label": "Saved copy",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "dns",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "cp",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "cp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trade",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Fast lookups, slow updates",
+        "highlight": "slow updates"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "Address book",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "database",
+            "label": "Long timer",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "dns",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "cp",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "state",
+            "node": "cp",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "state",
+            "node": "dns",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oldaddr",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Some still see the old one",
+        "highlight": "old one"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "you",
+            "kind": "laptop",
+            "label": "Slow to update",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "internet",
+            "label": "New address",
+            "at": "top"
+          },
+          {
+            "id": "cp",
+            "kind": "database",
+            "label": "Old address",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "you",
+            "to": "dns",
+            "style": "inactive"
+          },
+          {
+            "id": "l2",
+            "from": "you",
+            "to": "cp",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "cp",
+            "state": "error"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.6,
+            "do": "highlight",
+            "node": "dns"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "A saved copy and a timer",
+        "highlight": "timer"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Address answers are cached",
+            "kind": "database"
+          },
+          {
+            "text": "Each carries a timer (TTL)"
+          },
+          {
+            "text": "Updates wait for the timer",
+            "kind": "internet"
+          }
+        ]
+      }
+    }
+  ]
+}

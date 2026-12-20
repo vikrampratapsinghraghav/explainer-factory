@@ -1,0 +1,112 @@
+{
+  "episodeId": "2026-12-20-dns-old-address",
+  "title": "Your device keeps an old address",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your device keeps an old copy of website addresses.",
+          "tts": "Your device keeps an old copy of website addresses.",
+          "highlight": "old copy"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a website change shows up instantly.",
+          "tts": "Most people think a website change shows up instantly.",
+          "highlight": "instantly"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, answers are remembered, for 300 seconds on Cloudflare.",
+          "tts": "Actually, answers are remembered, for 300 seconds on Cloudflare.",
+          "highlight": "remembered"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a saved phone contact: it stays until updated.",
+          "tts": "Like a saved phone contact: it stays until updated.",
+          "highlight": "saved phone contact"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Each address record carries a timer, called TTL.",
+          "tts": "Each address record carries a timer, called T T L.",
+          "highlight": "timer"
+        },
+        {
+          "id": "p6",
+          "caption": "Until the timer ends, computers reuse their saved copy.",
+          "tts": "Until the timer ends, computers reuse their saved copy.",
+          "highlight": "saved copy"
+        },
+        {
+          "id": "p7",
+          "caption": "A longer timer means faster lookups, but slower updates.",
+          "tts": "A longer timer means faster lookups, but slower updates.",
+          "highlight": "slower updates"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So after a move, some people still reach the old address.",
+          "tts": "So after a move, some people still reach the old address.",
+          "highlight": "old address"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Saved copy, timer, then the update.",
+          "tts": "Saved copy, timer, then the update.",
+          "highlight": "timer"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who says the site is down.",
+          "tts": "Send this to someone who says the site is down.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Cloudflare proxied records have a TTL of Auto, set to 300 seconds, which cannot be edited",
+      "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/"
+    },
+    {
+      "claim": "TTL is a field on DNS records that sets how long each record is cached; longer TTLs speed up lookups but updates take longer to go into effect",
+      "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/"
+    }
+  ]
+}
