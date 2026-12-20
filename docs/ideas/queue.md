@@ -98,19 +98,22 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `browser`, `server` ×2, `person`. Sources: [MDN: HTTP redirections](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections) · [RFC 9110 (HTTP semantics)](https://www.rfc-editor.org/rfc/rfc9110).
 - [x] N32 · Café Wi-Fi login page — Why a café Wi-Fi shows a login page before it lets you online. → 2026-12-19-cafe-wifi-login
   - Kit: `phone`, `wifi-router`, `browser`, `internet`. Sources: [RFC 8952 (captive portal architecture)](https://www.rfc-editor.org/rfc/rfc8952) · [RFC 7710 (captive portal identification)](https://www.rfc-editor.org/rfc/rfc7710).
-- [ ] N33 · robots.txt — robots.txt is a polite request, not a lock.
+- [x] N33 · robots.txt — robots.txt is a polite request, not a lock. → 2026-12-20-robots-txt
   - Kit: `server`, `browser`, `lock`, `person`. Sources: [Google Search Central: robots.txt intro](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [RFC 9309 (robots exclusion protocol)](https://www.rfc-editor.org/rfc/rfc9309).
 - [ ] N34 · Bcc — Bcc hides names from other readers, not from the mail computers.
   - Kit: `laptop`, `server`, `person` ×2. Sources: [RFC 5322 (internet message format)](https://www.rfc-editor.org/rfc/rfc5322) · [RFC 5321 (SMTP)](https://www.rfc-editor.org/rfc/rfc5321).
+  - Dropped 2026-12-20: no official-domain text for Bcc could be read (RFC pages unreachable; only mirrors and blogs)
 - [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
   - Kit: `wifi-router`, `phone`, `laptop`. Sources: [Wi-Fi Alliance: Wi-Fi bands](https://www.wi-fi.org/discover-wi-fi) · [FCC: Wi-Fi bands](https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47). Find a sourced number the day you write it.
+  - Dropped 2026-12-20: no official Wi-Fi Alliance or FCC page found with a sourced range or speed figure
 - [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
-- [ ] N37 · Signed updates — Your phone checks an update's signature before it installs.
+  - Dropped 2026-12-20: no sourced headline number (NIST 100-attempt cap only confirmed by secondary sites)
+- [x] N37 · Signed updates — Your phone checks an update's signature before it installs. → 2026-12-20-update-same-key
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [Android: APK signing](https://source.android.com/docs/security/features/apksigning) · [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web).
-- [ ] N38 · 404 is an answer — A "404 not found" page means the site answered, not that it broke.
+- [x] N38 · 404 is an answer — A "404 not found" page means the site answered, not that it broke. → 2026-12-20-404-answer
   - Kit: `browser`, `server`, `person`. Sources: [MDN: 404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404) · [RFC 9110 (HTTP semantics)](https://www.rfc-editor.org/rfc/rfc9110).
-- [ ] N39 · DNS caching — A new website takes time to show up because everyone keeps an old copy of its address.
+- [x] N39 · DNS caching — A new website takes time to show up because everyone keeps an old copy of its address. → 2026-12-20-dns-old-address
   - Kit: `laptop`, `internet`, `database`, `server`. Sources: [Cloudflare: what is DNS TTL](https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/) · [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035).
 - [ ] N40 · Link text lies — The words of a link and the address behind it can be different.
   - Kit: `browser`, `person`, `server`, `lock`. Sources: [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks) · [FTC: how to recognize and avoid phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams).
