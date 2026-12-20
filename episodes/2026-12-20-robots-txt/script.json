@@ -1,0 +1,122 @@
+{
+  "episodeId": "2026-12-20-robots-txt",
+  "title": "robots.txt is a note, not a lock",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "robots.txt tells robots to keep out. It can't stop one.",
+          "tts": "robots.txt tells robots to keep out. It can't stop one.",
+          "highlight": "can't stop one"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think robots.txt is a lock on a website.",
+          "tts": "Most people think robots.txt is a lock on a website.",
+          "highlight": "a lock"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, its own standard says: not a form of access authorization.",
+          "tts": "Actually, its own standard says: not a form of access authorization.",
+          "highlight": "access authorization"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "It's a \"please keep out\" sign on an open door.",
+          "tts": "It's a \"please keep out\" sign on an open door.",
+          "highlight": "open door"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Well-behaved crawlers read the sign first, then follow it.",
+          "tts": "Well-behaved crawlers read the sign first, then follow it.",
+          "highlight": "read the sign"
+        },
+        {
+          "id": "p5b",
+          "caption": "Google even stops reading it after 500 KiB.",
+          "tts": "Google even stops reading it after five hundred kibibytes.",
+          "highlight": "500 KiB"
+        },
+        {
+          "id": "p6",
+          "caption": "A crawler that ignores it meets no lock at all.",
+          "tts": "A crawler that ignores it meets no lock at all.",
+          "highlight": "no lock"
+        },
+        {
+          "id": "p7",
+          "caption": "Google: it can't keep a page out of Google.",
+          "tts": "Google: it can't keep a page out of Google.",
+          "highlight": "out of Google"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So private pages need a password, not just a note.",
+          "tts": "So private pages need a password, not just a note.",
+          "highlight": "a password"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "A sign on the door. Not a lock.",
+          "tts": "A sign on the door. Not a lock.",
+          "highlight": "Not a lock"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Send this to someone who thinks robots.txt hides pages.",
+          "tts": "Send this to someone who thinks robots.txt hides pages.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "robots.txt rules are not a form of access authorization; crawlers evaluate the rules before access",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309"
+    },
+    {
+      "claim": "Google enforces a robots.txt size limit of 500 KiB; content after it is ignored",
+      "url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec"
+    },
+    {
+      "claim": "robots.txt is not a mechanism for keeping a web page out of Google; password-protect or noindex instead",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+    }
+  ]
+}

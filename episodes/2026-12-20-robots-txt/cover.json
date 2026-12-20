@@ -1,0 +1,10 @@
+{
+  "title": "robots.txt is not a lock",
+  "highlight": "not a lock",
+  "tag": "HOW THE WEB WORKS",
+  "nodes": [
+    "server",
+    "browser",
+    "lock"
+  ]
+}

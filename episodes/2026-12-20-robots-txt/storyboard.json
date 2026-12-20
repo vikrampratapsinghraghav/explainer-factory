@@ -1,0 +1,549 @@
+{
+  "episodeId": "2026-12-20-robots-txt",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "It can't stop one",
+        "highlight": "can't stop one"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "server",
+        "label": "robots.txt"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "A lock on the site?",
+        "highlight": "lock"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Crawler",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "robots.txt = lock?",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "site",
+            "to": "lk",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "lk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Not access authorization",
+        "highlight": "Not"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Crawler",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "robots.txt · only rules",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "site",
+            "to": "lk",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "lk",
+            "state": "offline"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "lk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A sign on an open door",
+        "highlight": "open door"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Crawler",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Open door · sign",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "\"Please keep out\"",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polite",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Polite crawlers obey",
+        "highlight": "obey"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Polite crawler",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "robots.txt",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "site",
+            "to": "crawler",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.45,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.8,
+            "do": "state",
+            "node": "crawler",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "size",
+      "type": "diagram",
+      "phraseIds": [
+        "p5b"
+      ],
+      "title": {
+        "text": "Read only 500 KiB",
+        "highlight": "500 KiB"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Google",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "robots.txt",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5b",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p5b",
+            "at": 0.6,
+            "do": "state",
+            "node": "lk",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ignore",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Ignored, nothing stops it",
+        "highlight": "nothing stops it"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Rude crawler",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "robots.txt",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.5,
+            "do": "state",
+            "node": "site",
+            "state": "active"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.7,
+            "do": "state",
+            "node": "lk",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "google",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Not for hiding pages",
+        "highlight": "hiding"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Google",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "The website",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "robots.txt",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "crawler"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "state",
+            "node": "lk",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "password",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Use a password",
+        "highlight": "password"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "crawler",
+            "kind": "browser",
+            "label": "Crawler",
+            "at": "bottom-left"
+          },
+          {
+            "id": "site",
+            "kind": "server",
+            "label": "Private page",
+            "at": "top"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "Password",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "crawler",
+            "to": "site",
+            "style": "broken"
+          },
+          {
+            "id": "l2",
+            "from": "lk",
+            "to": "site",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "state",
+            "node": "lk",
+            "state": "active"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "highlight",
+            "node": "lk"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "site",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "A note, not a lock",
+        "highlight": "not a lock"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "robots.txt is a request",
+            "kind": "server"
+          },
+          {
+            "text": "Not access authorization",
+            "kind": "lock"
+          },
+          {
+            "text": "Private pages need a password"
+          }
+        ]
+      }
+    }
+  ]
+}
