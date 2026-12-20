@@ -1,0 +1,110 @@
+{
+  "episodeId": "2026-12-20-update-same-key",
+  "title": "An app update needs the same seal",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Android checks a signature before every app update.",
+          "tts": "Android checks a signature before every app update.",
+          "highlight": "a signature"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think an update is just a new file.",
+          "tts": "Most people think an update is just a new file.",
+          "highlight": "just a new file"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, every Android app is signed with its maker's certificate.",
+          "tts": "Actually, every Android app is signed with its maker's certificate.",
+          "highlight": "signed"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Like a wax seal stamped by the maker.",
+          "tts": "Like a wax seal stamped by the maker.",
+          "highlight": "wax seal"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "An update must carry the same seal as your installed app.",
+          "tts": "An update must carry the same seal as your installed app.",
+          "highlight": "same seal"
+        },
+        {
+          "id": "p6",
+          "caption": "Seals match, or a proven key change (Android 9+)? Install. Otherwise: refused.",
+          "tts": "Seals match, or a proven key change, supported since Android nine? Install. Otherwise: refused.",
+          "highlight": "refused"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p7",
+          "caption": "So a copycat with its own key can't update your real app.",
+          "tts": "So a copycat with its own key can't update your real app.",
+          "highlight": "can't update"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Same seal, or no update.",
+          "tts": "Same seal, or no update.",
+          "highlight": "no update"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "Send this to someone who thinks updates are just files.",
+          "tts": "Send this to someone who thinks updates are just files.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Android app updates must be signed with the same certificate as the installed app, or carry a valid proof-of-rotation; application ID must match",
+      "url": "https://developer.android.com/google/play/app-updates"
+    },
+    {
+      "claim": "Android 9 supports APK key rotation: an app can change its signing key as part of an update, if the APK records trust between old and new keys",
+      "url": "https://source.android.com/docs/security/features/apksigning/v3"
+    },
+    {
+      "claim": "The Package Manager verifies an installed APK is properly signed with the certificate included in the APK",
+      "url": "https://source.android.com/docs/security/features/apksigning"
+    }
+  ]
+}
