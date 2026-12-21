@@ -103,12 +103,15 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [ ] N34 · Bcc — Bcc hides names from other readers, not from the mail computers.
   - Kit: `laptop`, `server`, `person` ×2. Sources: [RFC 5322 (internet message format)](https://www.rfc-editor.org/rfc/rfc5322) · [RFC 5321 (SMTP)](https://www.rfc-editor.org/rfc/rfc5321).
   - Dropped 2026-12-20: no official-domain text for Bcc could be read (RFC pages unreachable; only mirrors and blogs)
+  - Dropped 2026-12-21: still no official-domain text for Bcc (search returned only mirrors, vendor docs and Wikipedia)
 - [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
   - Kit: `wifi-router`, `phone`, `laptop`. Sources: [Wi-Fi Alliance: Wi-Fi bands](https://www.wi-fi.org/discover-wi-fi) · [FCC: Wi-Fi bands](https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47). Find a sourced number the day you write it.
   - Dropped 2026-12-20: no official Wi-Fi Alliance or FCC page found with a sourced range or speed figure
+  - Dropped 2026-12-21: search returned no wi-fi.org or fcc.gov page with range or speed figures
 - [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
   - Dropped 2026-12-20: no sourced headline number (NIST 100-attempt cap only confirmed by secondary sites)
+  - Dropped 2026-12-21: NIST snippet gives no lockout number (only "rate limiting"); no sourced headline number
 - [x] N37 · Signed updates — Your phone checks an update's signature before it installs. → 2026-12-20-update-same-key
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [Android: APK signing](https://source.android.com/docs/security/features/apksigning) · [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web).
 - [x] N38 · 404 is an answer — A "404 not found" page means the site answered, not that it broke. → 2026-12-20-404-answer
@@ -117,7 +120,8 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `internet`, `database`, `server`. Sources: [Cloudflare: what is DNS TTL](https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/) · [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035).
 - [ ] N40 · Link text lies — The words of a link and the address behind it can be different.
   - Kit: `browser`, `person`, `server`, `lock`. Sources: [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks) · [FTC: how to recognize and avoid phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams).
-- [ ] N41 · Speed vs lag — A fast internet plan can still lag, because speed and delay are two different things.
+  - Dropped 2026-12-21: CISA hover-over-link tip found, but no sourced headline number
+- [x] N41 · Speed vs lag — A fast internet plan can still lag, because speed and delay are two different things. → 2026-12-21-speed-vs-lag
   - Kit: `laptop`, `wifi-router`, `internet`, `server`. Sources: [Cloudflare: what is latency](https://www.cloudflare.com/learning/performance/glossary/what-is-latency/) · [FCC: broadband speed guide](https://www.fcc.gov/consumers/guides/broadband-speed-guide).
 - [ ] N42 · Caller ID can be faked — The name on an incoming call is a claim, and phone networks now sign calls to check it.
   - Kit: `phone` ×2, `cell-tower`, `server`, `lock`. Sources: [FCC: call authentication (STIR/SHAKEN)](https://www.fcc.gov/call-authentication) · [FCC: stop unwanted robocalls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts). Say "designed to"; find a sourced number or skip it.
@@ -131,3 +135,13 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `internet`, `lock`, `server`. Sources: [Cloudflare: DNS over HTTPS](https://www.cloudflare.com/learning/dns/dns-over-https/) · [RFC 8484 (DNS over HTTPS)](https://www.rfc-editor.org/rfc/rfc8484). Say "often".
 - [ ] N47 · Spam text links — A text from a "bank" can fake the sender name, so check the sender, not the name.
   - Kit: `phone`, `person`, `server`, `lock`. Sources: [FTC: how to recognize and report spam text messages](https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages) · [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks). Check each claim against these pages that day; drop it if not stated.
+- [ ] N48 · Emergency alerts — A phone emergency alert is shouted from a tower to every phone nearby; it never looks up your number.
+  - Kit: `cell-tower`, `phone` ×2, `person`. Sources: [FCC: wireless emergency alerts](https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea) · [FEMA: wireless emergency alerts](https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system/public/wireless-emergency-alerts). Say "designed to"; find a sourced number or skip it.
+- [ ] N49 · Airplane mode — Airplane mode switches off the phone's radios, but you can turn Wi-Fi back on inside it.
+  - Kit: `phone`, `cell-tower`, `wifi-router`, `person`. Sources: [FCC: use of cell phones on aircraft](https://www.fcc.gov/consumers/guides/use-cell-phones-aircraft) · [FAA: portable electronic devices](https://www.faa.gov/newsroom/portable-electronic-devices). Say "usually"; check the wording that day.
+- [ ] N50 · Email attachment limit — A big email attachment becomes a link, because mail servers refuse large messages.
+  - Kit: `laptop`, `server`, `cloud-storage`, `person`. Sources: [Gmail Help: attachment size limit](https://support.google.com/mail/answer/6584) · [Microsoft: message size limits](https://learn.microsoft.com/en-us/exchange/mailbox-servers/recipients/message-size-limits). Number: Gmail's 25 MB; re-read it that day.
+- [ ] N51 · SMS codes aren't private — A text message code travels through the phone network, not an app, and it can be intercepted.
+  - Kit: `phone`, `cell-tower`, `person`, `lock`. Sources: [NIST SP 800-63B: out-of-band authenticators](https://pages.nist.gov/800-63-3/sp800-63b.html) · [CISA: multifactor authentication](https://www.cisa.gov/secure-our-world/turn-on-mfa). Say "can be"; find a sourced number or skip it.
+- [ ] N52 · Do Not Track — The "Do Not Track" setting was only a request, and most sites never had to obey.
+  - Kit: `browser`, `server`, `person`, `tag`. Sources: [MDN: DNT header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/DNT) · [W3C: Tracking Preference Expression (DNT)](https://www.w3.org/TR/tracking-dnt/). Say "deprecated"; check the status that day.
