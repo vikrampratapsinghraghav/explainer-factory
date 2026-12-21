@@ -1,0 +1,589 @@
+{
+  "episodeId": "2026-12-21-speed-vs-lag",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Fast, but it lags",
+        "highlight": "lags"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "wifi-router",
+        "label": "Fast plan"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Faster plan, less lag?",
+        "highlight": "less lag"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "lap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Two different things",
+        "highlight": "different"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.1,
+            "do": "state",
+            "node": "lap",
+            "state": "active"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.5,
+            "do": "state",
+            "node": "srv",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "road",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A wide road, a long trip",
+        "highlight": "long trip"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.85,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "speed",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Speed: how much",
+        "highlight": "how much"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.35,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "latency",
+      "type": "diagram",
+      "phraseIds": [
+        "p6"
+      ],
+      "title": {
+        "text": "Latency: the time lag",
+        "highlight": "time lag"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.75,
+            "do": "state",
+            "node": "srv",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ms",
+      "type": "diagram",
+      "phraseIds": [
+        "p7"
+      ],
+      "title": {
+        "text": "Low latency: 100 ms or less",
+        "highlight": "100 ms"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "net"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wider",
+      "type": "diagram",
+      "phraseIds": [
+        "p8"
+      ],
+      "title": {
+        "text": "Wider road, same trip",
+        "highlight": "same trip"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.8,
+            "do": "state",
+            "node": "srv",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "effect",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "Real-time needs low lag",
+        "highlight": "low lag"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your game",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "The internet",
+            "at": "bottom-right"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Game server",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "srv",
+            "to": "lap",
+            "style": "reply"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.4,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.7,
+            "do": "state",
+            "node": "lap",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Speed is how much",
+        "highlight": "how much"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Speed = how much per second",
+            "kind": "wifi-router"
+          },
+          {
+            "text": "Lag = how long one trip takes",
+            "kind": "internet"
+          },
+          {
+            "text": "A bigger plan doesn't shorten the trip"
+          }
+        ]
+      }
+    }
+  ]
+}
