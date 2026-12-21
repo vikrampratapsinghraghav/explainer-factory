@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-21-speed-vs-lag",
+  "title": "A fast plan can still lag",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Fast internet can still lag. Speed isn't the problem.",
+          "tts": "Fast internet can still lag. Speed isn't the problem.",
+          "highlight": "still lag"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a faster plan means less lag.",
+          "tts": "Most people think a faster plan means less lag.",
+          "highlight": "less lag"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, speed and lag are two different things.",
+          "tts": "Actually, speed and lag are two different things.",
+          "highlight": "two different things"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Speed is road width. Lag is how long the trip takes.",
+          "tts": "Speed is road width. Lag is how long the trip takes.",
+          "highlight": "how long the trip takes"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Speed is how much data arrives each second.",
+          "tts": "Speed is how much data arrives each second.",
+          "highlight": "how much"
+        },
+        {
+          "id": "p6",
+          "caption": "The FCC calls that travel delay latency.",
+          "tts": "The FCC calls that travel delay latency.",
+          "highlight": "latency"
+        },
+        {
+          "id": "p7",
+          "caption": "100 milliseconds or less counts as low latency, says the FCC.",
+          "tts": "100 milliseconds or less counts as low latency, says the FCC.",
+          "highlight": "100 milliseconds"
+        },
+        {
+          "id": "p8",
+          "caption": "A wider road lets more cars through. It doesn't shorten the trip.",
+          "tts": "A wider road lets more cars through. It doesn't shorten the trip.",
+          "highlight": "doesn't shorten the trip"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "So calls, video meetings and games suffer when latency is high.",
+          "tts": "So calls, video meetings and games suffer when latency is high.",
+          "highlight": "latency is high"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Speed is how much. Lag is how long.",
+          "tts": "Speed is how much. Lag is how long.",
+          "highlight": "how long"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who keeps upgrading their internet plan.",
+          "tts": "Send this to someone who keeps upgrading their internet plan.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Delays in how packets travel produce a time lag called latency; high latency can be a problem for real-time back-and-forth applications such as calls, video conferencing and gaming",
+      "url": "https://www.fcc.gov/consumers/guides/broadband-speed-guide"
+    },
+    {
+      "claim": "Latency is typically measured in milliseconds and is often called lag; the FCC treats 100 milliseconds or less round-trip as low latency",
+      "url": "https://www.fcc.gov/broadbandlabels-glossary"
+    },
+    {
+      "claim": "FCC broadband data collection: low latency means round-trip latency of 100 milliseconds or less (95th percentile)",
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400675A1.pdf"
+    },
+    {
+      "claim": "Latency is the time a data packet takes to travel from one point to another in a network",
+      "url": "https://www.cloudflare.com/learning/performance/glossary/what-is-latency/"
+    }
+  ]
+}
