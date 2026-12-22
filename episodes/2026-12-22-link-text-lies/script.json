@@ -1,0 +1,132 @@
+{
+  "episodeId": "2026-12-22-link-text-lies",
+  "title": "Link words can lie",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A link can say one thing. And open another.",
+          "tts": "A link can say one thing. And open another.",
+          "highlight": "open another"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the words of a link show where it goes.",
+          "tts": "Most people think the words of a link show where it goes.",
+          "highlight": "where it goes"
+        },
+        {
+          "id": "p3",
+          "caption": "Makes sense, because most links say what they mean.",
+          "tts": "Makes sense, because most links say what they mean.",
+          "highlight": "most links"
+        },
+        {
+          "id": "p4",
+          "caption": "Actually, a link is 2 things: its words and its address.",
+          "tts": "Actually, a link is 2 things: its words and its address.",
+          "highlight": "2 things"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of the words as a sticker on a door.",
+          "tts": "Think of the words as a sticker on a door.",
+          "highlight": "sticker"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "The page stores the real address behind the words.",
+          "tts": "The page stores the real address behind the words.",
+          "highlight": "real address"
+        },
+        {
+          "id": "p7",
+          "caption": "Your browser follows the address, not the words.",
+          "tts": "Your browser follows the address, not the words.",
+          "highlight": "not the words"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "So a link that says \"your bank\" can open somewhere else.",
+          "tts": "So a link that says \"your bank\" can open somewhere else.",
+          "highlight": "somewhere else"
+        },
+        {
+          "id": "p9",
+          "caption": "CISA: hover over a link without clicking to see where it leads.",
+          "tts": "CISA: hover over a link without clicking to see where it leads.",
+          "highlight": "hover over a link"
+        },
+        {
+          "id": "p10",
+          "caption": "If the address doesn't match the words, it may be spoofed.",
+          "tts": "If the address doesn't match the words, it may be spoofed.",
+          "highlight": "may be spoofed"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "The words are a label. The address is what counts.",
+          "tts": "The words are a label. The address is what counts.",
+          "highlight": "address"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who clicks links fast.",
+          "tts": "Send this to someone who clicks links fast.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "CISA guidance: hover over a link without clicking to see where it leads; links that do not match the text may be spoofed",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/teach-employees-avoid-phishing"
+    },
+    {
+      "claim": "An anchor (link) element has 2 parts: the href attribute is the address the hyperlink leads to, and the link text is separate content inside it",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a"
+    },
+    {
+      "claim": "The href attribute is the address a hyperlink leads to; the link text is separate content inside the anchor element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a"
+    },
+    {
+      "claim": "The href of an a element defines the address that the hyperlink leads to",
+      "url": "https://www.w3.org/TR/2010/WD-html-markup-20101019/a.html"
+    }
+  ]
+}
