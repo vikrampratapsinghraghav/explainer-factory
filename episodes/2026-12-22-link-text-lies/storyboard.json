@@ -1,0 +1,408 @@
+{
+  "episodeId": "2026-12-22-link-text-lies",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Says one thing, opens another",
+        "highlight": "opens another"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "browser",
+        "label": "A link"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "Words show the way?",
+        "highlight": "Words"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Link: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "What the words say",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "br",
+            "to": "bank",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "bank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A link is 2 things",
+        "highlight": "2 things"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Link: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "What the words say",
+            "at": "top"
+          },
+          {
+            "id": "evil",
+            "kind": "server",
+            "label": "Another site",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "br",
+            "to": "bank",
+            "style": "inactive"
+          },
+          {
+            "id": "l3",
+            "from": "br",
+            "to": "evil",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "state",
+            "node": "bank",
+            "state": "offline"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sticker",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A sticker on a door",
+        "highlight": "sticker"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Link: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "What the words say",
+            "at": "top"
+          },
+          {
+            "id": "evil",
+            "kind": "server",
+            "label": "Another site",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "br",
+            "to": "evil",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "br"
+          }
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Browser follows the address",
+        "highlight": "address"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Link: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "What the words say",
+            "at": "top"
+          },
+          {
+            "id": "evil",
+            "kind": "server",
+            "label": "Another site",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "br",
+            "to": "evil",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "evil"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.5,
+            "do": "send",
+            "link": "l3",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "risk",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Hover before you click",
+        "highlight": "Hover"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Link: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "What the words say",
+            "at": "top"
+          },
+          {
+            "id": "evil",
+            "kind": "server",
+            "label": "Another site",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "br",
+            "to": "evil",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "evil",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "br",
+            "text": "Goes to: another site",
+            "mine": false
+          },
+          {
+            "phrase": "p10",
+            "at": 0.3,
+            "do": "state",
+            "node": "br",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "The address is what counts",
+        "highlight": "address"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Link words = a label",
+            "kind": "browser"
+          },
+          {
+            "text": "The browser follows the address",
+            "kind": "server"
+          },
+          {
+            "text": "Hover to see it first",
+            "kind": "person"
+          }
+        ]
+      }
+    }
+  ]
+}

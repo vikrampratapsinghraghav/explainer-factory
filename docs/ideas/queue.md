@@ -104,26 +104,29 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `server`, `person` ×2. Sources: [RFC 5322 (internet message format)](https://www.rfc-editor.org/rfc/rfc5322) · [RFC 5321 (SMTP)](https://www.rfc-editor.org/rfc/rfc5321).
   - Dropped 2026-12-20: no official-domain text for Bcc could be read (RFC pages unreachable; only mirrors and blogs)
   - Dropped 2026-12-21: still no official-domain text for Bcc (search returned only mirrors, vendor docs and Wikipedia)
+  - Dropped 2026-12-22: RFC and other official hosts unreachable; search returned no rfc-editor.org page
 - [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
   - Kit: `wifi-router`, `phone`, `laptop`. Sources: [Wi-Fi Alliance: Wi-Fi bands](https://www.wi-fi.org/discover-wi-fi) · [FCC: Wi-Fi bands](https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47). Find a sourced number the day you write it.
   - Dropped 2026-12-20: no official Wi-Fi Alliance or FCC page found with a sourced range or speed figure
   - Dropped 2026-12-21: search returned no wi-fi.org or fcc.gov page with range or speed figures
+  - Dropped 2026-12-22: still no wi-fi.org or fcc.gov page found with range or speed figures
 - [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
   - Dropped 2026-12-20: no sourced headline number (NIST 100-attempt cap only confirmed by secondary sites)
   - Dropped 2026-12-21: NIST snippet gives no lockout number (only "rate limiting"); no sourced headline number
+  - Dropped 2026-12-22: OWASP lockout figures differ between guide versions and could not be confirmed; no sourced headline number
 - [x] N37 · Signed updates — Your phone checks an update's signature before it installs. → 2026-12-20-update-same-key
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [Android: APK signing](https://source.android.com/docs/security/features/apksigning) · [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web).
 - [x] N38 · 404 is an answer — A "404 not found" page means the site answered, not that it broke. → 2026-12-20-404-answer
   - Kit: `browser`, `server`, `person`. Sources: [MDN: 404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404) · [RFC 9110 (HTTP semantics)](https://www.rfc-editor.org/rfc/rfc9110).
 - [x] N39 · DNS caching — A new website takes time to show up because everyone keeps an old copy of its address. → 2026-12-20-dns-old-address
   - Kit: `laptop`, `internet`, `database`, `server`. Sources: [Cloudflare: what is DNS TTL](https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/) · [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035).
-- [ ] N40 · Link text lies — The words of a link and the address behind it can be different.
+- [x] N40 · Link text lies — The words of a link and the address behind it can be different. → 2026-12-22-link-text-lies
   - Kit: `browser`, `person`, `server`, `lock`. Sources: [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks) · [FTC: how to recognize and avoid phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams).
   - Dropped 2026-12-21: CISA hover-over-link tip found, but no sourced headline number
 - [x] N41 · Speed vs lag — A fast internet plan can still lag, because speed and delay are two different things. → 2026-12-21-speed-vs-lag
   - Kit: `laptop`, `wifi-router`, `internet`, `server`. Sources: [Cloudflare: what is latency](https://www.cloudflare.com/learning/performance/glossary/what-is-latency/) · [FCC: broadband speed guide](https://www.fcc.gov/consumers/guides/broadband-speed-guide).
-- [ ] N42 · Caller ID can be faked — The name on an incoming call is a claim, and phone networks now sign calls to check it.
+- [x] N42 · Caller ID can be faked — The name on an incoming call is a claim, and phone networks now sign calls to check it. → 2026-12-22-caller-id-claim
   - Kit: `phone` ×2, `cell-tower`, `server`, `lock`. Sources: [FCC: call authentication (STIR/SHAKEN)](https://www.fcc.gov/call-authentication) · [FCC: stop unwanted robocalls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts). Say "designed to"; find a sourced number or skip it.
 - [ ] N43 · Charging slows near 100% — Your phone charges slower near full on purpose.
   - Kit: `phone`, `battery`, `person`. Sources: [Apple: maximizing battery performance](https://www.apple.com/batteries/maximizing-performance/) · [Battery University: charging lithium-ion](https://batteryuniversity.com/article/bu-409-charging-lithium-ion). Say "often"; designs differ.

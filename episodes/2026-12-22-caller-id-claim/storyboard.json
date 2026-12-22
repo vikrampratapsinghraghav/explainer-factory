@@ -1,0 +1,416 @@
+{
+  "episodeId": "2026-12-22-caller-id-claim",
+  "tag": "HOW PHONES WORK",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A name that can't prove itself",
+        "highlight": "can't prove"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "Unknown caller"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2"
+      ],
+      "title": {
+        "text": "Caller ID = who calls?",
+        "highlight": "who calls"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "call",
+            "kind": "phone",
+            "label": "Caller",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "Phone network",
+            "at": "top"
+          },
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "call",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "me",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.4,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "claim",
+      "type": "diagram",
+      "phraseIds": [
+        "p3"
+      ],
+      "title": {
+        "text": "Just a claim",
+        "highlight": "claim"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "call",
+            "kind": "phone",
+            "label": "Caller",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "Phone network",
+            "at": "top"
+          },
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "call",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "me",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p3",
+            "at": 0.15,
+            "do": "bubble",
+            "node": "call",
+            "text": "I'm your bank",
+            "mine": false
+          },
+          {
+            "phrase": "p3",
+            "at": 0.6,
+            "do": "state",
+            "node": "call",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "envelope",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "A name on an envelope",
+        "highlight": "envelope"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "call",
+            "kind": "phone",
+            "label": "Caller",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "Phone network",
+            "at": "top"
+          },
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "call",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "me",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "call"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Signed, then checked",
+        "highlight": "checked"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "call",
+            "kind": "phone",
+            "label": "Caller",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "Phone network",
+            "at": "top"
+          },
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          },
+          {
+            "id": "lock",
+            "kind": "lock",
+            "label": "Check",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "call",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "me",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "net",
+            "to": "lock",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "net"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.6,
+            "do": "state",
+            "node": "lock",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.1,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.6,
+            "do": "state",
+            "node": "me",
+            "state": "done"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "call",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaps",
+      "type": "diagram",
+      "phraseIds": [
+        "p9",
+        "p10"
+      ],
+      "title": {
+        "text": "Gaps remain",
+        "highlight": "Gaps"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "call",
+            "kind": "phone",
+            "label": "Caller",
+            "at": "bottom-left"
+          },
+          {
+            "id": "net",
+            "kind": "cell-tower",
+            "label": "Phone network",
+            "at": "top"
+          },
+          {
+            "id": "me",
+            "kind": "phone",
+            "label": "You",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "call",
+            "to": "net",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "net",
+            "to": "me",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p10",
+            "at": 0.2,
+            "do": "state",
+            "node": "me",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p11",
+        "p12"
+      ],
+      "title": {
+        "text": "A name is a claim",
+        "highlight": "claim"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Caller ID = a claim",
+            "kind": "phone"
+          },
+          {
+            "text": "Networks now check it",
+            "kind": "lock"
+          },
+          {
+            "text": "Gaps remain, so stay careful"
+          }
+        ]
+      }
+    }
+  ]
+}

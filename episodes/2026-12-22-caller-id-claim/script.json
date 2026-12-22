@@ -1,0 +1,136 @@
+{
+  "episodeId": "2026-12-22-caller-id-claim",
+  "title": "Caller ID is only a claim",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "Your phone shows the caller's name. It can't prove it.",
+          "tts": "Your phone shows the caller's name. It can't prove it.",
+          "highlight": "can't prove it"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think caller ID tells you who is really calling.",
+          "tts": "Most people think caller ID tells you who is really calling.",
+          "highlight": "who is really calling"
+        },
+        {
+          "id": "p3",
+          "caption": "Actually, a call's name and number are just a claim.",
+          "tts": "Actually, a call's name and number are just a claim.",
+          "highlight": "just a claim"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p4",
+          "caption": "Think of a name written on an envelope. Anyone can write it.",
+          "tts": "Think of a name written on an envelope. Anyone can write it.",
+          "highlight": "Anyone can write it"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Since 2020, FCC rules require phone companies to check that claim.",
+          "tts": "Since 2020, FCC rules require phone companies to check that claim.",
+          "highlight": "2020"
+        },
+        {
+          "id": "p6",
+          "caption": "The caller's network vouches for the number it sends.",
+          "tts": "The caller's network vouches for the number it sends.",
+          "highlight": "vouches"
+        },
+        {
+          "id": "p7",
+          "caption": "Your network verifies it matches the real caller.",
+          "tts": "Your network verifies it matches the real caller.",
+          "highlight": "verifies"
+        },
+        {
+          "id": "p8",
+          "caption": "The FCC says this makes faked calls work less well.",
+          "tts": "The FCC says this makes faked calls work less well.",
+          "highlight": "work less well"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p9",
+          "caption": "But it only works on internet-based phone networks, so gaps remain.",
+          "tts": "But it only works on internet-based phone networks, so gaps remain.",
+          "highlight": "gaps remain"
+        },
+        {
+          "id": "p10",
+          "caption": "So treat the name on a call as a claim, not proof.",
+          "tts": "So treat the name on a call as a claim, not proof.",
+          "highlight": "not proof"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "A name on a call is a claim.",
+          "tts": "A name on a call is a claim.",
+          "highlight": "claim"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p12",
+          "caption": "Send this to someone who trusts caller ID.",
+          "tts": "Send this to someone who trusts caller ID.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Caller ID authentication allows voice service providers to verify that the caller ID information transmitted with a call matches the caller's real number",
+      "url": "https://www.fcc.gov/call-authentication"
+    },
+    {
+      "claim": "Caller ID authentication technology enables subscribers to trust that callers are who they say they are, reducing the effectiveness of fraudulently spoofed calls",
+      "url": "https://www.fcc.gov/call-authentication"
+    },
+    {
+      "claim": "In the 2020 order, the FCC mandated that all originating and terminating voice service providers implement the STIR/SHAKEN caller ID authentication framework in the IP portions of their networks",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2020-04-21/html/2020-07585.htm"
+    },
+    {
+      "claim": "STIR/SHAKEN consists of the technical process of authenticating and verifying caller ID information, plus a certificate governance process",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2020-04-21/html/2020-07585.htm"
+    },
+    {
+      "claim": "The STIR/SHAKEN framework only works on IP networks, which leaves non-IP networks as a gap",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-26-32A1.pdf"
+    }
+  ]
+}
