@@ -1,0 +1,128 @@
+{
+  "episodeId": "2026-12-23-emergency-alert-broadcast",
+  "title": "Emergency alerts are shouted, not sent",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "An emergency alert is shouted at every phone nearby.",
+          "tts": "An emergency alert is shouted at every phone nearby.",
+          "highlight": "shouted"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think alerts are texts sent to your number.",
+          "tts": "Most people think alerts are texts sent to your number.",
+          "highlight": "texts"
+        },
+        {
+          "id": "p3",
+          "caption": "Makes sense, because they pop up like messages.",
+          "tts": "Makes sense, because they pop up like messages.",
+          "highlight": "like messages"
+        },
+        {
+          "id": "p4",
+          "caption": "Actually, FEMA says towers broadcast them to phones in an area.",
+          "tts": "Actually, FEMA says towers broadcast them to phones in an area.",
+          "highlight": "broadcast"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of a town crier, not a postman.",
+          "tts": "Think of a town crier, not a postman.",
+          "highlight": "town crier"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "The FCC calls it cell broadcast, not ordinary texting.",
+          "tts": "The FCC calls it cell broadcast, not ordinary texting.",
+          "highlight": "cell broadcast"
+        },
+        {
+          "id": "p6b",
+          "caption": "A tower shouts to an area, not to a name.",
+          "tts": "A tower shouts to an area, not to a name.",
+          "highlight": "an area"
+        },
+        {
+          "id": "p7",
+          "caption": "Capable phones in the zone hear it together.",
+          "tts": "Capable phones in the zone hear it together.",
+          "highlight": "in the zone"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "On newer networks, an alert can run 360 characters.",
+          "tts": "On newer networks, an alert can run 360 characters.",
+          "highlight": "360 characters"
+        },
+        {
+          "id": "p9",
+          "caption": "Older networks get a shorter 90-character version.",
+          "tts": "Older networks get a shorter 90-character version.",
+          "highlight": "90-character"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "One shout, many phones. No phone book needed.",
+          "tts": "One shout, many phones. No phone book needed.",
+          "highlight": "One shout"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who thinks alerts are texts.",
+          "tts": "Send this to someone who thinks alerts are texts.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FEMA: Wireless Emergency Alerts are broadcast from area cell towers to mobile phones within a defined geographic location",
+      "url": "https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system/public/wireless-emergency-alerts"
+    },
+    {
+      "claim": "FCC order: WEA messages are transmitted to mobile devices generally using cell broadcast technology; the limit was raised from 90 to 360 characters for 4G LTE and future networks",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-16-127A1.pdf"
+    },
+    {
+      "claim": "FCC FAQ: alert originators still send a 90-character version for older networks and a 360-character version for newer networks",
+      "url": "https://www.fcc.gov/wireless-emergency-alert-enhancements-faqs-authorized-alert-originators"
+    }
+  ]
+}

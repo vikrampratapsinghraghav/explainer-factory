@@ -128,17 +128,17 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `laptop`, `wifi-router`, `internet`, `server`. Sources: [Cloudflare: what is latency](https://www.cloudflare.com/learning/performance/glossary/what-is-latency/) · [FCC: broadband speed guide](https://www.fcc.gov/consumers/guides/broadband-speed-guide).
 - [x] N42 · Caller ID can be faked — The name on an incoming call is a claim, and phone networks now sign calls to check it. → 2026-12-22-caller-id-claim
   - Kit: `phone` ×2, `cell-tower`, `server`, `lock`. Sources: [FCC: call authentication (STIR/SHAKEN)](https://www.fcc.gov/call-authentication) · [FCC: stop unwanted robocalls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts). Say "designed to"; find a sourced number or skip it.
-- [ ] N43 · Charging slows near 100% — Your phone charges slower near full on purpose.
+- [x] N43 · Charging slows near 100% — Your phone charges slower near full on purpose. → 2026-12-09-optimized-charging
   - Kit: `phone`, `battery`, `person`. Sources: [Apple: maximizing battery performance](https://www.apple.com/batteries/maximizing-performance/) · [Battery University: charging lithium-ion](https://batteryuniversity.com/article/bu-409-charging-lithium-ion). Say "often"; designs differ.
-- [ ] N44 · Live stream delay — A live stream is always a few seconds behind, because it is cut into pieces first.
+- [x] N44 · Live stream delay — A live stream is always a few seconds behind, because it is cut into pieces first. → 2026-12-23-live-stream-delay
   - Kit: `camera`, `server`, `cache`, `phone`. Sources: [MDN: livestreaming web audio and video](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Live_streaming_web_audio_and_video) · [Apple: HLS authoring specification](https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices).
-- [ ] N45 · Cookie banners — Cookie banners exist because of a law, not because websites want them.
+- [x] N45 · Cookie banners — Cookie banners exist because of a law, not because websites want them. → 2026-12-23-cookie-banner-law
   - Kit: `browser`, `person`, `server`, `tag`. Sources: [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en) · [MDN: HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies). Say "in the EU"; check the law's year the day you write it.
-- [ ] N46 · DNS is a separate question — HTTPS locks the page, but the address lookup can still be seen unless it is locked too.
+- [x] N46 · DNS is a separate question — HTTPS locks the page, but the address lookup can still be seen unless it is locked too. → 2026-12-23-dns-lookup-open
   - Kit: `laptop`, `internet`, `lock`, `server`. Sources: [Cloudflare: DNS over HTTPS](https://www.cloudflare.com/learning/dns/dns-over-https/) · [RFC 8484 (DNS over HTTPS)](https://www.rfc-editor.org/rfc/rfc8484). Say "often".
-- [ ] N47 · Spam text links — A text from a "bank" can fake the sender name, so check the sender, not the name.
+- [x] N47 · Spam text links — A text from a "bank" can fake the sender name, so check the sender, not the name. → 2026-12-23-text-from-bank
   - Kit: `phone`, `person`, `server`, `lock`. Sources: [FTC: how to recognize and report spam text messages](https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages) · [CISA: avoiding social engineering and phishing](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks). Check each claim against these pages that day; drop it if not stated.
-- [ ] N48 · Emergency alerts — A phone emergency alert is shouted from a tower to every phone nearby; it never looks up your number.
+- [x] N48 · Emergency alerts — A phone emergency alert is shouted from a tower to every phone nearby; it never looks up your number. → 2026-12-23-emergency-alert-broadcast
   - Kit: `cell-tower`, `phone` ×2, `person`. Sources: [FCC: wireless emergency alerts](https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea) · [FEMA: wireless emergency alerts](https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system/public/wireless-emergency-alerts). Say "designed to"; find a sourced number or skip it.
 - [ ] N49 · Airplane mode — Airplane mode switches off the phone's radios, but you can turn Wi-Fi back on inside it.
   - Kit: `phone`, `cell-tower`, `wifi-router`, `person`. Sources: [FCC: use of cell phones on aircraft](https://www.fcc.gov/consumers/guides/use-cell-phones-aircraft) · [FAA: portable electronic devices](https://www.faa.gov/newsroom/portable-electronic-devices). Say "usually"; check the wording that day.
@@ -148,3 +148,20 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `cell-tower`, `person`, `lock`. Sources: [NIST SP 800-63B: out-of-band authenticators](https://pages.nist.gov/800-63-3/sp800-63b.html) · [CISA: multifactor authentication](https://www.cisa.gov/secure-our-world/turn-on-mfa). Say "can be"; find a sourced number or skip it.
 - [ ] N52 · Do Not Track — The "Do Not Track" setting was only a request, and most sites never had to obey.
   - Kit: `browser`, `server`, `person`, `tag`. Sources: [MDN: DNT header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/DNT) · [W3C: Tracking Preference Expression (DNT)](https://www.w3.org/TR/tracking-dnt/). Say "deprecated"; check the status that day.
+
+- [ ] N53 · Emoji look different — An emoji is a code number; each phone company draws its own picture for it.
+  - Kit: `phone` ×2, `tag`, `person`. Sources: [Unicode: emoji](https://unicode.org/emoji/) · [Unicode FAQ: emoji and dingbats](https://www.unicode.org/faq/emoji_dingbats.html). Find a sourced number (emoji count) the day you write it.
+- [ ] N54 · Public USB ports — A free USB charging port can carry data as well as power.
+  - Kit: `phone`, `laptop`, `battery`, `person`. Sources: [FCC consumer guides](https://www.fcc.gov/consumers/guides) · [CISA: safe travel tips](https://www.cisa.gov/). Find the exact official page that day; say "can"; drop it if no official page states it.
+- [ ] N55 · Cold drains batteries — A phone dies fast in the cold, and recovers when it warms up.
+  - Kit: `phone`, `battery`, `person`. Sources: [Apple: maximizing battery performance](https://www.apple.com/batteries/maximizing-performance/) · [Battery University](https://batteryuniversity.com/). Find a sourced temperature that day.
+- [ ] N56 · Video buffer — A video downloads ahead of what you watch; the grey bar is the video already stored.
+  - Kit: `phone`, `cache`, `server`, `internet`. Sources: [MDN: media buffering and time ranges](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/buffering_seeking_time_ranges) · [web.dev: media](https://web.dev/).
+- [ ] N57 · Spam filter — Your inbox's spam folder is a guess made by a program, so real mail can land in it.
+  - Kit: `laptop`, `server`, `ai-chip`, `person`. Sources: [Gmail Help: spam](https://support.google.com/mail/answer/1366858) · [Google: Gmail spam blocking](https://blog.google/). Find a sourced number that day.
+- [ ] N58 · Wi-Fi calling — With Wi-Fi calling your phone call travels over the internet, not the cell tower.
+  - Kit: `phone`, `wifi-router`, `internet`, `cell-tower`. Sources: [Apple: Wi-Fi calling](https://support.apple.com/en-us/102659) · [FCC: Wi-Fi calling](https://www.fcc.gov/). Find the exact official pages that day.
+- [ ] N59 · Hotspot — Your phone's hotspot turns the phone into a router and uses your data plan.
+  - Kit: `phone`, `laptop`, `cell-tower`, `wifi-router`. Sources: [Apple: personal hotspot](https://support.apple.com/en-us/111785) · [Android: hotspot](https://support.google.com/android/). Find the exact official pages that day.
+- [ ] N60 · Dark mode and battery — Dark mode saves battery only on some screens.
+  - Kit: `phone`, `battery`, `person`. Sources: [Android developers: dark theme](https://developer.android.com/develop/ui/views/theming/darktheme) · [Apple: display settings](https://support.apple.com/). Say "on OLED screens"; find a sourced number or skip it.

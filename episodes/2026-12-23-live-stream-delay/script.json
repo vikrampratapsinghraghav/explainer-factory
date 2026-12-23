@@ -1,0 +1,128 @@
+{
+  "episodeId": "2026-12-23-live-stream-delay",
+  "title": "Live streams are never live",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A live stream is never really live.",
+          "tts": "A live stream is never really live.",
+          "highlight": "never really live"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think live video goes straight from camera to phone.",
+          "tts": "Most people think live video goes straight from camera to phone.",
+          "highlight": "straight"
+        },
+        {
+          "id": "p3",
+          "caption": "Makes sense, because the picture moves as it happens.",
+          "tts": "Makes sense, because the picture moves as it happens.",
+          "highlight": "as it happens"
+        },
+        {
+          "id": "p4",
+          "caption": "Actually, the video is cut into small pieces first.",
+          "tts": "Actually, the video is cut into small pieces first.",
+          "highlight": "small pieces"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think boxes on a belt, not water in a pipe.",
+          "tts": "Think boxes on a belt, not water in a pipe.",
+          "highlight": "boxes"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Apple's streaming rules suggest pieces of about 6 seconds.",
+          "tts": "Apple's streaming rules suggest pieces of about 6 seconds.",
+          "highlight": "6 seconds"
+        },
+        {
+          "id": "p7",
+          "caption": "Each piece waits to be finished before anyone can watch it.",
+          "tts": "Each piece waits to be finished before anyone can watch it.",
+          "highlight": "waits to be finished"
+        },
+        {
+          "id": "p7b",
+          "caption": "Only a finished piece is sent on to your phone.",
+          "tts": "Only a finished piece is sent on to your phone.",
+          "highlight": "finished piece"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why a live stream runs behind the real moment.",
+          "tts": "That's why a live stream runs behind the real moment.",
+          "highlight": "behind"
+        },
+        {
+          "id": "p9",
+          "caption": "Low-delay modes use tiny pieces, even 200 milliseconds.",
+          "tts": "Low-delay modes use tiny pieces, even 200 milliseconds.",
+          "highlight": "tiny pieces"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "Live means as soon as the next piece is ready.",
+          "tts": "Live means as soon as the next piece is ready.",
+          "highlight": "next piece"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who spoils the score.",
+          "tts": "Send this to someone who spoils the score.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Apple HLS authoring specification: target durations should be 6 seconds",
+      "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices"
+    },
+    {
+      "claim": "Apple WWDC20 session: with 6-second segments, each segment carries a six-second publishing delay",
+      "url": "https://developer.apple.com/videos/play/wwdc2020/10231/"
+    },
+    {
+      "claim": "Apple: regular media segments might be 6 seconds each; an example partial segment might be only 200 milliseconds",
+      "url": "https://developer.apple.com/documentation/http-live-streaming/enabling-low-latency-http-live-streaming-hls"
+    }
+  ]
+}

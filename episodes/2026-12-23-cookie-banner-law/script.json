@@ -1,0 +1,138 @@
+{
+  "episodeId": "2026-12-23-cookie-banner-law",
+  "title": "Cookie banners come from a law",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "That cookie banner is there because of a law.",
+          "tts": "That cookie banner is there because of a law.",
+          "highlight": "a law"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think websites add banners just to annoy you.",
+          "tts": "Most people think websites add banners just to annoy you.",
+          "highlight": "annoy you"
+        },
+        {
+          "id": "p3",
+          "caption": "Makes sense, because they pop up everywhere.",
+          "tts": "Makes sense, because they pop up everywhere.",
+          "highlight": "everywhere"
+        },
+        {
+          "id": "p4",
+          "caption": "Actually, EU rules say sites must get your consent first.",
+          "tts": "Actually, EU rules say sites must get your consent first.",
+          "highlight": "consent first"
+        },
+        {
+          "id": "p4b",
+          "caption": "Doing nothing doesn't count as consent.",
+          "tts": "Doing nothing doesn't count as consent.",
+          "highlight": "doesn't count"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "A cookie is a note a site tucks into your browser.",
+          "tts": "A cookie is a note a site tucks into your browser.",
+          "highlight": "note"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Ask first before storing or reading notes on your device.",
+          "tts": "Ask first before storing or reading notes on your device.",
+          "highlight": "Ask first"
+        },
+        {
+          "id": "p7",
+          "caption": "Notes strictly needed for a requested service can skip the ask.",
+          "tts": "Notes strictly needed for a requested service can skip the ask.",
+          "highlight": "strictly needed"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "That's why banners ask about ads and tracking notes.",
+          "tts": "That's why banners ask about ads and tracking notes.",
+          "highlight": "ads and tracking"
+        },
+        {
+          "id": "p9",
+          "caption": "The banner is how a site collects your yes or no.",
+          "tts": "The banner is how a site collects your yes or no.",
+          "highlight": "yes or no"
+        },
+        {
+          "id": "p9b",
+          "caption": "The core rule dates from 2009.",
+          "tts": "The core rule dates from 2009.",
+          "highlight": "2009"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "The banner is the law asking, not the site.",
+          "tts": "The banner is the law asking, not the site.",
+          "highlight": "law asking"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who hates cookie banners.",
+          "tts": "Send this to someone who hates cookie banners.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "ePrivacy Directive (2002/58/EC, Article 5(3)): storing or accessing information on a user's device requires consent, except when strictly necessary for a service explicitly requested by the user",
+      "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj/eng"
+    },
+    {
+      "claim": "European Commission guidance: third-party advertising cookies, social plug-in tracking and analytics cookies generally need consent",
+      "url": "https://wikis.ec.europa.eu/exportword?pageId=6824916"
+    },
+    {
+      "claim": "Article 29 Working Party (European Commission): absence of any behaviour cannot be regarded as valid consent",
+      "url": "https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2013/wp208_en.pdf"
+    },
+    {
+      "claim": "European Commission: the current rules on storing of and access to information on a device date from 2009 and remain in place",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837"
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "episodeId": "2026-12-23-live-stream-delay",
+  "tag": "HOW STREAMING WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Live is never really live",
+        "highlight": "never really live"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "camera",
+        "label": "Live camera"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "Straight to your phone?",
+        "highlight": "Straight"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Camera",
+            "at": "top-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "ph",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pieces",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Cut into pieces first",
+        "highlight": "pieces"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Camera",
+            "at": "top-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Server",
+            "at": "top-right"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "ph",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "belt",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "Boxes on a belt",
+        "highlight": "Boxes"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Camera",
+            "at": "top-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Server",
+            "at": "top-right"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "ph",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "send",
+            "link": "l1",
+            "packet": "data"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.6,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "six",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7",
+        "p7b"
+      ],
+      "title": {
+        "text": "About 6 seconds a piece",
+        "highlight": "6 seconds"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Camera",
+            "at": "top-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Server",
+            "at": "top-right"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "ph",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "srv"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "wait",
+            "node": "srv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "behind",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Always a little behind",
+        "highlight": "behind"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "cam",
+            "kind": "camera",
+            "label": "Camera",
+            "at": "top-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Server",
+            "at": "top-right"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Your phone",
+            "at": "bottom"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "cam",
+            "to": "srv",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "srv",
+            "to": "ph",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "data"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "ph",
+            "state": "active"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "srv",
+            "text": "200 ms pieces",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "Live = next piece ready",
+        "highlight": "next piece"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Video is cut into pieces",
+            "kind": "server"
+          },
+          {
+            "text": "Each piece waits to be finished",
+            "kind": "camera"
+          },
+          {
+            "text": "So live runs a bit behind",
+            "kind": "phone"
+          }
+        ]
+      }
+    }
+  ]
+}

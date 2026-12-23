@@ -1,0 +1,335 @@
+{
+  "episodeId": "2026-12-23-text-from-bank",
+  "tag": "STAY SAFE ONLINE",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Anyone can type a bank's name",
+        "highlight": "Anyone can type"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "phone",
+        "label": "Text: \"Your bank\""
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "The name proves it?",
+        "highlight": "proves"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Text: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Real bank",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "bank",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p2",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "ph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scam",
+      "type": "diagram",
+      "phraseIds": [
+        "p4",
+        "p5"
+      ],
+      "title": {
+        "text": "A name tag anyone can print",
+        "highlight": "name tag"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Text: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Real bank",
+            "at": "top"
+          },
+          {
+            "id": "scam",
+            "kind": "server",
+            "label": "Scammer",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "bank",
+            "style": "inactive"
+          },
+          {
+            "id": "l3",
+            "from": "scam",
+            "to": "ph",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l3"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.6,
+            "do": "state",
+            "node": "scam",
+            "state": "error"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "ph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Don't click. Stop and check",
+        "highlight": "Stop"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Text: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "scam",
+            "kind": "server",
+            "label": "Scammer",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "ph",
+            "style": "request"
+          },
+          {
+            "id": "l3",
+            "from": "scam",
+            "to": "ph",
+            "style": "broken"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "ph",
+            "text": "Unexpected link",
+            "mine": false
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "wait",
+            "node": "ph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Use a number you know",
+        "highlight": "know"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "ph",
+            "kind": "phone",
+            "label": "Text: \"Your bank\"",
+            "at": "bottom-right"
+          },
+          {
+            "id": "bank",
+            "kind": "server",
+            "label": "Real bank",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "bank",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "ph",
+            "to": "bank",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.7,
+            "do": "state",
+            "node": "bank",
+            "state": "done"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "ph",
+            "text": "Forward to 7726",
+            "mine": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "A name is a claim",
+        "highlight": "claim"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "A text's name is just a claim",
+            "kind": "phone"
+          },
+          {
+            "text": "Never click unexpected links",
+            "kind": "person"
+          },
+          {
+            "text": "Check with a number you know",
+            "kind": "server"
+          }
+        ]
+      }
+    }
+  ]
+}

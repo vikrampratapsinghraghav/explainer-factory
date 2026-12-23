@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-23-text-from-bank",
+  "title": "A text can claim to be your bank",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "A text can say it's your bank. Anyone can type that.",
+          "tts": "A text can say it's your bank. Anyone can type that.",
+          "highlight": "Anyone can type that"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think a text with your bank's name is real.",
+          "tts": "Most people think a text with your bank's name is real.",
+          "highlight": "bank's name"
+        },
+        {
+          "id": "p3",
+          "caption": "Makes sense, because the message looks official.",
+          "tts": "Makes sense, because the message looks official.",
+          "highlight": "looks official"
+        },
+        {
+          "id": "p4",
+          "caption": "Actually, scammers send texts pretending to be your bank.",
+          "tts": "Actually, scammers send texts pretending to be your bank.",
+          "highlight": "pretending"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "A name in a text is a name tag anyone can print.",
+          "tts": "A name in a text is a name tag anyone can print.",
+          "highlight": "name tag"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "The FTC says never click links in unexpected texts.",
+          "tts": "The FTC says never click links in unexpected texts.",
+          "highlight": "never click links"
+        },
+        {
+          "id": "p7",
+          "caption": "Scammers want you to react fast, so stop and check.",
+          "tts": "Scammers want you to react fast, so stop and check.",
+          "highlight": "react fast"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Call the bank on a number or site you know is real.",
+          "tts": "Call the bank on a number or site you know is real.",
+          "highlight": "know is real"
+        },
+        {
+          "id": "p9",
+          "caption": "In the US, forward it to 7726 so carriers can block it.",
+          "tts": "In the US, forward it to 7726 so carriers can block it.",
+          "highlight": "7726"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A name in a text is a claim. Check it.",
+          "tts": "A name in a text is a claim. Check it.",
+          "highlight": "claim"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who replies to every text.",
+          "tts": "Send this to someone who replies to every text.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FTC: scammers send messages claiming to be from the fraud department with Amazon or your bank",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam"
+    },
+    {
+      "claim": "FTC: never click on links or respond to unexpected texts; scammers want you to react quickly, but it is best to stop and check",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam"
+    },
+    {
+      "claim": "FTC: reach out to the company or bank using a phone number or website you know is real",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam"
+    },
+    {
+      "claim": "FTC: forward messages to 7726 (SPAM); this helps your wireless provider spot and block similar messages",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/06/have-you-been-getting-scammy-text-messages"
+    }
+  ]
+}

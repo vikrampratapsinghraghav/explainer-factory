@@ -1,0 +1,386 @@
+{
+  "episodeId": "2026-12-23-cookie-banner-law",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "A law put it there",
+        "highlight": "law"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "browser",
+        "label": "Cookie banner"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "Just to annoy you?",
+        "highlight": "annoy you"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Website",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "br"
+          }
+        ]
+      }
+    },
+    {
+      "id": "law",
+      "type": "diagram",
+      "phraseIds": [
+        "p4",
+        "p4b"
+      ],
+      "title": {
+        "text": "EU rules: consent first",
+        "highlight": "consent first"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "law",
+            "kind": "lock",
+            "label": "EU rule",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "law",
+            "to": "br",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "law"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4b",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "br",
+            "text": "Silence is not a yes",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A note in your browser",
+        "highlight": "note"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "law",
+            "kind": "lock",
+            "label": "EU rule",
+            "at": "top"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Cookie note",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "law",
+            "to": "br",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "show",
+            "node": "note"
+          },
+          {
+            "phrase": "p5",
+            "at": 0.5,
+            "do": "highlight",
+            "node": "note"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p7"
+      ],
+      "title": {
+        "text": "Ask first",
+        "highlight": "Ask first"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "law",
+            "kind": "lock",
+            "label": "EU rule",
+            "at": "top"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Cookie note",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "law",
+            "to": "br",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "br",
+            "text": "May we store this?",
+            "mine": false
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "state",
+            "node": "note",
+            "state": "done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9",
+        "p9b"
+      ],
+      "title": {
+        "text": "Ads and tracking",
+        "highlight": "tracking"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "me",
+            "kind": "person",
+            "label": "You",
+            "at": "bottom-left"
+          },
+          {
+            "id": "br",
+            "kind": "browser",
+            "label": "Website",
+            "at": "bottom-right"
+          },
+          {
+            "id": "law",
+            "kind": "lock",
+            "label": "EU rule",
+            "at": "top"
+          },
+          {
+            "id": "note",
+            "kind": "tag",
+            "label": "Tracking note",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "me",
+            "to": "br",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "law",
+            "to": "br",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "note",
+            "state": "error"
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "law"
+          },
+          {
+            "phrase": "p9b",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "law",
+            "text": "Rule from 2009",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "The law is asking",
+        "highlight": "law"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Banners come from EU rules",
+            "kind": "lock"
+          },
+          {
+            "text": "Ask before storing notes",
+            "kind": "tag"
+          },
+          {
+            "text": "Needed notes skip the ask",
+            "kind": "browser"
+          }
+        ]
+      }
+    }
+  ]
+}
