@@ -1,0 +1,344 @@
+{
+  "episodeId": "2026-12-23-dns-lookup-open",
+  "tag": "HOW THE WEB WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "The lookup is often open",
+        "highlight": "often open"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "lock",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "Padlock hides it all?",
+        "highlight": "hides"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top-right"
+          },
+          {
+            "id": "lk",
+            "kind": "lock",
+            "label": "HTTPS lock",
+            "at": "top"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "srv",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "lk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookup",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "First, a lookup",
+        "highlight": "lookup"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "database",
+            "label": "DNS phone book",
+            "at": "top-left"
+          },
+          {
+            "id": "srv",
+            "kind": "server",
+            "label": "Website",
+            "at": "top-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "dns",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "dns",
+            "to": "srv",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.5,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card",
+      "type": "diagram",
+      "phraseIds": [
+        "p5",
+        "p6"
+      ],
+      "title": {
+        "text": "A postcard, not a letter",
+        "highlight": "postcard"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "database",
+            "label": "DNS phone book",
+            "at": "top-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Anyone on the way",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "dns",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "lap",
+            "to": "net",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "lap"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "state",
+            "node": "net",
+            "state": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "doh",
+      "type": "diagram",
+      "phraseIds": [
+        "p7",
+        "p8"
+      ],
+      "title": {
+        "text": "Lock the lookup too",
+        "highlight": "lookup"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "database",
+            "label": "DNS phone book",
+            "at": "top-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Anyone on the way",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "dns",
+            "style": "request"
+          },
+          {
+            "id": "l2",
+            "from": "lap",
+            "to": "net",
+            "style": "inactive"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "encrypted"
+          },
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "state",
+            "node": "net",
+            "state": "offline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "still",
+      "type": "diagram",
+      "phraseIds": [
+        "p9"
+      ],
+      "title": {
+        "text": "The DNS company still sees",
+        "highlight": "still sees"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "lap",
+            "kind": "laptop",
+            "label": "Your laptop",
+            "at": "bottom-left"
+          },
+          {
+            "id": "dns",
+            "kind": "database",
+            "label": "DNS company",
+            "at": "top-left"
+          },
+          {
+            "id": "net",
+            "kind": "internet",
+            "label": "Anyone on the way",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "lap",
+            "to": "dns",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "dns"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "2 separate locks",
+        "highlight": "2 separate locks"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "HTTPS locks the page",
+            "kind": "lock"
+          },
+          {
+            "text": "The lookup can be open",
+            "kind": "database"
+          },
+          {
+            "text": "DNS over HTTPS locks it",
+            "kind": "laptop"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "episodeId": "2026-12-23-dns-lookup-open",
+  "title": "HTTPS doesn't lock the lookup",
+  "language": "en",
+  "sections": [
+    {
+      "kind": "hook",
+      "phrases": [
+        {
+          "id": "p1",
+          "caption": "HTTPS locks the page. The address lookup is often open.",
+          "tts": "HTTPS locks the page. The address lookup is often open.",
+          "highlight": "often open"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p2",
+          "caption": "Most people think the padlock hides everything you open.",
+          "tts": "Most people think the padlock hides everything you open.",
+          "highlight": "everything"
+        },
+        {
+          "id": "p3",
+          "caption": "Makes sense, because the page itself is locked.",
+          "tts": "Makes sense, because the page itself is locked.",
+          "highlight": "locked"
+        },
+        {
+          "id": "p4",
+          "caption": "Actually, your device first checks a phone book for the site's address.",
+          "tts": "Actually, your device first checks a phone book for the site's address.",
+          "highlight": "phone book"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "phrases": [
+        {
+          "id": "p5",
+          "caption": "Think of that lookup as a postcard, not a sealed letter.",
+          "tts": "Think of that lookup as a postcard, not a sealed letter.",
+          "highlight": "postcard"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "phrases": [
+        {
+          "id": "p6",
+          "caption": "Cloudflare says even on an HTTPS site, that lookup can be exposed.",
+          "tts": "Cloudflare says even on an HTTPS site, that lookup can be exposed.",
+          "highlight": "exposed"
+        },
+        {
+          "id": "p7",
+          "caption": "DNS over HTTPS puts the phone book lookup in a locked box.",
+          "tts": "DNS over HTTPS puts the phone book lookup in a locked box.",
+          "highlight": "locked box"
+        }
+      ]
+    },
+    {
+      "kind": "effect",
+      "phrases": [
+        {
+          "id": "p8",
+          "caption": "Then people on the network can't read your lookups.",
+          "tts": "Then people on the network can't read your lookups.",
+          "highlight": "can't read"
+        },
+        {
+          "id": "p9",
+          "caption": "But the phone book company you ask still sees them.",
+          "tts": "But the phone book company you ask still sees them.",
+          "highlight": "still sees"
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "phrases": [
+        {
+          "id": "p10",
+          "caption": "A locked page and a locked lookup are 2 separate locks.",
+          "tts": "A locked page and a locked lookup are 2 separate locks.",
+          "highlight": "2 separate locks"
+        }
+      ]
+    },
+    {
+      "kind": "teaser",
+      "phrases": [
+        {
+          "id": "p11",
+          "caption": "Send this to someone who trusts the padlock.",
+          "tts": "Send this to someone who trusts the padlock.",
+          "highlight": "Send this"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Cloudflare: even if a website uses HTTPS, the DNS query required to navigate to that website is exposed",
+      "url": "https://www.cloudflare.com/learning/dns/dns-over-tls/"
+    },
+    {
+      "claim": "Cloudflare: DNS over HTTPS encrypts DNS queries by wrapping them inside regular HTTPS requests, hiding them within the flow of HTTPS traffic",
+      "url": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/"
+    },
+    {
+      "claim": "Cloudflare: with plain DoH the resolver still sees your IP address and the domain you look up",
+      "url": "https://developers.cloudflare.com/1.1.1.1/encryption/oblivious-dns-over-https/"
+    },
+    {
+      "claim": "RFC 8484: protocol for sending DNS queries and getting DNS responses over HTTP using https URIs",
+      "url": "https://www.rfc-editor.org/info/rfc8484/"
+    }
+  ]
+}
