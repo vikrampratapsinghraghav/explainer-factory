@@ -1,0 +1,381 @@
+{
+  "episodeId": "2026-12-23-emergency-alert-broadcast",
+  "tag": "HOW YOUR PHONE WORKS",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "phraseIds": [
+        "p1"
+      ],
+      "title": {
+        "text": "Shouted, not sent",
+        "highlight": "Shouted"
+      },
+      "props": {
+        "visual": "node",
+        "kind": "cell-tower",
+        "label": "Cell tower"
+      }
+    },
+    {
+      "id": "myth",
+      "type": "diagram",
+      "phraseIds": [
+        "p2",
+        "p3"
+      ],
+      "title": {
+        "text": "A text to your number?",
+        "highlight": "text"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tw",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "tw",
+            "to": "a",
+            "style": "request"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p2",
+            "at": 0.2,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p3",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "a",
+            "text": "ALERT",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "broadcast",
+      "type": "diagram",
+      "phraseIds": [
+        "p4"
+      ],
+      "title": {
+        "text": "Towers broadcast it",
+        "highlight": "broadcast"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tw",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "tw",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tw",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p4",
+            "at": 0.1,
+            "do": "draw",
+            "link": "l1"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.3,
+            "do": "draw",
+            "link": "l2"
+          },
+          {
+            "phrase": "p4",
+            "at": 0.7,
+            "do": "highlight",
+            "node": "tw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crier",
+      "type": "diagram",
+      "phraseIds": [
+        "p5"
+      ],
+      "title": {
+        "text": "A town crier, not a postman",
+        "highlight": "town crier"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tw",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "tw",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tw",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p5",
+            "at": 0.1,
+            "do": "highlight",
+            "node": "tw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "area",
+      "type": "diagram",
+      "phraseIds": [
+        "p6",
+        "p6b",
+        "p7"
+      ],
+      "title": {
+        "text": "One shout to an area",
+        "highlight": "area"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tw",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "tw",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tw",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l1",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6",
+            "at": 0.2,
+            "do": "send",
+            "link": "l2",
+            "packet": "message"
+          },
+          {
+            "phrase": "p6b",
+            "at": 0.2,
+            "do": "highlight",
+            "node": "tw"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.2,
+            "do": "state",
+            "node": "a",
+            "state": "active"
+          },
+          {
+            "phrase": "p7",
+            "at": 0.4,
+            "do": "state",
+            "node": "b",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "size",
+      "type": "diagram",
+      "phraseIds": [
+        "p8",
+        "p9"
+      ],
+      "title": {
+        "text": "Up to 360 characters",
+        "highlight": "360"
+      },
+      "props": {
+        "nodes": [
+          {
+            "id": "tw",
+            "kind": "cell-tower",
+            "label": "Cell tower",
+            "at": "top"
+          },
+          {
+            "id": "a",
+            "kind": "phone",
+            "label": "Phone A",
+            "at": "bottom-left"
+          },
+          {
+            "id": "b",
+            "kind": "phone",
+            "label": "Phone B",
+            "at": "bottom-right"
+          }
+        ],
+        "links": [
+          {
+            "id": "l1",
+            "from": "tw",
+            "to": "a",
+            "style": "live"
+          },
+          {
+            "id": "l2",
+            "from": "tw",
+            "to": "b",
+            "style": "live"
+          }
+        ],
+        "beats": [
+          {
+            "phrase": "p8",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "a",
+            "text": "Up to 360 characters",
+            "mine": false
+          },
+          {
+            "phrase": "p9",
+            "at": 0.2,
+            "do": "bubble",
+            "node": "b",
+            "text": "Older: 90",
+            "mine": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "phraseIds": [
+        "p10",
+        "p11"
+      ],
+      "title": {
+        "text": "One shout, many phones",
+        "highlight": "One shout"
+      },
+      "props": {
+        "items": [
+          {
+            "text": "Alerts are broadcast, not texted",
+            "kind": "cell-tower"
+          },
+          {
+            "text": "A tower shouts to an area",
+            "kind": "phone"
+          },
+          {
+            "text": "No phone number needed",
+            "kind": "person"
+          }
+        ]
+      }
+    }
+  ]
+}
