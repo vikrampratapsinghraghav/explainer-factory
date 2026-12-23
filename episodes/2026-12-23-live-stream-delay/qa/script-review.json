@@ -1,0 +1,111 @@
+{
+  "episodeId": "2026-12-23-live-stream-delay",
+  "pass": true,
+  "counts": {
+    "pass": 15,
+    "warn": 1,
+    "fail": 0,
+    "skip": 0
+  },
+  "checks": [
+    {
+      "id": "hook-length",
+      "status": "pass",
+      "message": "hook is 7 words (max 12)",
+      "details": []
+    },
+    {
+      "id": "total-words",
+      "status": "pass",
+      "message": "112 spoken words (target 110–170)",
+      "details": []
+    },
+    {
+      "id": "caption-length",
+      "status": "pass",
+      "message": "captions ≤ 12 words",
+      "details": []
+    },
+    {
+      "id": "phrase-length",
+      "status": "pass",
+      "message": "spoken phrases ≤ 15 words",
+      "details": []
+    },
+    {
+      "id": "section-order",
+      "status": "pass",
+      "message": "hook → rule → analogy → rule → effect → recap → teaser",
+      "details": []
+    },
+    {
+      "id": "headline-number",
+      "status": "warn",
+      "message": "the number is not in the hook or the fact (B1/B3)",
+      "details": [
+        "6",
+        "200"
+      ]
+    },
+    {
+      "id": "unsourced-numbers",
+      "status": "pass",
+      "message": "every number appears in a source claim",
+      "details": []
+    },
+    {
+      "id": "highlights",
+      "status": "pass",
+      "message": "every phrase has a highlight",
+      "details": []
+    },
+    {
+      "id": "sources",
+      "status": "pass",
+      "message": "3 sources",
+      "details": []
+    },
+    {
+      "id": "banned-phrases",
+      "status": "pass",
+      "message": "no greetings or channel filler",
+      "details": []
+    },
+    {
+      "id": "weak-opener",
+      "status": "pass",
+      "message": "hook starts on the subject",
+      "details": []
+    },
+    {
+      "id": "ai-tells",
+      "status": "pass",
+      "message": "no machine-sounding phrases",
+      "details": []
+    },
+    {
+      "id": "jargon",
+      "status": "pass",
+      "message": "every tech word comes with its everyday picture",
+      "details": []
+    },
+    {
+      "id": "myth-stated",
+      "status": "pass",
+      "message": "wrong guess said out loud in p2",
+      "details": []
+    },
+    {
+      "id": "and-then",
+      "status": "pass",
+      "message": "beats link by cause, not \"and then\"",
+      "details": []
+    },
+    {
+      "id": "storyboard",
+      "status": "pass",
+      "message": "7 scenes, ≤ 4 nodes and ≤ 3 links each",
+      "details": []
+    }
+  ]
+}
