@@ -105,16 +105,19 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Dropped 2026-12-20: no official-domain text for Bcc could be read (RFC pages unreachable; only mirrors and blogs)
   - Dropped 2026-12-21: still no official-domain text for Bcc (search returned only mirrors, vendor docs and Wikipedia)
   - Dropped 2026-12-22: RFC and other official hosts unreachable; search returned no rfc-editor.org page
+  - Dropped 2026-12-25: no official-domain text for Bcc readable (rfc-editor.org blocked; search gave only mirrors/blogs)
 - [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
   - Kit: `wifi-router`, `phone`, `laptop`. Sources: [Wi-Fi Alliance: Wi-Fi bands](https://www.wi-fi.org/discover-wi-fi) · [FCC: Wi-Fi bands](https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47). Find a sourced number the day you write it.
   - Dropped 2026-12-20: no official Wi-Fi Alliance or FCC page found with a sourced range or speed figure
   - Dropped 2026-12-21: search returned no wi-fi.org or fcc.gov page with range or speed figures
   - Dropped 2026-12-22: still no wi-fi.org or fcc.gov page found with range or speed figures
+  - Dropped 2026-12-25: wi-fi.org/fcc.gov blocked; no official snippet with range or speed figure
 - [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
   - Dropped 2026-12-20: no sourced headline number (NIST 100-attempt cap only confirmed by secondary sites)
   - Dropped 2026-12-21: NIST snippet gives no lockout number (only "rate limiting"); no sourced headline number
   - Dropped 2026-12-22: OWASP lockout figures differ between guide versions and could not be confirmed; no sourced headline number
+  - Dropped 2026-12-25: owasp.org/nist.gov blocked; no official snippet with a lockout number
 - [x] N37 · Signed updates — Your phone checks an update's signature before it installs. → 2026-12-20-update-same-key
   - Kit: `phone`, `server`, `key`, `lock`. Sources: [Android: APK signing](https://source.android.com/docs/security/features/apksigning) · [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web).
 - [x] N38 · 404 is an answer — A "404 not found" page means the site answered, not that it broke. → 2026-12-20-404-answer
@@ -142,8 +145,10 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `cell-tower`, `phone` ×2, `person`. Sources: [FCC: wireless emergency alerts](https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea) · [FEMA: wireless emergency alerts](https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system/public/wireless-emergency-alerts). Say "designed to"; find a sourced number or skip it.
 - [ ] N49 · Airplane mode — Airplane mode switches off the phone's radios, but you can turn Wi-Fi back on inside it.
   - Kit: `phone`, `cell-tower`, `wifi-router`, `person`. Sources: [FCC: use of cell phones on aircraft](https://www.fcc.gov/consumers/guides/use-cell-phones-aircraft) · [FAA: portable electronic devices](https://www.faa.gov/newsroom/portable-electronic-devices). Say "usually"; check the wording that day.
+  - Dropped 2026-12-25: fcc.gov/faa.gov blocked; search returned no official FCC/FAA snippet on airplane mode and Wi-Fi
 - [ ] N50 · Email attachment limit — A big email attachment becomes a link, because mail servers refuse large messages.
   - Kit: `laptop`, `server`, `cloud-storage`, `person`. Sources: [Gmail Help: attachment size limit](https://support.google.com/mail/answer/6584) · [Microsoft: message size limits](https://learn.microsoft.com/en-us/exchange/mailbox-servers/recipients/message-size-limits). Number: Gmail's 25 MB; re-read it that day.
+  - Dropped 2026-12-25: support.google.com blocked; search returned only paraphrased summaries of the 25 MB limit, no word-for-word official snippet
 - [ ] N51 · SMS codes aren't private — A text message code travels through the phone network, not an app, and it can be intercepted.
   - Kit: `phone`, `cell-tower`, `person`, `lock`. Sources: [NIST SP 800-63B: out-of-band authenticators](https://pages.nist.gov/800-63-3/sp800-63b.html) · [CISA: multifactor authentication](https://www.cisa.gov/secure-our-world/turn-on-mfa). Say "can be"; find a sourced number or skip it.
 - [ ] N52 · Do Not Track — The "Do Not Track" setting was only a request, and most sites never had to obey.
