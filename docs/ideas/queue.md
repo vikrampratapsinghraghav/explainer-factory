@@ -101,18 +101,21 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [x] N33 · robots.txt — robots.txt is a polite request, not a lock. → 2026-12-20-robots-txt
   - Kit: `server`, `browser`, `lock`, `person`. Sources: [Google Search Central: robots.txt intro](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [RFC 9309 (robots exclusion protocol)](https://www.rfc-editor.org/rfc/rfc9309).
 - [ ] N34 · Bcc — Bcc hides names from other readers, not from the mail computers.
+  - Dropped 2026-12-26: search returned no RFC 5321/5322 text on Bcc, only mailing-list and third-party notes
   - Kit: `laptop`, `server`, `person` ×2. Sources: [RFC 5322 (internet message format)](https://www.rfc-editor.org/rfc/rfc5322) · [RFC 5321 (SMTP)](https://www.rfc-editor.org/rfc/rfc5321).
   - Dropped 2026-12-20: no official-domain text for Bcc could be read (RFC pages unreachable; only mirrors and blogs)
   - Dropped 2026-12-21: still no official-domain text for Bcc (search returned only mirrors, vendor docs and Wikipedia)
   - Dropped 2026-12-22: RFC and other official hosts unreachable; search returned no rfc-editor.org page
   - Dropped 2026-12-25: no official-domain text for Bcc readable (rfc-editor.org blocked; search gave only mirrors/blogs)
 - [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
+  - Dropped 2026-12-26: site:wi-fi.org search returned no wi-fi.org page; only ISP/vendor pages
   - Kit: `wifi-router`, `phone`, `laptop`. Sources: [Wi-Fi Alliance: Wi-Fi bands](https://www.wi-fi.org/discover-wi-fi) · [FCC: Wi-Fi bands](https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47). Find a sourced number the day you write it.
   - Dropped 2026-12-20: no official Wi-Fi Alliance or FCC page found with a sourced range or speed figure
   - Dropped 2026-12-21: search returned no wi-fi.org or fcc.gov page with range or speed figures
   - Dropped 2026-12-22: still no wi-fi.org or fcc.gov page found with range or speed figures
   - Dropped 2026-12-25: wi-fi.org/fcc.gov blocked; no official snippet with range or speed figure
 - [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
+  - Dropped 2026-12-26: no official-domain snippet with a lockout number; not retried with new sources
   - Kit: `laptop`, `server`, `lock`, `person`. Sources: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html).
   - Dropped 2026-12-20: no sourced headline number (NIST 100-attempt cap only confirmed by secondary sites)
   - Dropped 2026-12-21: NIST snippet gives no lockout number (only "rate limiting"); no sourced headline number
@@ -144,9 +147,11 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [x] N48 · Emergency alerts — A phone emergency alert is shouted from a tower to every phone nearby; it never looks up your number. → 2026-12-23-emergency-alert-broadcast
   - Kit: `cell-tower`, `phone` ×2, `person`. Sources: [FCC: wireless emergency alerts](https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea) · [FEMA: wireless emergency alerts](https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system/public/wireless-emergency-alerts). Say "designed to"; find a sourced number or skip it.
 - [ ] N49 · Airplane mode — Airplane mode switches off the phone's radios, but you can turn Wi-Fi back on inside it.
+  - Dropped 2026-12-26: only a 2013 faa.gov presser snippet on airline Wi-Fi; nothing current on airplane mode itself
   - Kit: `phone`, `cell-tower`, `wifi-router`, `person`. Sources: [FCC: use of cell phones on aircraft](https://www.fcc.gov/consumers/guides/use-cell-phones-aircraft) · [FAA: portable electronic devices](https://www.faa.gov/newsroom/portable-electronic-devices). Say "usually"; check the wording that day.
   - Dropped 2026-12-25: fcc.gov/faa.gov blocked; search returned no official FCC/FAA snippet on airplane mode and Wi-Fi
 - [ ] N50 · Email attachment limit — A big email attachment becomes a link, because mail servers refuse large messages.
+  - Dropped 2026-12-26: support.google.com unreachable; search gave only paraphrase of the 25 MB limit, no word-for-word snippet
   - Kit: `laptop`, `server`, `cloud-storage`, `person`. Sources: [Gmail Help: attachment size limit](https://support.google.com/mail/answer/6584) · [Microsoft: message size limits](https://learn.microsoft.com/en-us/exchange/mailbox-servers/recipients/message-size-limits). Number: Gmail's 25 MB; re-read it that day.
   - Dropped 2026-12-25: support.google.com blocked; search returned only paraphrased summaries of the 25 MB limit, no word-for-word official snippet
 - [ ] N51 · SMS codes aren't private — A text message code travels through the phone network, not an app, and it can be intercepted.
