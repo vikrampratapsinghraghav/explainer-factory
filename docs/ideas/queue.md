@@ -101,6 +101,7 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [x] N33 · robots.txt — robots.txt is a polite request, not a lock. → 2026-12-20-robots-txt
   - Kit: `server`, `browser`, `lock`, `person`. Sources: [Google Search Central: robots.txt intro](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [RFC 9309 (robots exclusion protocol)](https://www.rfc-editor.org/rfc/rfc9309).
 - [ ] N34 · Bcc — Bcc hides names from other readers, not from the mail computers.
+  - Dropped 2026-12-31: rfc-editor.org not reachable; search returned only a paraphrased summary of RFC 5322, no word-for-word snippet
   - Dropped 2026-12-30: rfc-editor.org unreachable; search returned only mailing-list/Wikipedia text, no official-domain snippet
   - Dropped 2026-12-29: official domain unreachable (session network blocks it); web search gives only paraphrased summaries, no word-for-word official snippet
   - Dropped 2026-12-28: rfc-editor.org not reachable; search gave only paraphrase and mailing-list quotes of Bcc, no official-domain snippet
@@ -112,6 +113,7 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Dropped 2026-12-22: RFC and other official hosts unreachable; search returned no rfc-editor.org page
   - Dropped 2026-12-25: no official-domain text for Bcc readable (rfc-editor.org blocked; search gave only mirrors/blogs)
 - [ ] N35 · Wi-Fi 2.4 vs 5 GHz — The faster Wi-Fi band reaches less far.
+  - Dropped 2026-12-31: wi-fi.org/fcc.gov not reachable; search gave only paraphrase, no range or speed figure quoted word for word
   - Dropped 2026-12-30: wi-fi.org/fcc.gov unreachable; search returned only vendor pages (CenturyLink, Intel, Netgear)
   - Dropped 2026-12-29: official domain unreachable (session network blocks it); web search gives only paraphrased summaries, no word-for-word official snippet
   - Dropped 2026-12-28: site:wi-fi.org search again returned only Intel/Netgear/D-Link/ASUS vendor pages
@@ -123,6 +125,7 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Dropped 2026-12-22: still no wi-fi.org or fcc.gov page found with range or speed figures
   - Dropped 2026-12-25: wi-fi.org/fcc.gov blocked; no official snippet with range or speed figure
 - [ ] N36 · Login lockouts — A site that locks you out after a few wrong tries is stopping a guessing machine.
+  - Dropped 2026-12-31: nist.gov/owasp.org not reachable; no official snippet with a lockout number
   - Dropped 2026-12-30: nist.gov/owasp.org unreachable; search snippet gives no lockout number, only secondary sites
   - Dropped 2026-12-29: official domain unreachable (session network blocks it); web search gives only paraphrased summaries, no word-for-word official snippet
   - Dropped 2026-12-28: nist.gov not reachable; search gave no word-for-word official snippet with the lockout number (800-63B-4 vs superseded 100 cap unclear)
@@ -159,6 +162,7 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
 - [x] N48 · Emergency alerts — A phone emergency alert is shouted from a tower to every phone nearby; it never looks up your number. → 2026-12-23-emergency-alert-broadcast
   - Kit: `cell-tower`, `phone` ×2, `person`. Sources: [FCC: wireless emergency alerts](https://www.fcc.gov/consumers/guides/wireless-emergency-alerts-wea) · [FEMA: wireless emergency alerts](https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system/public/wireless-emergency-alerts). Say "designed to"; find a sourced number or skip it.
 - [ ] N49 · Airplane mode — Airplane mode switches off the phone's radios, but you can turn Wi-Fi back on inside it.
+  - Dropped 2026-12-31: fcc.gov/faa.gov not reachable; no word-for-word official snippet on airplane mode
   - Dropped 2026-12-30: official sources unreachable; no word-for-word official snippet
   - Dropped 2026-12-29: official domain unreachable (session network blocks it); web search gives only paraphrased summaries, no word-for-word official snippet
   - Dropped 2026-12-28: faa.gov not reachable; only a search summary of the FAA Flying Safe page, not a verbatim snippet; radios-off claim unsourced
@@ -167,6 +171,7 @@ New ideas get numbers `N1`, `N2`, … with their sources on an indented line bel
   - Kit: `phone`, `cell-tower`, `wifi-router`, `person`. Sources: [FCC: use of cell phones on aircraft](https://www.fcc.gov/consumers/guides/use-cell-phones-aircraft) · [FAA: portable electronic devices](https://www.faa.gov/newsroom/portable-electronic-devices). Say "usually"; check the wording that day.
   - Dropped 2026-12-25: fcc.gov/faa.gov blocked; search returned no official FCC/FAA snippet on airplane mode and Wi-Fi
 - [ ] N50 · Email attachment limit — A big email attachment becomes a link, because mail servers refuse large messages.
+  - Dropped 2026-12-31: support.google.com not reachable; search gave only a paraphrase of the 25 MB limit, no word-for-word snippet
   - Dropped 2026-12-30: support.google.com unreachable; search gave only a paraphrase of the 25 MB limit, no word-for-word snippet
   - Dropped 2026-12-29: official domain unreachable (session network blocks it); web search gives only paraphrased summaries, no word-for-word official snippet
   - Dropped 2026-12-28: support.google.com not reachable; search gave a paraphrase of the 25 MB limit, no word-for-word snippet
