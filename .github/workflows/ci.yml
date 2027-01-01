@@ -44,7 +44,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: sh scripts/qa-scripts.sh "${{ github.event.pull_request.base.sha || github.event.before }}"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: script-reviews
           path: episodes/*/qa/script-review.json
