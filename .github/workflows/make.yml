@@ -67,7 +67,7 @@ jobs:
       - name: Kokoro model cache
         if: steps.list.outputs.ids != ''
         id: kokoro
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: models/kokoro
           key: kokoro-v1.0-${{ env.KOKORO_MODEL_SHA256 }}
